@@ -560,6 +560,19 @@ html{scroll-behavior:smooth;scroll-padding-block:16px;scrollbar-color:var(--them
 .result-card,.shop-panel,.two-player-results-card{max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--theme-accent,#9d8cff) #111a2c;scrollbar-width:thin}
 .result-card{overflow-x:hidden}
 @media(max-height:520px){.result-backdrop,.shop-backdrop,.two-player-results{padding-block:10px}.result-card,.shop-panel,.two-player-results-card{max-height:calc(100vh - 20px);max-height:calc(100svh - 20px)}}
+body::before,body::after{animation:ambientGlow 18s ease-in-out infinite alternate}
+body::after{animation-delay:-9s}
+.game-header h1 span{color:var(--theme-accent,#b7aaff);text-shadow:0 0 22px var(--theme-accent,#b7aaff55)}
+.game-header .brand-mark{animation:brandGlow 4.8s ease-in-out infinite alternate}
+.mode-card,.challenge-card,.level-option,.boss-card,.setting-row,.theme-preview,.two-player-player-setup{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.two-player-player-setup:focus-within{border-color:var(--theme-accent,#a99bff);box-shadow:0 0 0 3px #9d8cff24,0 12px 28px #02061133}
+@media(hover:hover){
+ .challenge-card:hover:not(:disabled),.level-option:hover:not(:disabled){transform:translateY(-3px);border-color:var(--theme-accent,#a99bff);box-shadow:0 12px 26px #05091455,0 0 18px #9d8cff20}
+ .setting-row:hover,.theme-preview:hover{transform:translateY(-1px);border-color:var(--theme-accent,#a99bff);box-shadow:0 10px 24px #02061133}
+ .tile:not(:disabled):hover{filter:brightness(1.12) saturate(1.08)}
+}
+@keyframes ambientGlow{0%{transform:translate3d(-12px,0,0) scale(.9);opacity:.12}100%{transform:translate3d(26px,18px,0) scale(1.12);opacity:.24}}
+@keyframes brandGlow{from{box-shadow:0 0 20px #8875f522,inset 0 1px #ffffff22}to{box-shadow:0 0 38px #8875f566,inset 0 1px #ffffff4d}}
 </style>
 </head>
 <body>
