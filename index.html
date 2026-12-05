@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tile Memory</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10162f,#25205b,#171b38);
+ color:white;display:flex;justify-content:center;align-items:center;
+ padding:20px;
+}
+.game{
+ width:100%;max-width:570px;text-align:center;
+ background:#202747;padding:25px;border-radius:22px;
+ box-shadow:0 15px 45px #0008;
+}
+h1{color:#a99bff;margin:5px}
+.subtitle{color:#c4c9df}
+.stats{display:flex;justify-content:space-around;margin:20px 0}
+.stat{background:#303b60;padding:12px;border-radius:12px;min-width:95px}
+.stat strong{display:block;color:#a99bff;font-size:22px;margin-top:5px}
+#message{min-height:48px;color:#ffe69b;font-weight:bold}
+.board{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:9px;margin:20px auto;max-width:420px;
+}
+.tile{
+ aspect-ratio:1;background:#414d72;border:2px solid #657399;
+ border-radius:12px;cursor:pointer;transition:.2s;
+}
+.tile:disabled{cursor:default}
+.tile.safe{background:#38c997;border-color:#8bffda}
+.tile.wrong{background:#e85b77}
+.tile.blocker{background:#e89b42;border-color:#ffd28c}
+.tile.done{background:#3985d8;border-color:#a2d5ff}
+button{
+ border:0;border-radius:10px;padding:12px 20px;
+ margin:6px;background:#8875f5;color:white;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#overlay{margin:15px 0;color:#cbd2f2;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="game">
+<h1> TILE MEMORY </h1>
+<p class="subtitle">Remember the path. Avoid the traps. Reach the goal!</p>
+
+<div class="stats">
+ <div class="stat">LEVEL<strong id="level">1</strong></div>
+ <div class="stat">SCORE<strong id="score">0</strong></div>
+ <div class="stat">TIME<strong id="timer">0</strong></div>
+</div>
+
+<div id="message">Welcome! Press Start Game.</div>
+<div id="overlay">
+ Memorize the green tiles. Then cross the board safely
+ from the bottom row to the top row.
+</div>
+
+<div class="board" id="board"></div>
+
+<button id="start">NEW GAME</button>
+<button id="restart">RESTART</button>
+<button id="next" disabled>NEXT LEVEL</button>
+</div>
+
+<script>
+const paths = [
+ [2,1,1,3,4],
+ [1,2,3,2,4],
+ [3,2,1,2,3],
+ [1,3,2,4,3],
+ [2,4,3,1,2],
+ [4,2,3,1,4]
+];
+
+let level=0;
+let score=0;
+let time=0;
+let timerInterval=null;
+let blockerInterval=null;
+let memorizeTimeout=null;
+let currentRow=4;
+let playing=false;
+let started=false;
+let blockerCol=0;
+let tiles=[];
+
+const board=document.getElementById("board");
+const message=document.getElementById("message");
+const overlay=document.getElementById("overlay");
+const startBtn=document.getElementById("start");
+const nextBtn=document.getElementById("next");
+
+function makeBoard(){
+ board.innerHTML="";
+ tiles=[];
+ for(let r=0;r<5;r++){
+  tiles[r]=[];
+  for(let c=0;c<5;c++){
+   const tile=document.createElement("button");
+   tile.className="tile";
+   tile.disabled=true;
+   tile.setAttribute("aria-label",`Row ${r+1}, Column ${c+1}`);
+   tile.onclick=()=>chooseTile(r,c);
+   board.appendChild(tile);
+   tiles[r][c]=tile;
+  }
+ }
+}
+
+function updateHUD(){
+ document.getElementById("level").textContent=level+1;
+ document.getElementById("score").textContent=score;
+ document.getElementById("timer").textContent=time;
+}
+
+function stopTimers(){
+ clearInterval(timerInterval);
+ clearInterval(blockerInterval);
+ clearTimeout(memorizeTimeout);
+ memorizeTimeout=null;
+}
+
+function startGame(){
+ stopTimers();
+ level=0;
+ score=0;
+ beginLevel();
+}
+
+function beginLevel(){
+ stopTimers();
+ currentRow=4;
+ playing=false;
+ started=true;
+ time=0;
+ blockerCol=0;
+ updateHUD();
+ makeBoard();
+ nextBtn.disabled=true;
+ startBtn.disabled=true;
+
+ const path=paths[level];
+ const memorizeTime=level===0?7000:5000-level*300;
+
+ message.textContent="MEMORIZE THE GREEN TILES!";
+ overlay.textContent=`Level ${level+1}: Remember the safe path. You have ${Math.round(memorizeTime/1000)} seconds!`;
+
+ // Show the safe path.
+ for(let r=0;r<5;r++){
+  tiles[r][path[r]].classList.add("safe");
+ }
+
+ if(level>=3){
+  showBlocker();
+  blockerInterval=setInterval(showBlocker,1000);
+ }
+
+ memorizeTimeout=setTimeout(()=>{
+  memorizeTimeout=null;
+  if(!started)return;
+  for(let r=0;r<5;r++){
+   for(let c=0;c<5;c++){
+    tiles[r][c].classList.remove("safe");
+    tiles[r][c].disabled=false;
+   }
+  }
+  if(level>=3) showBlocker();
+  playing=true;
+  message.textContent="YOUR TURN! Start from the BOTTOM row.";
+  overlay.textContent="Choose the correct tile in each row. Move upwards!";
+  startTimer();
+ },memorizeTime);
+}
+
+function showBlocker(){
+ if(level<3 || !playing)return;
+ // Moving obstacle in the middle row.
+ const r=2;
+ tiles[r].forEach(t=>t.classList.remove("blocker"));
+ tiles[r][blockerCol].classList.add("blocker");
+ blockerCol=(blockerCol+1)%5;
+}
+
+function startTimer(){
+ timerInterval=setInterval(()=>{
+  if(playing){
+   time++;
+   document.getElementById("timer").textContent=time;
+   if(level>=4 && time>=45){
+    loseGame("Time is up! Try again.");
+   }
+  }
+ },1000);
+}
+
+function chooseTile(r,c){
+ if(!playing || r!==currentRow)return;
+
+ const correct=paths[level][r]===c;
+
+ if(!correct){
+  tiles[r][c].classList.add("wrong");
+  loseGame("Oops! That was a trap. Try again!");
+  return;
+ }
+
+ tiles[r][c].classList.remove("blocker");
+ tiles[r][c].classList.add("done");
+ tiles[r][c].disabled=true;
+ score+=10;
+ updateHUD();
+ currentRow--;
+
+ if(currentRow<0){
+  winLevel();
+ }else{
+  message.textContent=`Correct! Now choose row ${currentRow+1}.`;
+ }
+}
+
+function loseGame(text){
+ playing=false;
+ started=false;
+ stopTimers();
+ tiles.flat().forEach(t=>t.disabled=true);
+ message.textContent="GAME OVER!";
+ overlay.textContent=text;
+ startBtn.disabled=false;
+}
+
+function winLevel(){
+ playing=false;
+ started=false;
+ stopTimers();
+ score+=50;
+ updateHUD();
+
+ if(level===paths.length-1){
+  message.textContent="🏆 YOU COMPLETED ALL 6 LEVELS!";
+  overlay.textContent=`Amazing! Final score: ${score}. You are a Tile Memory Champion!`;
+  startBtn.disabled=false;
+  return;
+ }
+
+ message.textContent=`🎉 LEVEL ${level+1} COMPLETED!`;
+ overlay.textContent=`Great job! You earned 50 bonus points. Your time was ${time} seconds.`;
+ nextBtn.disabled=false;
+ startBtn.disabled=false;
+}
+
+startBtn.addEventListener("click",startGame);
+
+document.getElementById("restart").addEventListener("click",()=>{
+ beginLevel();
+});
+
+nextBtn.addEventListener("click",()=>{
+ if(level<paths.length-1){
+  level++;
+  beginLevel();
+ }
+});
+
+makeBoard();
+updateHUD();
+</script>
+</body>
+</html>
