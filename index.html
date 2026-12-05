@@ -573,6 +573,7 @@ body::after{animation-delay:-9s}
 }
 @keyframes ambientGlow{0%{transform:translate3d(-12px,0,0) scale(.9);opacity:.12}100%{transform:translate3d(26px,18px,0) scale(1.12);opacity:.24}}
 @keyframes brandGlow{from{box-shadow:0 0 20px #8875f522,inset 0 1px #ffffff22}to{box-shadow:0 0 38px #8875f566,inset 0 1px #ffffff4d}}
+.storage-notice{position:fixed;right:12px;bottom:12px;left:12px;z-index:80;width:fit-content;max-width:520px;margin:0 auto;padding:12px 16px;border:1px solid #ffbd7877;border-radius:12px;background:#30253a;color:#fff1d7;box-shadow:0 12px 34px #0008;font-size:12px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -985,6 +986,8 @@ body::after{animation-delay:-9s}
  </section>
 </div>
 
+<div id="storageNotice" class="storage-notice hidden" role="status" aria-live="polite"></div>
+
 <div id="loadingScreen" class="loading-screen" role="status" aria-label="Loading Tile Memory">
  <div class="loading-content">
   <div class="loading-mark" aria-hidden="true">
@@ -1014,7 +1017,76 @@ const MODE_STORAGE_KEY="tileMemoryModesV1";
 const PROFILE_KEY="tileMemoryProfileV1";
 const LEADERBOARD_KEY="tileMemoryLeaderboardV1";
 const SETTINGS_KEY="tileMemorySettingsV1";
+const STORAGE_RECOVERY_SUFFIX="RecoveryV";
 const MAX_ENDLESS_ROUND=20;
+const storageRecoveryBlocked=new Set();
+let storageNoticeTimer=null;
+function notifyStorage(message){
+ const notice=document.getElementById("storageNotice");
+ if(!notice)return;
+ notice.textContent=message;
+ notice.classList.remove("hidden");
+ clearTimeout(storageNoticeTimer);
+ storageNoticeTimer=setTimeout(()=>notice.classList.add("hidden"),9000);
+}
+function preserveUnreadableStorage(key,raw){
+ try{
+  let version=1;
+  let recoveryKey=`${key}${STORAGE_RECOVERY_SUFFIX}${version}`;
+  let existing=localStorage.getItem(recoveryKey);
+  while(existing!==null&&existing!==raw){
+   if(version>=100)throw new Error("No recovery key is available.");
+   version++;
+   recoveryKey=`${key}${STORAGE_RECOVERY_SUFFIX}${version}`;
+   existing=localStorage.getItem(recoveryKey);
+  }
+  if(existing===raw){
+   notifyStorage(`A saved record is unreadable. Its recovery copy remains in this browser (${recoveryKey}).`);
+   return true;
+  }
+  localStorage.setItem(recoveryKey,raw);
+  notifyStorage(`A saved record was unreadable. A recovery copy was kept in this browser (${recoveryKey}).`);
+  return true;
+ }catch{
+  storageRecoveryBlocked.add(key);
+  notifyStorage("A saved record was unreadable and could not be backed up. Saving to that record is paused to protect its existing data.");
+  return false;
+ }
+}
+function readStoredJSON(key,valid){
+ let raw;
+ try{raw=localStorage.getItem(key)}catch{
+  storageRecoveryBlocked.add(key);
+  notifyStorage("Browser storage could not be read. Progress and preferences may not persist.");
+  return null;
+ }
+ if(raw===null)return null;
+ try{
+  const value=JSON.parse(raw);
+  if(!valid(value)){
+   preserveUnreadableStorage(key,raw);
+   return null;
+  }
+  return value;
+ }catch{
+  preserveUnreadableStorage(key,raw);
+  return null;
+ }
+}
+function writeStoredJSON(key,value){
+ if(storageRecoveryBlocked.has(key)){
+  notifyStorage("Saving to an unreadable record is paused to protect its existing data.");
+  return false;
+ }
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch{
+  notifyStorage("A save could not be written. The browser has kept the existing saved data unchanged.");
+  return false;
+ }
+}
+const isStoredObject=value=>Boolean(value)&&typeof value==="object"&&!Array.isArray(value);
 let settingsLoadFailed=false;
 const THEME_OPTIONS=["neon","ocean","space","nature","candy"];
 const BACKGROUND_OPTIONS=["theme","aurora","sunset","midnight"];
@@ -1024,13 +1096,9 @@ const LANGUAGES=["en"];
 let settingsLanguageMigrationFailed=false;
 function loadSettings(){
  try{
-  const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));
+  const saved=readStoredJSON(SETTINGS_KEY,isStoredObject);
   if(typeof saved?.language==="string"&&saved.language!=="en"){
-   try{
-    localStorage.setItem(SETTINGS_KEY,JSON.stringify({...saved,language:"en"}));
-   }catch{
-    settingsLanguageMigrationFailed=true;
-   }
+   settingsLanguageMigrationFailed=!writeStoredJSON(SETTINGS_KEY,{...saved,language:"en"});
   }
   return{
    sound:typeof saved?.sound==="boolean"?saved.sound:true,
@@ -1051,8 +1119,7 @@ function loadSettings(){
  }
 }
 function saveSettings(){
- try{
-  localStorage.setItem(SETTINGS_KEY,JSON.stringify({
+ const saved=writeStoredJSON(SETTINGS_KEY,{
    sound:soundEnabled,
    music:musicEnabled,
    animations:animationsEnabled,
@@ -1064,10 +1131,9 @@ function saveSettings(){
    appearance,
    animationIntensity,
    language
-  }));
-  settingsLanguageMigrationFailed=false;
-  return true;
- }catch{return false}
+  });
+ if(saved)settingsLanguageMigrationFailed=false;
+ return saved;
 }
 const AVATARS=["🎮","🌈","⚡","🌟","🚀","💎","🍀","🔥","🦊","🐼","🐯","🐸","🦄","🐙","🦉","🐲"];
 const TWO_PLAYER_STORAGE_KEY="tileMemoryTwoPlayerStatsV1";
@@ -1120,7 +1186,7 @@ const ACHIEVEMENTS=[
 const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null),coins:0,stars:0,levelStars:Array(LEVELS.length).fill(0),rewardedLevels:[],inventory:{shield:0,time:0},levelMovesStart:0,timeBonusRemaining:0});
 function loadProgress(){
  try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved=readStoredJSON(STORAGE_KEY,isStoredObject);
     if(!saved||typeof saved!=="object")return emptyProgress();
     const progress=emptyProgress();
     progress.completedLevels=Array.isArray(saved.completedLevels)?saved.completedLevels.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVELS.length):[];
@@ -1146,7 +1212,7 @@ function loadProgress(){
 }
 function loadModeProgress(){
  try{
-  const saved=JSON.parse(localStorage.getItem(MODE_STORAGE_KEY));
+  const saved=readStoredJSON(MODE_STORAGE_KEY,isStoredObject);
   if(!saved||typeof saved!=="object")return emptyModeProgress();
   const modes=emptyModeProgress();
    for(const id of Object.keys(modes.bestScores))modes.bestScores[id]=Number.isFinite(saved.bestScores?.[id])?Math.max(0,Math.floor(saved.bestScores[id])):0;
@@ -1276,7 +1342,7 @@ function normalizedName(name){return name.trim().replace(/\s+/g," ").toLocaleLow
 function makeProfileId(){return `player-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`}
 function loadPlayerProfile(){
  try{
-  const saved=JSON.parse(localStorage.getItem(PROFILE_KEY));
+  const saved=readStoredJSON(PROFILE_KEY,isStoredObject);
   if(saved&&typeof saved==="object")return{
    id:typeof saved.id==="string"&&saved.id?saved.id:makeProfileId(),
    username:typeof saved.username==="string"&&/^[A-Za-z0-9][A-Za-z0-9 _-]{2,15}$/.test(saved.username)?saved.username:"Player",
@@ -1293,7 +1359,7 @@ function loadPlayerProfile(){
 }
 function loadLeaderboard(){
  try{
-  const saved=JSON.parse(localStorage.getItem(LEADERBOARD_KEY));
+  const saved=readStoredJSON(LEADERBOARD_KEY,Array.isArray);
   if(!Array.isArray(saved))return[];
   const seenProfiles=new Set();
   const seenNames=new Set();
@@ -1391,7 +1457,7 @@ let twoPlayerStatsLoadFailed=false;
 function emptyTwoPlayerStats(){return{matches:0,draws:0,wins:[0,0],history:[]}}
 function loadTwoPlayerStats(){
  try{
-  const saved=JSON.parse(localStorage.getItem(TWO_PLAYER_STORAGE_KEY));
+  const saved=readStoredJSON(TWO_PLAYER_STORAGE_KEY,isStoredObject);
   if(!saved||typeof saved!=="object")return emptyTwoPlayerStats();
   return{
    matches:Number.isInteger(saved.matches)?Math.max(0,saved.matches):0,
@@ -1487,10 +1553,7 @@ const twoPlayerAvatarOptions=[document.getElementById("twoPlayerAvatars0"),docum
 const twoPlayerCardElements=[document.getElementById("twoPlayerCard0"),document.getElementById("twoPlayerCard1")];
 
 function saveTwoPlayerStats(){
- try{
-  localStorage.setItem(TWO_PLAYER_STORAGE_KEY,JSON.stringify(twoPlayerStats));
-  return true;
- }catch{return false}
+ return writeStoredJSON(TWO_PLAYER_STORAGE_KEY,twoPlayerStats);
 }
 
 function renderTwoPlayerAvatars(){
@@ -1767,17 +1830,17 @@ function closeMechanicTutorial(){
 }
 
 function savePlayerProfile(){
- try{localStorage.setItem(PROFILE_KEY,JSON.stringify(playerProfile));return true}catch{return false}
+ return writeStoredJSON(PROFILE_KEY,playerProfile);
 }
 
 function saveModeProgress(){
- try{localStorage.setItem(MODE_STORAGE_KEY,JSON.stringify(modeProgress))}catch{}
+ return writeStoredJSON(MODE_STORAGE_KEY,modeProgress);
 }
 
 function saveLeaderboard(){
  leaderboard.sort((a,b)=>b.score-a.score||a.date-b.date);
  leaderboard=leaderboard.slice(0,10);
- try{localStorage.setItem(LEADERBOARD_KEY,JSON.stringify(leaderboard));return true}catch{return false}
+ return writeStoredJSON(LEADERBOARD_KEY,leaderboard);
 }
 
 function recordLeaderboardScore(){
@@ -1962,17 +2025,30 @@ function continueFromProfile(){
  profilePausedGame=false;
 }
 
+function showAudioPlaybackMessage(){
+ const feedback=document.getElementById("settingsFeedback");
+ if(!feedback)return;
+ feedback.classList.add("error");
+ feedback.textContent="Audio playback was blocked. Interact with the page, then toggle Music again.";
+}
+
 function getAudioContext(){
  if(audioContext){
-  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+  if(audioContext.state==="suspended")audioContext.resume().catch(showAudioPlaybackMessage);
   return audioContext;
  }
  const AudioContextType=window.AudioContext||window.webkitAudioContext;
- if(!AudioContextType)return null;
+ if(!AudioContextType){
+  showAudioPlaybackMessage();
+  return null;
+ }
  try{
   audioContext=new AudioContextType();
   return audioContext;
- }catch{return null}
+ }catch{
+  showAudioPlaybackMessage();
+  return null;
+ }
 }
 
 function playTone(frequency,duration,delay=0,volume=.07){
@@ -2012,12 +2088,17 @@ function playSound(name){
 }
 
 function startBackgroundMusic(){
+ if(musicOscillator){
+  if(audioContext?.state==="suspended")audioContext.resume().catch(showAudioPlaybackMessage);
+  return true;
+ }
  const context=getAudioContext();
- if(!context){musicEnabled=false;updateMusicButton();return}
+ if(!context){musicEnabled=false;updateMusicButton();return false}
  musicOscillator=context.createOscillator();
  musicGain=context.createGain();
  musicOscillator.type="sine";
- musicGain.gain.setValueAtTime(.012*musicVolume/100,context.currentTime);
+ musicGain.gain.value=.0001;
+ musicGain.gain.setTargetAtTime(.08*musicVolume/100,context.currentTime,.28);
  musicOscillator.connect(musicGain);
  musicGain.connect(context.destination);
  musicOscillator.start();
@@ -2029,6 +2110,7 @@ function startBackgroundMusic(){
  };
  playNextNote();
  musicInterval=setInterval(playNextNote,620);
+ return true;
 }
 
 function stopBackgroundMusic(){
@@ -2112,8 +2194,6 @@ function updateSettingsControls(){
  musicVolumeSetting.value=musicVolume;
  document.getElementById("soundVolumeValue").value=`${soundVolume}%`;
  document.getElementById("musicVolumeValue").value=`${musicVolume}%`;
- soundVolumeSetting.disabled=!soundEnabled;
- musicVolumeSetting.disabled=!musicEnabled;
  themeSetting.value=previewTheme;
  backgroundSetting.value=backgroundStyle;
  tileDesignSetting.value=tileDesign;
@@ -2206,10 +2286,11 @@ function closeUtilityScreen(){
 }
 
 function updateSetting(preference,value){
+ let musicStarted=true;
  if(preference==="sound")soundEnabled=value;
  else if(preference==="music"){
   musicEnabled=value;
-  if(musicEnabled)startBackgroundMusic();
+  if(musicEnabled)musicStarted=startBackgroundMusic();
   else stopBackgroundMusic();
  }else if(preference==="animations"){
   animationsEnabled=value;
@@ -2217,7 +2298,7 @@ function updateSetting(preference,value){
   soundVolume=Math.max(0,Math.min(100,Number(value)||0));
  }else if(preference==="musicVolume"){
   musicVolume=Math.max(0,Math.min(100,Number(value)||0));
-  if(musicGain&&audioContext)musicGain.gain.setTargetAtTime(.012*musicVolume/100,audioContext.currentTime,.08);
+  if(musicGain&&audioContext)musicGain.gain.setTargetAtTime(.08*musicVolume/100,audioContext.currentTime,.08);
  }else if(preference==="background"){
   backgroundStyle=value;
  }else if(preference==="tileDesign"){
@@ -2230,7 +2311,9 @@ function updateSetting(preference,value){
   language="en";
  }
  updateSettingsControls();
- showSettingsSaveResult(saveSettings());
+ const saved=saveSettings();
+ if(preference==="music"&&value&&!musicStarted)showAudioPlaybackMessage();
+ else showSettingsSaveResult(saved);
 }
 
 function updatePowerupControls(){
@@ -2336,8 +2419,9 @@ function toggleMusic(){
 
 function saveProgress(){
  if(gameMode==="classic")progress={...progress,currentLevel:level,score,moves,time,levelMovesStart,timeBonusRemaining};
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}catch{}
- if(gameMode!=="classic")saveModeProgress();
+ const progressSaved=writeStoredJSON(STORAGE_KEY,progress);
+ if(gameMode!=="classic")return saveModeProgress()&&progressSaved;
+ return progressSaved;
 }
 
 function updateHUD(){
