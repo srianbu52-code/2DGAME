@@ -41,12 +41,39 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .level-option.completed{border-color:#38c997;background:#27574f}
 .level-option[disabled]{opacity:.48}
 .controls{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.utility-controls{display:flex;justify-content:center;margin:-8px 0 12px}
+.board-wrap{position:relative;width:min(100%,520px);margin:18px auto}
+.board-wrap .board{width:100%;margin:0}
+.tile.flipping{animation:tileFlip .42s cubic-bezier(.2,.8,.2,1)}
+.tile.done.flipping{animation:tileFlip .42s cubic-bezier(.2,.8,.2,1),correctGlow .8s ease-out}
+.tile.done{box-shadow:0 0 16px #47e5b3aa, inset 0 0 12px #fff4;animation:tileFlip .42s cubic-bezier(.2,.8,.2,1),correctGlow .8s ease-out}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;color:#fff;font-size:clamp(54px,15vw,108px);font-weight:900;text-shadow:0 0 18px #a99bff,0 6px 24px #0009;animation:countPulse .7s ease-out both}
+.countdown.go{color:#8bffda;text-shadow:0 0 24px #38c997}
+.pause-button{background:#d38b45}
+.music-button{background:#3d9d83;min-width:132px}
+.result-backdrop{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#090d1bcc;backdrop-filter:blur(7px);animation:fadeIn .22s ease-out both}
+.result-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,430px);padding:30px 24px 24px;border:1px solid #6d79a4;border-radius:18px;background:linear-gradient(145deg,#29345a,#202747 72%);box-shadow:0 22px 70px #0009;animation:resultEnter .36s cubic-bezier(.2,.8,.2,1) both}
+.result-card h2{position:relative;margin:8px 0;color:#a99bff;font-size:clamp(24px,6vw,34px)}
+.result-card p{position:relative;color:#d4daf4;line-height:1.55}
+.result-card.victory h2{color:#8bffda}
+.result-card.game-over h2{color:#ff9daf}
+.result-actions{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:18px}
+.confetti-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.confetti{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:confettiFall var(--duration) linear var(--delay) forwards}
+.result-card.final-victory{border-color:#57d9ad;box-shadow:0 0 36px #38c99755,0 22px 70px #0009}
+.result-actions button[hidden]{display:none}
 @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes glow{from{box-shadow:0 0 4px #38c99755}to{box-shadow:0 0 18px #38c997aa}}
 @keyframes pop{50%{transform:scale(.9)}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes tileFlip{0%{transform:perspective(280px) rotateY(0) scale(1)}48%{transform:perspective(280px) rotateY(88deg) scale(.96)}100%{transform:perspective(280px) rotateY(0) scale(1)}}
+@keyframes correctGlow{0%{box-shadow:0 0 0 #47e5b300}45%{box-shadow:0 0 25px #47e5b3}100%{box-shadow:0 0 12px #47e5b399}}
+@keyframes countPulse{0%{opacity:0;transform:scale(1.45)}25%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes resultEnter{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes confettiFall{0%{opacity:0;transform:translateY(-10px) rotate(0)}8%{opacity:1}100%{opacity:0;transform:translateY(115vh) rotate(720deg)}}
 @media(max-width:480px){body{padding:10px}.game{border-radius:16px}.level-grid{gap:5px}.level-option{min-height:78px}.level-option span{font-size:10px}.stats{gap:4px}.stat{font-size:9px;padding:8px 3px}.stat strong{font-size:16px}#status{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -62,6 +89,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="stat">TIME<strong id="timer">0</strong></div>
 </div>
 
+<div class="utility-controls">
+ <button id="musicToggle" class="music-button" type="button" aria-pressed="false">MUSIC: OFF</button>
+</div>
+
 <section class="level-picker" id="levelPicker" aria-label="Level selection">
  <h2>Choose a level</h2>
  <p id="selectionStatus">Complete each level to unlock the next one.</p>
@@ -73,14 +104,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="playArea" class="hidden" aria-live="polite">
  <div id="message">Select a level to begin.</div>
  <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
- <div class="board" id="board"></div>
+ <div class="board-wrap">
+  <div class="board" id="board"></div>
+  <div id="countdown" class="countdown hidden" aria-live="assertive"></div>
+ </div>
  <div class="controls">
     <button id="levelPickerButton" class="secondary">LEVELS</button>
+  <button id="pause" class="pause-button" disabled>PAUSE</button>
     <button id="restart">RESTART</button>
     <button id="next" disabled>NEXT LEVEL</button>
     <button id="start">NEW GAME</button>
  </div>
 </section>
+</div>
+
+<div id="resultBackdrop" class="result-backdrop hidden">
+ <section id="resultCard" class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+  <div id="confettiField" class="confetti-field" aria-hidden="true"></div>
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+  <div class="result-actions">
+   <button id="resultRetry">RETRY LEVEL</button>
+   <button id="resultNext">NEXT LEVEL</button>
+   <button id="resultLevels" class="secondary">LEVELS</button>
+  </div>
+ </section>
 </div>
 
 <script>
@@ -116,12 +164,24 @@ let moves=progress.moves;
 let time=progress.time;
 let timerInterval=null;
 let blockerInterval=null;
-let memorizeTimeout=null;
+let phaseTimeout=null;
+let phaseDeadline=0;
+let phaseRemaining=0;
+let phaseAction=null;
+let phase="idle";
+let pausedPhase=null;
+let countdownValue=3;
 let currentRow=0;
 let playing=false;
 let started=false;
 let blockerCol=0;
 let tiles=[];
+let audioContext=null;
+let musicEnabled=false;
+let musicOscillator=null;
+let musicGain=null;
+let musicInterval=null;
+let musicStep=0;
 
 const board=document.getElementById("board");
 const message=document.getElementById("message");
@@ -132,6 +192,100 @@ const levelPicker=document.getElementById("levelPicker");
 const playArea=document.getElementById("playArea");
 const levelGrid=document.getElementById("levelGrid");
 const continueBtn=document.getElementById("continue");
+const countdown=document.getElementById("countdown");
+const pauseBtn=document.getElementById("pause");
+const resultBackdrop=document.getElementById("resultBackdrop");
+const resultCard=document.getElementById("resultCard");
+const resultTitle=document.getElementById("resultTitle");
+const resultText=document.getElementById("resultText");
+const resultRetry=document.getElementById("resultRetry");
+const resultNext=document.getElementById("resultNext");
+const confettiField=document.getElementById("confettiField");
+const musicToggle=document.getElementById("musicToggle");
+
+function getAudioContext(){
+ if(audioContext){
+  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+  return audioContext;
+ }
+ const AudioContextType=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextType)return null;
+ try{
+  audioContext=new AudioContextType();
+  return audioContext;
+ }catch{return null}
+}
+
+function playTone(frequency,duration,delay=0,volume=.07){
+ const context=getAudioContext();
+ if(!context)return;
+ const oscillator=context.createOscillator();
+ const gain=context.createGain();
+ const startsAt=context.currentTime+delay;
+ oscillator.type="triangle";
+ oscillator.frequency.setValueAtTime(frequency,startsAt);
+ gain.gain.setValueAtTime(.0001,startsAt);
+ gain.gain.exponentialRampToValueAtTime(volume,startsAt+.018);
+ gain.gain.exponentialRampToValueAtTime(.0001,startsAt+duration);
+ oscillator.connect(gain);
+ gain.connect(context.destination);
+ oscillator.start(startsAt);
+ oscillator.stop(startsAt+duration+.02);
+}
+
+function playSound(name){
+ const sounds={
+  tile:[[560,.055,0,.035]],
+  correct:[[660,.085,0,.055],[880,.12,.065,.05]],
+  wrong:[[290,.13,0,.07],[185,.2,.1,.065]],
+  complete:[[523,.14,0,.065],[659,.14,.12,.065],[784,.2,.24,.07]],
+  gameover:[[330,.14,0,.06],[247,.16,.13,.06],[165,.24,.28,.07]]
+ };
+ (sounds[name]||[]).forEach(([frequency,duration,delay,volume])=>playTone(frequency,duration,delay,volume));
+}
+
+function startBackgroundMusic(){
+ const context=getAudioContext();
+ if(!context){musicEnabled=false;updateMusicButton();return}
+ musicOscillator=context.createOscillator();
+ musicGain=context.createGain();
+ musicOscillator.type="sine";
+ musicGain.gain.setValueAtTime(.012,context.currentTime);
+ musicOscillator.connect(musicGain);
+ musicGain.connect(context.destination);
+ musicOscillator.start();
+ const notes=[196,246.94,293.66,246.94,220,261.63,329.63,261.63];
+ const playNextNote=()=>{
+  if(!musicOscillator||!audioContext)return;
+  musicOscillator.frequency.setTargetAtTime(notes[musicStep%notes.length],audioContext.currentTime,.12);
+  musicStep++;
+ };
+ playNextNote();
+ musicInterval=setInterval(playNextNote,620);
+}
+
+function stopBackgroundMusic(){
+ clearInterval(musicInterval);
+ musicInterval=null;
+ if(musicOscillator&&audioContext){
+  musicGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.04);
+  musicOscillator.stop(audioContext.currentTime+.18);
+ }
+ musicOscillator=null;
+ musicGain=null;
+}
+
+function updateMusicButton(){
+ musicToggle.textContent=`MUSIC: ${musicEnabled?"ON":"OFF"}`;
+ musicToggle.setAttribute("aria-pressed",String(musicEnabled));
+}
+
+function toggleMusic(){
+ musicEnabled=!musicEnabled;
+ updateMusicButton();
+ if(musicEnabled)startBackgroundMusic();
+ else stopBackgroundMusic();
+}
 
 function saveProgress(){
  progress={...progress,currentLevel:level,score,moves,time};
@@ -146,6 +300,11 @@ function updateHUD(){
 }
 
 function setStatus(text){document.getElementById("status").textContent=text}
+
+function hideResult(){
+ resultBackdrop.classList.add("hidden");
+ confettiField.innerHTML="";
+}
 
 function renderLevelPicker(){
  levelGrid.innerHTML="";
@@ -190,16 +349,21 @@ function makeBoard(){
 function stopTimers(){
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
- clearTimeout(memorizeTimeout);
+ clearTimeout(phaseTimeout);
  timerInterval=null;
  blockerInterval=null;
- memorizeTimeout=null;
+ phaseTimeout=null;
+ phaseAction=null;
+ phaseRemaining=0;
 }
 
 function showLevelSelection(){
  playing=false;
  started=false;
+ phase="idle";
+ pauseBtn.disabled=true;
  stopTimers();
+ hideResult();
  playArea.classList.add("hidden");
  levelPicker.classList.remove("hidden");
  renderLevelPicker();
@@ -222,48 +386,100 @@ function startGame(){
 
 function beginLevel({resume=false}={}){
  stopTimers();
+ hideResult();
  const config=LEVELS[level];
  currentRow=config.path.length-1;
  playing=false;
  started=true;
+ phase="countdown";
+ pausedPhase=null;
  if(!resume)time=0;
  blockerCol=0;
+ countdownValue=3;
+ countdown.classList.remove("hidden","go");
+ countdown.textContent="3";
  updateHUD();
  makeBoard();
  levelPicker.classList.add("hidden");
  playArea.classList.remove("hidden");
  nextBtn.disabled=true;
+ pauseBtn.disabled=false;
+ pauseBtn.textContent="PAUSE";
  startBtn.disabled=true;
  progress.currentLevel=level;
  progress.active=true;
  saveProgress();
 
+ message.textContent="GET READY";
+ setStatus("COUNTDOWN");
+ overlay.textContent=`Level ${level+1}: ${config.name}. Get ready to memorize the path.`;
+ runCountdown();
+}
+
+function schedulePhase(action,delay){
+ clearTimeout(phaseTimeout);
+ phaseAction=action;
+ phaseRemaining=delay;
+ phaseDeadline=Date.now()+delay;
+ phaseTimeout=setTimeout(()=>{
+  phaseTimeout=null;
+  phaseAction=null;
+  phaseRemaining=0;
+  action();
+ },delay);
+}
+
+function runCountdown(){
+ if(!started||phase!=="countdown")return;
+ countdown.classList.remove("hidden","go");
+ if(countdownValue>0){
+  countdown.textContent=countdownValue;
+  playTone(440+countdownValue*70,.08,0,.035);
+  countdownValue--;
+  schedulePhase(runCountdown,720);
+  return;
+ }
+ countdown.textContent="GO!";
+ countdown.classList.add("go");
+ playSound("correct");
+ schedulePhase(()=>{
+  countdown.classList.add("hidden");
+  startMemorize();
+ },380);
+}
+
+function startMemorize(){
+ if(!started)return;
+ phase="memorize";
+ const config=LEVELS[level];
  message.textContent="MEMORIZE THE SAFE TILES";
  setStatus("MEMORIZE");
- overlay.textContent=`Level ${level+1}: ${config.name}. Remember the green path; ${Math.ceil(config.memorizeMs/1000)} seconds.`;
+ overlay.textContent=`Remember the green path. You have ${Math.ceil(config.memorizeMs/1000)} seconds.`;
  config.path.forEach((column,row)=>tiles[row][column].classList.add("safe"));
+ schedulePhase(finishMemorize,config.memorizeMs);
+}
 
- memorizeTimeout=setTimeout(()=>{
-    memorizeTimeout=null;
-    if(!started)return;
-    tiles.flat().forEach(tile=>{
-     tile.classList.remove("safe");
-     tile.disabled=false;
-    });
-    playing=true;
-    if(config.movingObstacle){
-     showBlocker();
-     blockerInterval=setInterval(showBlocker,750);
-    }
-    message.textContent="YOUR TURN! Start from the bottom row.";
-   setStatus("PLAYING");
-    overlay.textContent="Choose one tile in each row and climb to the top.";
-    startTimer();
- },config.memorizeMs);
+function finishMemorize(){
+ if(!started||phase!=="memorize")return;
+ tiles.flat().forEach(tile=>{
+  tile.classList.remove("safe");
+  tile.disabled=false;
+ });
+ countdown.classList.add("hidden");
+ phase="playing";
+ playing=true;
+ if(LEVELS[level].movingObstacle){
+  showBlocker();
+  blockerInterval=setInterval(showBlocker,750);
+ }
+ message.textContent="YOUR TURN! Start from the bottom row.";
+ setStatus("PLAYING");
+ overlay.textContent="Choose one tile in each row and climb to the top.";
+ startTimer();
 }
 
 function showBlocker(){
- if(!LEVELS[level].movingObstacle||!playing)return;
+ if(!LEVELS[level].movingObstacle||phase!=="playing")return;
  const row=Math.floor(LEVELS[level].path.length/2);
  tiles[row].forEach(tile=>tile.classList.remove("blocker"));
  tiles[row][blockerCol].classList.add("blocker");
@@ -280,17 +496,71 @@ function startTimer(){
  },1000);
 }
 
+function pauseGame(){
+ if(phase==="paused"){
+  resumeGame();
+  return;
+ }
+ if(!started||!["countdown","memorize","playing"].includes(phase))return;
+ pausedPhase=phase;
+ if(phaseTimeout!==null){
+  phaseRemaining=Math.max(0,phaseDeadline-Date.now());
+  clearTimeout(phaseTimeout);
+  phaseTimeout=null;
+ }
+ clearInterval(timerInterval);
+ clearInterval(blockerInterval);
+ timerInterval=null;
+ blockerInterval=null;
+ playing=false;
+ phase="paused";
+ pauseBtn.textContent="RESUME";
+ message.textContent="GAME PAUSED";
+ setStatus("PAUSED");
+ overlay.textContent="Your level is paused. Resume when you are ready.";
+ saveProgress();
+}
+
+function resumeGame(){
+ if(phase!=="paused"||!pausedPhase)return;
+ phase=pausedPhase;
+ pausedPhase=null;
+ pauseBtn.textContent="PAUSE";
+ started=true;
+ if(phase==="playing"){
+  playing=true;
+  message.textContent="YOUR TURN! Continue from the highlighted row.";
+  setStatus("PLAYING");
+  startTimer();
+  if(LEVELS[level].movingObstacle)blockerInterval=setInterval(showBlocker,750);
+ }else{
+  playing=false;
+  setStatus(phase==="countdown"?"COUNTDOWN":"MEMORIZE");
+  message.textContent=phase==="countdown"?"GET READY":"MEMORIZE THE SAFE TILES";
+  schedulePhase(phaseAction||(phase==="countdown"?runCountdown:finishMemorize),phaseRemaining);
+ }
+ overlay.textContent=phase==="playing"
+   ?"Choose one tile in each row and climb to the top."
+   :phase==="memorize"
+    ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
+    :`Level ${level+1}: ${LEVELS[level].name}. Get ready to memorize the path.`;
+}
+
 function chooseTile(row,column){
  if(!playing||row!==currentRow)return;
+ playSound("tile");
+ tiles[row][column].classList.add("flipping");
  moves++;
  const obstacleHit=LEVELS[level].movingObstacle&&row===Math.floor(LEVELS[level].path.length/2)&&tiles[row][column].classList.contains("blocker");
  const correct=LEVELS[level].path[row]===column&&!obstacleHit;
  updateHUD();
  if(!correct){
+    playSound("wrong");
     tiles[row][column].classList.add("wrong");
     loseGame(obstacleHit?"A moving obstacle blocked your tile. Try again!":"That tile was a trap. Try again!");
     return;
  }
+ playSound("correct");
  tiles[row][column].classList.add("done");
  tiles[row][column].disabled=true;
  score+=10;
@@ -304,20 +574,25 @@ function chooseTile(row,column){
 function loseGame(text){
  playing=false;
  started=false;
+ phase="gameover";
  stopTimers();
  tiles.flat().forEach(tile=>tile.disabled=true);
  message.textContent="TRY AGAIN";
  setStatus("RETRY");
  overlay.textContent=text;
- startBtn.disabled=false;
+ pauseBtn.disabled=true;
+ playSound("gameover");
  progress.active=false;
  saveProgress();
+ showResult("gameover");
 }
 
 function winLevel(){
  playing=false;
  started=false;
+ phase="complete";
  stopTimers();
+ playSound("complete");
  score+=50;
  progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
  progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
@@ -334,8 +609,46 @@ function winLevel(){
     overlay.textContent=`The next level is unlocked. Completed in ${time} seconds.`;
     nextBtn.disabled=false;
  }
- startBtn.disabled=false;
+ pauseBtn.disabled=true;
+ startBtn.disabled=true;
  renderLevelPicker();
+ showResult(level===LEVELS.length-1?"victory":"level");
+}
+
+function showResult(type){
+ const finalVictory=type==="victory";
+ const victory=type==="level"||finalVictory;
+ resultCard.className=`result-card${victory?" victory":" game-over"}${finalVictory?" final-victory":""}`;
+ resultTitle.textContent=finalVictory?"A PERFECT MEMORY!":victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
+ resultText.textContent=finalVictory
+  ?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`
+  :victory?`The next level is unlocked. You finished in ${time} seconds.`
+  :"That path caught you. Retry this level and keep your progress.";
+ resultRetry.textContent=victory?"PLAY LEVEL AGAIN":"RETRY LEVEL";
+ resultNext.hidden=!victory||finalVictory;
+ resultNext.disabled=!victory||finalVictory;
+ confettiField.innerHTML="";
+ if(finalVictory){
+  const colors=["#38c997","#ffe69b","#a99bff","#ff7896","#72d5ff"];
+  for(let i=0;i<42;i++){
+   const particle=document.createElement("span");
+   particle.className="confetti";
+   particle.style.left=`${Math.random()*100}%`;
+   particle.style.backgroundColor=colors[i%colors.length];
+   particle.style.setProperty("--delay",`${Math.random()*1.8}s`);
+   particle.style.setProperty("--duration",`${2.3+Math.random()*2}s`);
+   confettiField.appendChild(particle);
+  }
+ }
+ resultBackdrop.classList.remove("hidden");
+ if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>resultRetry.focus());
+}
+
+function advanceLevel(){
+ if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
+ level++;
+ time=0;
+ beginLevel();
 }
 
 document.getElementById("newGame").addEventListener("click",startGame);
@@ -346,14 +659,20 @@ continueBtn.addEventListener("click",()=>{
  if(progress.active){level=progress.currentLevel;beginLevel({resume:true})}
 });
 nextBtn.addEventListener("click",()=>{
- if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
- level++;
- time=0;
- beginLevel();
+ advanceLevel();
+});
+pauseBtn.addEventListener("click",pauseGame);
+musicToggle.addEventListener("click",toggleMusic);
+document.getElementById("resultRetry").addEventListener("click",()=>beginLevel());
+document.getElementById("resultNext").addEventListener("click",advanceLevel);
+document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&resultBackdrop.classList.contains("hidden"))pauseGame();
 });
 
 updateHUD();
 renderLevelPicker();
+updateMusicButton();
 </script>
 </body>
 </html>
