@@ -154,12 +154,191 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:580px){.mode-card-grid{grid-template-columns:1fr}.challenge-card-grid{grid-template-columns:1fr}.mode-card{min-height:88px}}
 @media(max-width:480px){.profile-nav button{font-size:11px;padding:10px 9px}.profile-avatar-large{flex-basis:58px;font-size:29px}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.achievement-badge{padding:9px 4px}.achievement-badge strong{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.confetti{display:none}}
+:root{color-scheme:dark;--panel:#17213fee;--panel-soft:#202c4c;--line:#ffffff1a;--text:#f7f8ff;--muted:#aeb9d8;--violet:#9d8cff;--mint:#5ce1ba;--gold:#ffd978}
+html{min-width:320px;background:#0a1021}
+body{position:relative;isolation:isolate;display:grid;place-items:start center;min-height:100vh;min-height:100svh;overflow-x:hidden;padding:clamp(12px,3vw,34px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#613e9b55,transparent 34%),radial-gradient(ellipse at 92% 84%,#087e8c44,transparent 32%),linear-gradient(145deg,#090f20,#111832 52%,#0b172a)}
+body::before,body::after{position:fixed;z-index:-1;content:"";width:340px;height:340px;border-radius:50%;filter:blur(75px);opacity:.2;pointer-events:none}
+body::before{top:-150px;left:-120px;background:#8564ff}
+body::after{right:-150px;bottom:-170px;background:#18b997}
+.ambient-shapes{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient-shape{position:absolute;display:block;border:1px solid #ffffff12;background:linear-gradient(145deg,#ffffff0c,#ffffff02);box-shadow:inset 0 0 30px #ffffff08;animation:ambientDrift 18s ease-in-out infinite alternate}
+.ambient-shape.one{top:14%;left:7%;width:46px;height:46px;border-radius:14px;transform:rotate(24deg)}
+.ambient-shape.two{top:58%;left:3%;width:24px;height:24px;border-radius:50%;animation-delay:-6s}
+.ambient-shape.three{top:22%;right:8%;width:62px;height:62px;border-radius:50%;animation-delay:-9s}
+.ambient-shape.four{right:13%;bottom:12%;width:38px;height:38px;border-radius:12px;transform:rotate(35deg);animation-delay:-3s}
+.game{position:relative;z-index:1;width:min(100%,900px);max-width:900px;margin:auto;padding:clamp(18px,4vw,38px);overflow:hidden;border:1px solid #cbd6ff20;border-radius:30px;background:linear-gradient(145deg,#1d2947f5,#111b33f7 70%);box-shadow:0 28px 90px #02061199,0 0 70px #7160ff14;backdrop-filter:blur(18px);animation:screenEnter .5s cubic-bezier(.2,.8,.2,1) both}
+.game::before{position:absolute;top:0;left:12%;width:76%;height:1px;content:"";background:linear-gradient(90deg,transparent,#c2b9ff88,transparent)}
+.game-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 8px;text-align:left}
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border:1px solid #b6a8ff55;border-radius:19px;background:linear-gradient(145deg,#8875f544,#3c74b544);box-shadow:0 0 28px #8875f533,inset 0 1px #ffffff33}
+.brand-mark svg{width:43px;height:43px;filter:drop-shadow(0 4px 10px #9282ff55)}
+.brand-copy{min-width:0}
+.brand-kicker{display:block;margin-bottom:3px;color:#aab8dc;font-size:9px;font-weight:800;letter-spacing:.24em}
+.game-header h1{margin:0;color:#fff;font-size:clamp(22px,4vw,31px);font-weight:900;letter-spacing:.065em;line-height:1;text-shadow:0 0 24px #a99bff44}
+.game-header h1 span{color:#b7aaff}
+.game-tagline{margin:8px 0 18px;color:#b8c2df;font-size:13px;letter-spacing:.02em}
+.utility-controls{justify-content:flex-end;flex-wrap:wrap;gap:5px;margin:0}
+.utility-controls button{min-height:38px;margin:0;padding:9px 12px;border:1px solid #ffffff17;border-radius:11px;background:#ffffff0b;color:#e3e8fa;font-size:10px;letter-spacing:.05em}
+.utility-controls .music-button{min-width:92px;background:#2c9f8b33;color:#91f5d6}
+button{position:relative;min-height:42px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(135deg,#8875f5,#6557d7);box-shadow:0 6px 16px #0509142e;color:#fff;font:inherit;font-size:13px;font-weight:750;letter-spacing:.015em;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+button:hover:not(:disabled){filter:brightness(1.11);transform:translateY(-2px);box-shadow:0 10px 24px #080c1b66,0 0 16px #9d8cff22}
+button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:brightness(.98);box-shadow:0 2px 6px #05091455}
+button:focus-visible{outline:3px solid #ffd978;outline-offset:3px}
+button:disabled{filter:saturate(.55)}
+.secondary{border-color:#ffffff20;background:linear-gradient(135deg,#344363,#273550);color:#e0e7fb}
+.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:17px 0 10px}
+.stat{position:relative;min-height:75px;padding:12px 9px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);color:#aeb9d8;font-size:9px;font-weight:800;letter-spacing:.11em;text-align:left}
+.stat::after{position:absolute;top:0;right:13px;left:13px;height:1px;content:"";background:linear-gradient(90deg,transparent,#ffffff26,transparent)}
+.stat strong{margin-top:7px;color:#f5f6ff;font-size:clamp(17px,2.4vw,23px);font-variant-numeric:tabular-nums;letter-spacing:0}
+#level{color:#b5aaff}
+#score{color:#71e6c3}
+#moves{color:#ffcb78}
+#status{color:#cbd5f1}
+#timer{color:#8ed4ff}
+#status{font-size:10px}
+.economy-strip{gap:9px;margin:0 0 18px;color:#d7def1;font-size:11px}
+.economy-strip>span{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff08}
+.economy-strip>span:first-child::before{content:"◈";color:#ffd978;font-size:15px}
+.economy-strip>span:nth-child(2)::before{content:"★";color:#b8aaff;font-size:15px}
+.economy-strip strong{margin:0;color:#fff1b8;font-size:14px}
+.economy-strip button{min-height:38px;padding:8px 14px;border:1px solid #5ce1ba44;background:linear-gradient(135deg,#138d7e,#176a77);font-size:10px;letter-spacing:.05em}
+.mode-select,.challenge-select,.level-picker,.profile-screen{animation:screenEnter .4s cubic-bezier(.2,.8,.2,1) both}
+.menu-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:150px;margin:12px 0 20px;padding:clamp(18px,4vw,28px);overflow:hidden;border:1px solid #c4b8ff26;border-radius:23px;background:radial-gradient(circle at 88% 20%,#9077ff26,transparent 32%),linear-gradient(115deg,#51479344,#153c5544 75%);text-align:left}
+.menu-hero::after{position:absolute;right:-60px;bottom:-100px;width:240px;height:210px;border-radius:50%;content:"";background:#7964ff12;filter:blur(28px)}
+.menu-hero-copy{position:relative;z-index:1;max-width:500px}
+.menu-hero-kicker{color:#7de9c8;font-size:10px;font-weight:850;letter-spacing:.2em}
+.menu-hero h2{margin:8px 0;color:#fff;font-size:clamp(24px,5vw,36px);font-weight:850;letter-spacing:-.04em}
+.menu-hero p{max-width:420px;margin:0;color:#c0c9e2;font-size:13px;line-height:1.55}
+.menu-hero-art{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,27px);gap:6px;flex:0 0 auto;padding:10px;transform:rotate(7deg);animation:heroFloat 5s ease-in-out infinite}
+.hero-tile{width:27px;height:27px;border:1px solid #ffffff1f;border-radius:8px;background:#344366;box-shadow:inset 0 1px #ffffff13}
+.hero-tile.path{border-color:#76f0cb;background:linear-gradient(145deg,#5de0b7,#24a991);box-shadow:0 0 17px #48ddb755}
+.hero-tile.path:nth-child(2){animation:heroPulse 2.4s ease-in-out infinite}
+.hero-tile.path:nth-child(5){animation:heroPulse 2.4s .35s ease-in-out infinite}
+.hero-tile.path:nth-child(8){animation:heroPulse 2.4s .7s ease-in-out infinite}
+.mode-select h2,.challenge-select h2,.level-picker h2{margin:0 0 7px;color:#f5f6ff;font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.025em}
+.mode-select>p,.challenge-select>p,.level-picker>p{margin:0 0 17px;color:#aeb9d8;font-size:12px;line-height:1.5}
+.mode-card-grid{gap:12px}
+.mode-card{position:relative;min-height:116px;padding:17px;border-color:#ffffff18;border-radius:17px;background:linear-gradient(140deg,#ffffff0d,#ffffff05 75%);box-shadow:inset 0 1px #ffffff08;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.mode-card::after{position:absolute;right:13px;bottom:0;left:13px;height:1px;content:"";background:linear-gradient(90deg,transparent,#a99bff55,transparent);opacity:.5}
+.mode-card:hover:not(:disabled){border-color:#a99bff77;background:linear-gradient(140deg,#9b88ff22,#4ecbb311);box-shadow:0 12px 28px #080d1b55,0 0 20px #9b88ff14}
+.mode-icon{display:grid;place-items:center;grid-row:span 2;width:44px;height:44px;border:1px solid #b8aaff35;border-radius:14px;background:linear-gradient(145deg,#8a76f533,#557ad822);font-size:24px}
+.mode-card strong{align-self:end;color:#f6f7ff;font-size:14px}
+.mode-card span:last-child{color:#ffe49a;font-size:10px}
+.mode-best{font-weight:750}
+.mode-card.daily-done{border-color:#5ce1ba66;background:linear-gradient(140deg,#35bb8d1c,#ffffff05)}
+.menu-shortcuts{display:flex;justify-content:center;gap:8px;margin:16px 0 2px}
+.menu-shortcuts button{min-height:38px;padding:8px 13px;font-size:10px}
+.level-picker{padding:5px 0}
+.level-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:20px 0}
+.level-option{position:relative;min-height:145px;padding:14px 9px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:inset 0 1px #ffffff09;color:#fff;gap:7px}
+.level-option.unlocked{border-color:#9988ff77;background:linear-gradient(145deg,#705ee92b,#ffffff05)}
+.level-option.completed{border-color:#5ce1ba77;background:linear-gradient(145deg,#2caa8129,#ffffff05)}
+.level-card-icon{display:grid;place-items:center;width:37px;height:37px;margin:0 auto 2px;border:1px solid #c5baff38;border-radius:12px;background:#9c8aff1b;color:#d8d0ff;font-size:18px}
+.level-option.completed .level-card-icon{border-color:#5ce1ba55;background:#5ce1ba1b;color:#78f3ce}
+.level-option strong{font-size:11px;letter-spacing:.08em}
+.level-option span:not(.level-card-icon){color:#c7d0e7;font-size:10px;line-height:1.45}
+.level-option[disabled]{opacity:.47}
+.challenge-card-grid{gap:11px}
+.challenge-card{min-height:145px;padding:16px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);transition:transform .2s,border-color .2s,background .2s}
+.challenge-card:hover{border-color:#ffd97877;background:#ffd9780d}
+.challenge-card strong{color:#f5f6ff}
+.challenge-card span{color:#bac5df;font-size:11px;line-height:1.55}
+.utility-screen{margin:18px 0;animation:screenEnter .4s cubic-bezier(.2,.8,.2,1) both;text-align:left}
+.utility-view-open .stats,.utility-view-open .economy-strip{display:none}
+.utility-screen-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 10px}
+.utility-screen-heading h2{margin:0;color:#f5f6ff;font-size:clamp(22px,4vw,30px)}
+.utility-screen>p{color:#aeb9d8;font-size:13px;line-height:1.55}
+.settings-list{display:grid;gap:9px;margin:20px 0}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px;padding:14px 17px;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(145deg,#ffffff0c,#ffffff04)}
+.setting-copy strong{display:block;color:#f4f6ff;font-size:13px}
+.setting-copy small{display:block;margin-top:4px;color:#aab6d3;font-size:11px;line-height:1.4}
+.setting-toggle{position:relative;flex:0 0 50px;width:50px;height:29px}
+.setting-toggle input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.setting-switch{position:absolute;inset:0;border:1px solid #ffffff25;border-radius:999px;background:#27334e;transition:background .2s,border-color .2s}
+.setting-switch::after{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;content:"";background:#b3bfd9;box-shadow:0 2px 6px #0005;transition:transform .2s,background .2s}
+.setting-toggle input:checked+.setting-switch{border-color:#4fe0b477;background:#18776d}
+.setting-toggle input:checked+.setting-switch::after{transform:translateX(21px);background:#a1ffe1}
+.setting-toggle input:focus-visible+.setting-switch{outline:3px solid #ffd978;outline-offset:3px}
+.settings-feedback{min-height:20px;color:#90f2d1;font-size:12px}
+.settings-feedback.error{color:#ff9daf}
+.settings-actions{display:flex;justify-content:flex-end;gap:8px}
+.instruction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:20px 0}
+.instruction-card{min-width:0;padding:17px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);text-align:center}
+.instruction-card h3{margin:12px 0 6px;color:#f2f4ff;font-size:14px}
+.instruction-card p{margin:0;color:#aeb9d8;font-size:11px;line-height:1.55}
+.instruction-board{display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:4px;min-height:80px;align-content:center}
+.instruction-tile{width:24px;height:24px;border:1px solid #ffffff18;border-radius:6px;background:#344363}
+.instruction-tile.safe{border-color:#72ebca;background:#37bd9b;box-shadow:0 0 10px #38c99744}
+.instruction-tile.trap{border-color:#ff9daf;background:#bb4b69}
+.instruction-arrow{display:flex;align-items:center;justify-content:center;min-height:80px;color:#ffd978;font-size:30px;font-weight:800}
+.instruction-footer{display:flex;justify-content:center;margin-top:18px}
+.mode-select>h2{text-align:center}
+.mode-select>p{text-align:center}
+.menu-shortcuts{margin-top:18px}
+.profile-screen{max-width:760px;margin:18px auto}
+.profile-section h3{color:#b7aaff}
+.profile-stat,.achievement-badge,.leaderboard li{border-color:#ffffff14;background:#ffffff08}
+.achievement-badge.unlocked{background:#18776d55}
+.result-backdrop,.shop-backdrop{background:#050a17d9}
+.result-card,.shop-panel{border-color:#ffffff2b;border-radius:24px;background:radial-gradient(circle at 90% 0%,#9180ff22,transparent 38%),linear-gradient(145deg,#202d4d,#121d35 78%);box-shadow:0 30px 90px #020611b3,0 0 40px #8875f51a}
+.result-card h2{font-weight:900;letter-spacing:-.035em}
+.result-card.victory h2{color:#77f1ca}
+.result-card.game-over h2{color:#ff9daf}
+.result-actions button{min-height:44px}
+.powerup-controls button{border:1px solid #ffffff18;border-radius:12px}
+.board-wrap{margin:20px auto}
+.tile{box-shadow:inset 0 1px #ffffff12}
+.tile.done{background:linear-gradient(145deg,#45dcb0,#2188a2);border-color:#9bffe3}
+.controls{gap:7px}
+.controls button{margin:0 2px}
+.loading-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#202c4d,#090f20 68%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.loading-screen.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loading-content{display:grid;justify-items:center;gap:14px;color:#c6c0ff;font-size:10px;font-weight:850;letter-spacing:.22em}
+.loading-mark{display:grid;place-items:center;width:82px;height:82px;border:1px solid #b8aaff66;border-radius:24px;background:linear-gradient(145deg,#8a76f544,#29c5a133);box-shadow:0 0 45px #8a76f544;animation:loaderPulse 1s ease-in-out infinite alternate}
+.loading-mark svg{width:52px;height:52px}
+.loading-track{width:132px;height:3px;overflow:hidden;border-radius:9px;background:#ffffff18}
+.loading-track::after{display:block;width:45%;height:100%;border-radius:inherit;content:"";background:linear-gradient(90deg,#8c7bff,#5ce1ba);animation:loadingSweep .8s ease-in-out infinite alternate}
+body.animations-off *,body.animations-off *::before,body.animations-off *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+@keyframes ambientDrift{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(24px,-32px,0) rotate(18deg)}}
+@keyframes heroFloat{0%,100%{transform:rotate(7deg) translateY(0)}50%{transform:rotate(4deg) translateY(-7px)}}
+@keyframes heroPulse{0%,100%{box-shadow:0 0 9px #48ddb744}50%{box-shadow:0 0 20px #48ddb799}}
+@keyframes screenEnter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes loaderPulse{from{transform:scale(.96);box-shadow:0 0 20px #8a76f533}to{transform:scale(1.04);box-shadow:0 0 48px #8a76f566}}
+@keyframes loadingSweep{from{transform:translateX(-20%)}to{transform:translateX(145%)}}
+@media(max-width:760px){.game{border-radius:23px}.game-header{align-items:flex-start;flex-direction:column}.utility-controls{justify-content:flex-start}.level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.instruction-grid{grid-template-columns:1fr}.instruction-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:0 12px;text-align:left}.instruction-board,.instruction-arrow{grid-row:span 2}.instruction-card h3{align-self:end;margin:0 0 5px}.instruction-card p{align-self:start}}
+@media(max-width:580px){.game{padding:18px;border-radius:20px}.brand-mark{flex-basis:52px;width:52px;height:52px;border-radius:16px}.brand-mark svg{width:37px;height:37px}.menu-hero{min-height:132px}.menu-hero-art{grid-template-columns:repeat(3,21px);gap:4px}.hero-tile{width:21px;height:21px;border-radius:6px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{min-height:67px;padding:10px 7px;font-size:8px}.stat strong{font-size:17px}.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.level-option{min-height:128px}.economy-strip{gap:6px}.economy-strip>span{padding:6px 9px}.mode-card{min-height:96px}.utility-controls{width:100%}.utility-controls button{flex:1 1 auto}}
+@media(max-width:390px){.game{padding:15px}.game-header h1{font-size:22px}.game-tagline{font-size:11px}.utility-controls button{padding:8px;font-size:9px}.menu-hero{padding:16px}.menu-hero-art{grid-template-columns:repeat(3,17px);gap:3px}.hero-tile{width:17px;height:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:61px}.instruction-card{grid-template-columns:72px minmax(0,1fr);padding:13px}.instruction-board{grid-template-columns:repeat(3,19px)}.instruction-tile{width:19px;height:19px}}
 </style>
 </head>
 <body>
+<div class="ambient-shapes" aria-hidden="true">
+ <span class="ambient-shape one"></span>
+ <span class="ambient-shape two"></span>
+ <span class="ambient-shape three"></span>
+ <span class="ambient-shape four"></span>
+</div>
 <div class="game">
-<h1> TILE MEMORY </h1>
-<p class="subtitle">Remember the path. Avoid the traps. Reach the goal!</p>
+<header class="game-header">
+ <div class="brand-lockup">
+  <div class="brand-mark" aria-hidden="true">
+   <svg viewBox="0 0 48 48" fill="none">
+    <rect x="4" y="4" width="17" height="17" rx="5" fill="#9E8CFF"/>
+    <rect x="27" y="4" width="17" height="17" rx="5" fill="#53699F"/>
+    <rect x="4" y="27" width="17" height="17" rx="5" fill="#53699F"/>
+    <rect x="27" y="27" width="17" height="17" rx="5" fill="#5CE1BA"/>
+    <path d="M12.5 12.5h15M35.5 12.5v15h-15M12.5 35.5h15" stroke="#F7F8FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </div>
+  <div class="brand-copy"><span class="brand-kicker">THE MEMORY PUZZLE</span><h1>TILE <span>MEMORY</span></h1></div>
+ </div>
+ <div class="utility-controls" aria-label="Game options">
+  <button id="musicToggle" class="music-button" type="button" aria-pressed="false">MUSIC: OFF</button>
+  <button id="howToPlayOpen" class="secondary" type="button">HOW TO PLAY</button>
+  <button id="settingsOpen" class="secondary" type="button">SETTINGS</button>
+  <button id="profileOpen" class="secondary" type="button">PROFILE</button>
+ </div>
+</header>
+<p class="subtitle game-tagline">Remember the path. Avoid the traps. Reach the goal!</p>
 
 <div class="stats">
  <div class="stat"><span id="levelLabel">LEVEL</span><strong id="level">1</strong></div>
@@ -169,11 +348,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="stat">TIME<strong id="timer">0</strong></div>
 </div>
 
-<div class="utility-controls">
- <button id="musicToggle" class="music-button" type="button" aria-pressed="false">MUSIC: OFF</button>
- <button id="profileOpen" class="secondary" type="button">PROFILE</button>
-</div>
-
 <div class="economy-strip" aria-live="polite">
  <span>COINS<strong id="coins">0</strong></span>
  <span>STARS<strong id="stars">0</strong></span>
@@ -181,6 +355,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <section id="modeSelect" class="mode-select" aria-label="Game mode selection">
+ <div class="menu-hero">
+  <div class="menu-hero-copy">
+   <span class="menu-hero-kicker">A LITTLE FOCUS GOES A LONG WAY</span>
+   <h2>Ready, player?</h2>
+   <p>Remember the safe tiles, find your path, and build your streak. Choose a mode to begin.</p>
+  </div>
+  <div class="menu-hero-art" aria-hidden="true">
+   <span class="hero-tile"></span><span class="hero-tile path"></span><span class="hero-tile"></span>
+   <span class="hero-tile"></span><span class="hero-tile path"></span><span class="hero-tile"></span>
+   <span class="hero-tile"></span><span class="hero-tile path"></span><span class="hero-tile"></span>
+  </div>
+ </div>
  <h2>Choose Your Mode</h2>
  <p id="modeNotice">Pick a way to test your memory.</p>
  <div class="mode-card-grid" id="modeCards"></div>
@@ -191,6 +377,55 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <h2>Choose a Challenge</h2>
  <p>Each challenge has its own objective and board rules.</p>
  <div class="challenge-card-grid" id="challengeCards"></div>
+</section>
+
+<section id="settingsScreen" class="utility-screen hidden" aria-label="Game settings">
+ <header class="utility-screen-heading"><h2>Settings</h2><button id="settingsBack" class="secondary" type="button">BACK</button></header>
+ <p>Make Tile Memory feel right for you. Your preferences are saved on this device.</p>
+ <div class="settings-list">
+  <label class="setting-row">
+   <span class="setting-copy"><strong>Sound effects</strong><small>Game sounds, tile feedback, and countdown tones.</small></span>
+   <span class="setting-toggle"><input id="soundSetting" type="checkbox" aria-label="Sound effects"><span class="setting-switch"></span></span>
+  </label>
+  <label class="setting-row">
+   <span class="setting-copy"><strong>Background music</strong><small>A gentle soundtrack while you play.</small></span>
+   <span class="setting-toggle"><input id="musicSetting" type="checkbox" aria-label="Background music"><span class="setting-switch"></span></span>
+  </label>
+  <label class="setting-row">
+   <span class="setting-copy"><strong>Animations</strong><small>Tile flips, transitions, and ambient motion.</small></span>
+   <span class="setting-toggle"><input id="animationsSetting" type="checkbox" aria-label="Animations"><span class="setting-switch"></span></span>
+  </label>
+ </div>
+ <p id="settingsFeedback" class="settings-feedback" aria-live="polite"></p>
+ <div class="settings-actions"><button id="settingsDone" type="button">DONE</button></div>
+</section>
+
+<section id="howToPlayScreen" class="utility-screen hidden" aria-label="How to play">
+ <header class="utility-screen-heading"><h2>How to play</h2><button id="howToPlayBack" class="secondary" type="button">BACK</button></header>
+ <p>Watch the path during the preview, then recreate it one row at a time.</p>
+ <div class="instruction-grid">
+  <article class="instruction-card">
+   <div class="instruction-board" aria-hidden="true">
+    <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
+    <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
+    <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
+   </div>
+   <h3>1. Remember</h3><p>Green tiles show the safe path. Take a moment to memorize their positions.</p>
+  </article>
+  <article class="instruction-card">
+   <div class="instruction-arrow" aria-hidden="true">↑</div>
+   <h3>2. Climb</h3><p>Start at the bottom and choose one safe tile in each row to reach the goal.</p>
+  </article>
+  <article class="instruction-card">
+   <div class="instruction-board" aria-hidden="true">
+    <span class="instruction-tile"></span><span class="instruction-tile trap"></span><span class="instruction-tile"></span>
+    <span class="instruction-tile safe"></span><span class="instruction-tile"></span><span class="instruction-tile"></span>
+    <span class="instruction-tile"></span><span class="instruction-tile"></span><span class="instruction-tile"></span>
+   </div>
+   <h3>3. Avoid traps</h3><p>A wrong tile ends most runs. Use your hints, shields, and time bonuses wisely.</p>
+  </article>
+ </div>
+ <div class="instruction-footer"><button id="howToPlayDone" type="button">GOT IT — LET'S PLAY</button></div>
 </section>
 
 <section id="profileScreen" class="profile-screen hidden" aria-label="Player profile">
@@ -301,6 +536,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </section>
 </div>
 
+<div id="loadingScreen" class="loading-screen" role="status" aria-label="Loading Tile Memory">
+ <div class="loading-content">
+  <div class="loading-mark" aria-hidden="true">
+   <svg viewBox="0 0 48 48" fill="none">
+    <rect x="4" y="4" width="17" height="17" rx="5" fill="#9E8CFF"/>
+    <rect x="27" y="4" width="17" height="17" rx="5" fill="#53699F"/>
+    <rect x="4" y="27" width="17" height="17" rx="5" fill="#53699F"/>
+    <rect x="27" y="27" width="17" height="17" rx="5" fill="#5CE1BA"/>
+    <path d="M12.5 12.5h15M35.5 12.5v15h-15M12.5 35.5h15" stroke="#F7F8FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </div>
+  <span>LOADING TILE MEMORY</span>
+  <div class="loading-track" aria-hidden="true"></div>
+ </div>
+</div>
+
 <script>
 const LEVELS=[
  {name:"First Steps",columns:4,path:[1,3,0,2],memorizeMs:6500},
@@ -313,7 +564,24 @@ const STORAGE_KEY="tileMemoryProgressV2";
 const MODE_STORAGE_KEY="tileMemoryModesV1";
 const PROFILE_KEY="tileMemoryProfileV1";
 const LEADERBOARD_KEY="tileMemoryLeaderboardV1";
+const SETTINGS_KEY="tileMemorySettingsV1";
 const MAX_ENDLESS_ROUND=20;
+function loadSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));
+  return{
+   sound:typeof saved?.sound==="boolean"?saved.sound:true,
+   music:typeof saved?.music==="boolean"?saved.music:false,
+   animations:typeof saved?.animations==="boolean"?saved.animations:true
+  };
+ }catch{return{sound:true,music:false,animations:true}}
+}
+function saveSettings(){
+ try{
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify({sound:soundEnabled,music:musicEnabled,animations:animationsEnabled}));
+  return true;
+ }catch{return false}
+}
 const AVATARS=["🎮","🌈","⚡","🌟","🚀","💎","🍀","🔥"];
 const MODE_CARDS=[
  {id:"classic",title:"Classic",icon:"🧩",description:"The original five-level Tile Memory journey."},
@@ -451,6 +719,12 @@ modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,progres
 let selectedAvatar=playerProfile.avatar;
 let profileFromGame=false;
 let profilePausedGame=false;
+let utilityReturnScreen="modeSelect";
+let utilityPausedGame=false;
+let settings=loadSettings();
+let soundEnabled=settings.sound;
+let musicEnabled=settings.music;
+let animationsEnabled=settings.animations;
 let gameMode="classic";
 let activeChallengeId=CHALLENGES[0].id;
 let modeRound=1;
@@ -479,7 +753,6 @@ let started=false;
 let blockerCol=0;
 let tiles=[];
 let audioContext=null;
-let musicEnabled=false;
 let musicOscillator=null;
 let musicGain=null;
 let musicInterval=null;
@@ -494,6 +767,7 @@ let shopPausedGame=false;
 let levelReward={stars:0,newStars:0,coins:0};
 
 const board=document.getElementById("board");
+const gameRoot=document.querySelector(".game");
 const message=document.getElementById("message");
 const overlay=document.getElementById("overlay");
 const startBtn=document.getElementById("start");
@@ -529,6 +803,11 @@ const modeCards=document.getElementById("modeCards");
 const challengeSelect=document.getElementById("challengeSelect");
 const challengeCards=document.getElementById("challengeCards");
 const activeModeLabel=document.getElementById("activeModeLabel");
+const settingsScreen=document.getElementById("settingsScreen");
+const howToPlayScreen=document.getElementById("howToPlayScreen");
+const soundSetting=document.getElementById("soundSetting");
+const musicSetting=document.getElementById("musicSetting");
+const animationsSetting=document.getElementById("animationsSetting");
 
 function savePlayerProfile(){
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(playerProfile));return true}catch{return false}
@@ -678,8 +957,19 @@ function recordPowerupUse(type){
 }
 
 function openProfile(){
- profileFromGame=!playArea.classList.contains("hidden");
- profilePausedGame=profileFromGame&&started&&phase!=="paused";
+ const utilityVisible=!settingsScreen.classList.contains("hidden")||!howToPlayScreen.classList.contains("hidden");
+ if(utilityVisible){
+  profileFromGame=utilityReturnScreen==="playArea";
+  profilePausedGame=profileFromGame&&started&&phase==="paused";
+  settingsScreen.classList.add("hidden");
+  howToPlayScreen.classList.add("hidden");
+  gameRoot.classList.remove("utility-view-open");
+  utilityPausedGame=false;
+  utilityReturnScreen="modeSelect";
+ }else{
+  profileFromGame=!playArea.classList.contains("hidden");
+  profilePausedGame=profileFromGame&&started&&phase!=="paused";
+ }
  if(profilePausedGame)pauseGame();
  selectedAvatar=playerProfile.avatar;
  modeSelect.classList.add("hidden");
@@ -727,6 +1017,7 @@ function getAudioContext(){
 }
 
 function playTone(frequency,duration,delay=0,volume=.07){
+ if(!soundEnabled)return;
  const context=getAudioContext();
  if(!context)return;
  const oscillator=context.createOscillator();
@@ -789,6 +1080,62 @@ function stopBackgroundMusic(){
 function updateMusicButton(){
  musicToggle.textContent=`MUSIC: ${musicEnabled?"ON":"OFF"}`;
  musicToggle.setAttribute("aria-pressed",String(musicEnabled));
+ musicSetting.checked=musicEnabled;
+}
+
+function updateSettingsControls(){
+ soundSetting.checked=soundEnabled;
+ musicSetting.checked=musicEnabled;
+ animationsSetting.checked=animationsEnabled;
+ document.body.classList.toggle("animations-off",!animationsEnabled);
+ updateMusicButton();
+}
+
+function showSettingsSaveResult(saved){
+ const feedback=document.getElementById("settingsFeedback");
+ feedback.classList.toggle("error",!saved);
+ feedback.textContent=saved?"Preferences saved on this device.":"Preferences could not be saved in this browser.";
+}
+
+function openUtilityScreen(screenId){
+ const target=document.getElementById(screenId);
+ if(!target||!target.classList.contains("hidden"))return;
+ const screens=[modeSelect,challengeSelect,profileScreen,levelPicker,playArea,settingsScreen,howToPlayScreen];
+ const utilityAlreadyOpen=!settingsScreen.classList.contains("hidden")||!howToPlayScreen.classList.contains("hidden");
+ if(!utilityAlreadyOpen){
+  utilityReturnScreen=screens.find(screen=>!screen.classList.contains("hidden"))?.id||"modeSelect";
+  utilityPausedGame=utilityReturnScreen==="playArea"&&started&&phase!=="paused";
+  if(utilityPausedGame)pauseGame();
+ }
+ screens.forEach(screen=>screen.classList.add("hidden"));
+ target.classList.remove("hidden");
+ gameRoot.classList.add("utility-view-open");
+ if(screenId==="settingsScreen")updateSettingsControls();
+}
+
+function closeUtilityScreen(){
+ settingsScreen.classList.add("hidden");
+ howToPlayScreen.classList.add("hidden");
+ gameRoot.classList.remove("utility-view-open");
+ const returnScreen=document.getElementById(utilityReturnScreen);
+ if(returnScreen)returnScreen.classList.remove("hidden");
+ if(utilityPausedGame&&phase==="paused")resumeGame();
+ utilityPausedGame=false;
+ utilityReturnScreen="modeSelect";
+}
+
+function updateSetting(preference,value){
+ if(preference==="sound")soundEnabled=value;
+ else if(preference==="music"){
+  musicEnabled=value;
+  if(musicEnabled)startBackgroundMusic();
+  else stopBackgroundMusic();
+ }else if(preference==="animations"){
+  animationsEnabled=value;
+  document.body.classList.toggle("animations-off",!animationsEnabled);
+ }
+ updateSettingsControls();
+ showSettingsSaveResult(saveSettings());
 }
 
 function updatePowerupControls(){
@@ -887,10 +1234,7 @@ function activateTimeBonus(){
 }
 
 function toggleMusic(){
- musicEnabled=!musicEnabled;
- updateMusicButton();
- if(musicEnabled)startBackgroundMusic();
- else stopBackgroundMusic();
+ updateSetting("music",!musicEnabled);
 }
 
 function saveProgress(){
@@ -931,7 +1275,7 @@ function renderLevelPicker(){
     button.setAttribute("aria-label",`Level ${index+1}, ${unlocked?(completed?"completed":"unlocked"):"locked"}`);
    const earnedStars=progress.levelStars[index]||0;
    const starLabel=completed?`<br>${"★".repeat(earnedStars)}${"☆".repeat(3-earnedStars)}`:"";
-   button.innerHTML=`<strong>${unlocked?"LEVEL "+(index+1):"LOCKED"}</strong><span>${item.name}<br>${item.columns} × ${item.path.length} tiles${starLabel}</span>`;
+   button.innerHTML=`<span class="level-card-icon" aria-hidden="true">${completed?"✓":unlocked?"✦":"🔒"}</span><strong>${unlocked?"LEVEL "+(index+1):"LOCKED"}</strong><span>${item.name}<br>${item.columns} × ${item.path.length} tiles${starLabel}</span>`;
     button.addEventListener("click",()=>selectLevel(index));
     levelGrid.appendChild(button);
  });
@@ -990,6 +1334,11 @@ function showModeSelection(){
  stopTimers();
  hideResult();
  profileScreen.classList.add("hidden");
+ settingsScreen.classList.add("hidden");
+ howToPlayScreen.classList.add("hidden");
+ gameRoot.classList.remove("utility-view-open");
+ utilityPausedGame=false;
+ utilityReturnScreen="modeSelect";
  modeSelect.classList.remove("hidden");
  challengeSelect.classList.add("hidden");
  levelPicker.classList.add("hidden");
@@ -1621,13 +1970,23 @@ document.getElementById("resultNext").addEventListener("click",advanceLevel);
 document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
 document.getElementById("modeBack").addEventListener("click",showModeSelection);
 document.getElementById("challengeBack").addEventListener("click",showModeSelection);
+document.getElementById("settingsOpen").addEventListener("click",()=>openUtilityScreen("settingsScreen"));
+document.getElementById("settingsBack").addEventListener("click",closeUtilityScreen);
+document.getElementById("settingsDone").addEventListener("click",closeUtilityScreen);
+document.getElementById("howToPlayOpen").addEventListener("click",()=>openUtilityScreen("howToPlayScreen"));
+document.getElementById("howToPlayBack").addEventListener("click",closeUtilityScreen);
+document.getElementById("howToPlayDone").addEventListener("click",closeUtilityScreen);
+soundSetting.addEventListener("change",()=>updateSetting("sound",soundSetting.checked));
+musicSetting.addEventListener("change",()=>updateSetting("music",musicSetting.checked));
+animationsSetting.addEventListener("change",()=>updateSetting("animations",animationsSetting.checked));
 document.getElementById("profileOpen").addEventListener("click",openProfile);
 document.getElementById("profileMenu").addEventListener("click",returnToMenuFromProfile);
 document.getElementById("profileContinue").addEventListener("click",continueFromProfile);
 profileForm.addEventListener("submit",saveProfileForm);
 document.addEventListener("keydown",event=>{
  if(event.key!=="Escape")return;
- if(!shopBackdrop.classList.contains("hidden"))closeShop();
+ if(!settingsScreen.classList.contains("hidden")||!howToPlayScreen.classList.contains("hidden"))closeUtilityScreen();
+ else if(!shopBackdrop.classList.contains("hidden"))closeShop();
  else if(resultBackdrop.classList.contains("hidden"))pauseGame();
 });
 
@@ -1636,7 +1995,13 @@ renderModeCards();
 renderChallengeCards();
 renderLevelPicker();
 renderShop();
-updateMusicButton();
+updateSettingsControls();
+if(musicEnabled)startBackgroundMusic();
+window.addEventListener("load",()=>{
+ const loadingScreen=document.getElementById("loadingScreen");
+ setTimeout(()=>loadingScreen.classList.add("is-done"),420);
+ setTimeout(()=>loadingScreen.remove(),950);
+},{once:true});
 </script>
 </body>
 </html>
