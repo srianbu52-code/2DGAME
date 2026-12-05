@@ -7,44 +7,46 @@
 <title>Tile Memory</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#10162f,#25205b,#171b38);
- color:white;display:flex;justify-content:center;align-items:center;
- padding:20px;
-}
-.game{
- width:100%;max-width:570px;text-align:center;
- background:#202747;padding:25px;border-radius:22px;
- box-shadow:0 15px 45px #0008;
-}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(135deg,#10162f,#25205b,#171b38);color:white;display:flex;justify-content:center;align-items:center;padding:20px}
+.game{width:100%;max-width:680px;text-align:center;background:#202747;padding:clamp(16px,4vw,28px);border-radius:22px;box-shadow:0 15px 45px #0008;animation:arrive .45s ease-out both}
 h1{color:#a99bff;margin:5px}
 .subtitle{color:#c4c9df}
-.stats{display:flex;justify-content:space-around;margin:20px 0}
-.stat{background:#303b60;padding:12px;border-radius:12px;min-width:95px}
-.stat strong{display:block;color:#a99bff;font-size:22px;margin-top:5px}
-#message{min-height:48px;color:#ffe69b;font-weight:bold}
-.board{
- display:grid;grid-template-columns:repeat(5,1fr);
- gap:9px;margin:20px auto;max-width:420px;
-}
-.tile{
- aspect-ratio:1;background:#414d72;border:2px solid #657399;
- border-radius:12px;cursor:pointer;transition:.2s;
-}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:20px 0}
+.stat{background:#303b60;padding:10px 6px;border-radius:10px;min-width:0;color:#cbd2f2;font-size:12px}
+.stat strong{display:block;color:#a99bff;font-size:21px;margin-top:5px}
+#status{font-size:12px}
+#message{min-height:28px;color:#ffe69b;font-weight:bold}
+#overlay{margin:10px 0 16px;color:#cbd2f2;line-height:1.5;min-height:24px}
+.board{--columns:5;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(4px,1.5vw,9px);width:min(100%,520px);margin:18px auto}
+.tile{aspect-ratio:1;min-width:0;background:#414d72;border:2px solid #657399;border-radius:clamp(5px,1.8vw,12px);cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;touch-action:manipulation;padding:0}
+.tile:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 5px 14px #0004}
 .tile:disabled{cursor:default}
-.tile.safe{background:#38c997;border-color:#8bffda}
-.tile.wrong{background:#e85b77}
-.tile.blocker{background:#e89b42;border-color:#ffd28c}
-.tile.done{background:#3985d8;border-color:#a2d5ff}
-button{
- border:0;border-radius:10px;padding:12px 20px;
- margin:6px;background:#8875f5;color:white;
- font-size:15px;font-weight:bold;cursor:pointer;
-}
-button:hover{filter:brightness(1.15)}
+.tile.safe{background:#38c997;border-color:#8bffda;animation:glow .7s ease-in-out infinite alternate}
+.tile.wrong{background:#e85b77;border-color:#ff9daf;animation:shake .25s ease-in-out}
+.tile.blocker{background:#e89b42;border-color:#ffd28c;box-shadow:inset 0 0 0 3px #ffd28c66}
+.tile.done{background:#3985d8;border-color:#a2d5ff;animation:pop .2s ease-out}
+button{border:0;border-radius:10px;padding:12px 18px;margin:5px;background:#8875f5;color:white;font-size:14px;font-weight:bold;cursor:pointer;transition:filter .18s,transform .18s,background .18s}
+button:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
 button:disabled{opacity:.5;cursor:not-allowed}
-#overlay{margin:15px 0;color:#cbd2f2;line-height:1.6}
+.secondary{background:#465477}
+.hidden{display:none!important}
+.level-picker{margin:20px 0;animation:arrive .35s ease-out both}
+.level-picker h2{font-size:20px;margin:8px 0;color:#e3e5ff}
+.level-picker p{color:#c4c9df;margin:8px 0 16px}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.level-option{min-width:0;min-height:88px;margin:0;padding:10px 5px;background:#303b60;border:1px solid #516083;border-radius:10px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.level-option strong{font-size:15px}
+.level-option span{font-size:11px;line-height:1.25;color:#cbd2f2}
+.level-option.unlocked{border-color:#8875f5;background:#39466d}
+.level-option.completed{border-color:#38c997;background:#27574f}
+.level-option[disabled]{opacity:.48}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{from{box-shadow:0 0 4px #38c99755}to{box-shadow:0 0 18px #38c997aa}}
+@keyframes pop{50%{transform:scale(.9)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:480px){body{padding:10px}.game{border-radius:16px}.level-grid{gap:5px}.level-option{min-height:78px}.level-option span{font-size:10px}.stats{gap:4px}.stat{font-size:9px;padding:8px 3px}.stat strong{font-size:16px}#status{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -55,39 +57,67 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="stats">
  <div class="stat">LEVEL<strong id="level">1</strong></div>
  <div class="stat">SCORE<strong id="score">0</strong></div>
+ <div class="stat">MOVES<strong id="moves">0</strong></div>
+ <div class="stat">STATUS<strong id="status">READY</strong></div>
  <div class="stat">TIME<strong id="timer">0</strong></div>
 </div>
 
-<div id="message">Welcome! Press Start Game.</div>
-<div id="overlay">
- Memorize the green tiles. Then cross the board safely
- from the bottom row to the top row.
-</div>
+<section class="level-picker" id="levelPicker" aria-label="Level selection">
+ <h2>Choose a level</h2>
+ <p id="selectionStatus">Complete each level to unlock the next one.</p>
+ <div class="level-grid" id="levelGrid"></div>
+ <button id="continue" class="secondary" disabled>CONTINUE</button>
+ <button id="newGame">NEW GAME</button>
+</section>
 
-<div class="board" id="board"></div>
-
-<button id="start">NEW GAME</button>
-<button id="restart">RESTART</button>
-<button id="next" disabled>NEXT LEVEL</button>
+<section id="playArea" class="hidden" aria-live="polite">
+ <div id="message">Select a level to begin.</div>
+ <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
+ <div class="board" id="board"></div>
+ <div class="controls">
+    <button id="levelPickerButton" class="secondary">LEVELS</button>
+    <button id="restart">RESTART</button>
+    <button id="next" disabled>NEXT LEVEL</button>
+    <button id="start">NEW GAME</button>
+ </div>
+</section>
 </div>
 
 <script>
-const paths = [
- [2,1,1,3,4],
- [1,2,3,2,4],
- [3,2,1,2,3],
- [1,3,2,4,3],
- [2,4,3,1,2],
- [4,2,3,1,4]
+const LEVELS=[
+ {name:"First Steps",columns:4,path:[1,3,0,2],memorizeMs:6500},
+ {name:"Wider Way",columns:5,path:[2,0,3,1,4],memorizeMs:5500},
+ {name:"Trap Garden",columns:6,path:[4,1,5,2,0,3],memorizeMs:4500},
+ {name:"Moving Floor",columns:6,path:[1,4,2,5,3,0],memorizeMs:4000,movingObstacle:true},
+ {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75}
 ];
-
-let level=0;
-let score=0;
-let time=0;
+const STORAGE_KEY="tileMemoryProgressV2";
+const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null)});
+function loadProgress(){
+ try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(!saved||typeof saved!=="object")return emptyProgress();
+    const progress=emptyProgress();
+    progress.completedLevels=Array.isArray(saved.completedLevels)?saved.completedLevels.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVELS.length):[];
+    progress.unlockedLevel=Math.max(0,Math.min(LEVELS.length-1,Number.isInteger(saved.unlockedLevel)?saved.unlockedLevel:0),...progress.completedLevels);
+    progress.currentLevel=Math.max(0,Math.min(progress.unlockedLevel,Number.isInteger(saved.currentLevel)?saved.currentLevel:0));
+    progress.score=Number.isFinite(saved.score)?Math.max(0,saved.score):0;
+    progress.moves=Number.isFinite(saved.moves)?Math.max(0,saved.moves):0;
+    progress.time=Number.isFinite(saved.time)?Math.max(0,saved.time):0;
+    progress.active=saved.active===true;
+    if(Array.isArray(saved.bestTimes))progress.bestTimes=progress.bestTimes.map((_,i)=>Number.isFinite(saved.bestTimes[i])?saved.bestTimes[i]:null);
+    return progress;
+ }catch{return emptyProgress()}
+}
+let progress=loadProgress();
+let level=progress.currentLevel;
+let score=progress.score;
+let moves=progress.moves;
+let time=progress.time;
 let timerInterval=null;
 let blockerInterval=null;
 let memorizeTimeout=null;
-let currentRow=4;
+let currentRow=0;
 let playing=false;
 let started=false;
 let blockerCol=0;
@@ -98,143 +128,190 @@ const message=document.getElementById("message");
 const overlay=document.getElementById("overlay");
 const startBtn=document.getElementById("start");
 const nextBtn=document.getElementById("next");
+const levelPicker=document.getElementById("levelPicker");
+const playArea=document.getElementById("playArea");
+const levelGrid=document.getElementById("levelGrid");
+const continueBtn=document.getElementById("continue");
 
-function makeBoard(){
- board.innerHTML="";
- tiles=[];
- for(let r=0;r<5;r++){
-  tiles[r]=[];
-  for(let c=0;c<5;c++){
-   const tile=document.createElement("button");
-   tile.className="tile";
-   tile.disabled=true;
-   tile.setAttribute("aria-label",`Row ${r+1}, Column ${c+1}`);
-   tile.onclick=()=>chooseTile(r,c);
-   board.appendChild(tile);
-   tiles[r][c]=tile;
-  }
- }
+function saveProgress(){
+ progress={...progress,currentLevel:level,score,moves,time};
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}catch{}
 }
 
 function updateHUD(){
  document.getElementById("level").textContent=level+1;
  document.getElementById("score").textContent=score;
+ document.getElementById("moves").textContent=moves;
  document.getElementById("timer").textContent=time;
+}
+
+function setStatus(text){document.getElementById("status").textContent=text}
+
+function renderLevelPicker(){
+ levelGrid.innerHTML="";
+ LEVELS.forEach((item,index)=>{
+    const unlocked=index<=progress.unlockedLevel;
+    const completed=progress.completedLevels.includes(index);
+    const button=document.createElement("button");
+    button.className=`level-option${unlocked?" unlocked":""}${completed?" completed":""}`;
+    button.disabled=!unlocked;
+    button.setAttribute("aria-label",`Level ${index+1}, ${unlocked?(completed?"completed":"unlocked"):"locked"}`);
+    button.innerHTML=`<strong>${unlocked?"LEVEL "+(index+1):"LOCKED"}</strong><span>${item.name}<br>${item.columns} × ${item.path.length} tiles</span>`;
+    button.addEventListener("click",()=>selectLevel(index));
+    levelGrid.appendChild(button);
+ });
+ const hasSavedRun=progress.active;
+ continueBtn.disabled=!hasSavedRun;
+ continueBtn.textContent=hasSavedRun?`CONTINUE LEVEL ${progress.currentLevel+1}`:"CONTINUE";
+ document.getElementById("selectionStatus").textContent=progress.completedLevels.length
+    ?`${progress.completedLevels.length} of ${LEVELS.length} levels complete. Keep going!`
+    :"Complete each level to unlock the next one.";
+}
+
+function makeBoard(){
+ const config=LEVELS[level];
+ board.innerHTML="";
+ board.style.setProperty("--columns",config.columns);
+ tiles=[];
+ for(let r=0;r<config.path.length;r++){
+    tiles[r]=[];
+    for(let c=0;c<config.columns;c++){
+     const tile=document.createElement("button");
+     tile.className="tile";
+     tile.disabled=true;
+     tile.setAttribute("aria-label",`Row ${r+1}, Column ${c+1}`);
+     tile.onclick=()=>chooseTile(r,c);
+     board.appendChild(tile);
+     tiles[r][c]=tile;
+    }
+ }
 }
 
 function stopTimers(){
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
  clearTimeout(memorizeTimeout);
+ timerInterval=null;
+ blockerInterval=null;
  memorizeTimeout=null;
 }
 
-function startGame(){
+function showLevelSelection(){
+ playing=false;
+ started=false;
  stopTimers();
- level=0;
- score=0;
+ playArea.classList.add("hidden");
+ levelPicker.classList.remove("hidden");
+ renderLevelPicker();
+}
+
+function selectLevel(index){
+ if(index<0||index>progress.unlockedLevel)return;
+ level=index;
+ time=0;
  beginLevel();
 }
 
-function beginLevel(){
+function startGame(){
+ level=0;
+ score=0;
+ moves=0;
+ time=0;
+ beginLevel();
+}
+
+function beginLevel({resume=false}={}){
  stopTimers();
- currentRow=4;
+ const config=LEVELS[level];
+ currentRow=config.path.length-1;
  playing=false;
  started=true;
- time=0;
+ if(!resume)time=0;
  blockerCol=0;
  updateHUD();
  makeBoard();
+ levelPicker.classList.add("hidden");
+ playArea.classList.remove("hidden");
  nextBtn.disabled=true;
  startBtn.disabled=true;
+ progress.currentLevel=level;
+ progress.active=true;
+ saveProgress();
 
- const path=paths[level];
- const memorizeTime=level===0?7000:5000-level*300;
-
- message.textContent="MEMORIZE THE GREEN TILES!";
- overlay.textContent=`Level ${level+1}: Remember the safe path. You have ${Math.round(memorizeTime/1000)} seconds!`;
-
- // Show the safe path.
- for(let r=0;r<5;r++){
-  tiles[r][path[r]].classList.add("safe");
- }
-
- if(level>=3){
-  showBlocker();
-  blockerInterval=setInterval(showBlocker,1000);
- }
+ message.textContent="MEMORIZE THE SAFE TILES";
+ setStatus("MEMORIZE");
+ overlay.textContent=`Level ${level+1}: ${config.name}. Remember the green path; ${Math.ceil(config.memorizeMs/1000)} seconds.`;
+ config.path.forEach((column,row)=>tiles[row][column].classList.add("safe"));
 
  memorizeTimeout=setTimeout(()=>{
-  memorizeTimeout=null;
-  if(!started)return;
-  for(let r=0;r<5;r++){
-   for(let c=0;c<5;c++){
-    tiles[r][c].classList.remove("safe");
-    tiles[r][c].disabled=false;
-   }
-  }
-  if(level>=3) showBlocker();
-  playing=true;
-  message.textContent="YOUR TURN! Start from the BOTTOM row.";
-  overlay.textContent="Choose the correct tile in each row. Move upwards!";
-  startTimer();
- },memorizeTime);
+    memorizeTimeout=null;
+    if(!started)return;
+    tiles.flat().forEach(tile=>{
+     tile.classList.remove("safe");
+     tile.disabled=false;
+    });
+    playing=true;
+    if(config.movingObstacle){
+     showBlocker();
+     blockerInterval=setInterval(showBlocker,750);
+    }
+    message.textContent="YOUR TURN! Start from the bottom row.";
+   setStatus("PLAYING");
+    overlay.textContent="Choose one tile in each row and climb to the top.";
+    startTimer();
+ },config.memorizeMs);
 }
 
 function showBlocker(){
- if(level<3 || !playing)return;
- // Moving obstacle in the middle row.
- const r=2;
- tiles[r].forEach(t=>t.classList.remove("blocker"));
- tiles[r][blockerCol].classList.add("blocker");
- blockerCol=(blockerCol+1)%5;
+ if(!LEVELS[level].movingObstacle||!playing)return;
+ const row=Math.floor(LEVELS[level].path.length/2);
+ tiles[row].forEach(tile=>tile.classList.remove("blocker"));
+ tiles[row][blockerCol].classList.add("blocker");
+ blockerCol=(blockerCol+1)%LEVELS[level].columns;
 }
 
 function startTimer(){
  timerInterval=setInterval(()=>{
-  if(playing){
-   time++;
-   document.getElementById("timer").textContent=time;
-   if(level>=4 && time>=45){
-    loseGame("Time is up! Try again.");
-   }
-  }
+    if(!playing)return;
+    time++;
+    document.getElementById("timer").textContent=time;
+    saveProgress();
+    if(LEVELS[level].timeLimit&&time>=LEVELS[level].timeLimit)loseGame("Time is up. Restart and try the path again.");
  },1000);
 }
 
-function chooseTile(r,c){
- if(!playing || r!==currentRow)return;
-
- const correct=paths[level][r]===c;
-
- if(!correct){
-  tiles[r][c].classList.add("wrong");
-  loseGame("Oops! That was a trap. Try again!");
-  return;
- }
-
- tiles[r][c].classList.remove("blocker");
- tiles[r][c].classList.add("done");
- tiles[r][c].disabled=true;
- score+=10;
+function chooseTile(row,column){
+ if(!playing||row!==currentRow)return;
+ moves++;
+ const obstacleHit=LEVELS[level].movingObstacle&&row===Math.floor(LEVELS[level].path.length/2)&&tiles[row][column].classList.contains("blocker");
+ const correct=LEVELS[level].path[row]===column&&!obstacleHit;
  updateHUD();
- currentRow--;
-
- if(currentRow<0){
-  winLevel();
- }else{
-  message.textContent=`Correct! Now choose row ${currentRow+1}.`;
+ if(!correct){
+    tiles[row][column].classList.add("wrong");
+    loseGame(obstacleHit?"A moving obstacle blocked your tile. Try again!":"That tile was a trap. Try again!");
+    return;
  }
+ tiles[row][column].classList.add("done");
+ tiles[row][column].disabled=true;
+ score+=10;
+ currentRow--;
+ saveProgress();
+ updateHUD();
+ if(currentRow<0){winLevel()}
+ else message.textContent=`Correct! Now choose row ${currentRow+1}.`;
 }
 
 function loseGame(text){
  playing=false;
  started=false;
  stopTimers();
- tiles.flat().forEach(t=>t.disabled=true);
- message.textContent="GAME OVER!";
+ tiles.flat().forEach(tile=>tile.disabled=true);
+ message.textContent="TRY AGAIN";
+ setStatus("RETRY");
  overlay.textContent=text;
  startBtn.disabled=false;
+ progress.active=false;
+ saveProgress();
 }
 
 function winLevel(){
@@ -242,36 +319,41 @@ function winLevel(){
  started=false;
  stopTimers();
  score+=50;
+ progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
+ progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
+ progress.bestTimes[level]=progress.bestTimes[level]===null?time:Math.min(progress.bestTimes[level],time);
+ progress.active=false;
+ saveProgress();
  updateHUD();
-
- if(level===paths.length-1){
-  message.textContent="🏆 YOU COMPLETED ALL 6 LEVELS!";
-  overlay.textContent=`Amazing! Final score: ${score}. You are a Tile Memory Champion!`;
-  startBtn.disabled=false;
-  return;
+ setStatus("COMPLETE");
+ if(level===LEVELS.length-1){
+    message.textContent="ALL FIVE LEVELS COMPLETE!";
+    overlay.textContent=`Final level cleared in ${time} seconds. Your best time is saved.`;
+ }else{
+    message.textContent=`LEVEL ${level+1} COMPLETE!`;
+    overlay.textContent=`The next level is unlocked. Completed in ${time} seconds.`;
+    nextBtn.disabled=false;
  }
-
- message.textContent=`🎉 LEVEL ${level+1} COMPLETED!`;
- overlay.textContent=`Great job! You earned 50 bonus points. Your time was ${time} seconds.`;
- nextBtn.disabled=false;
  startBtn.disabled=false;
+ renderLevelPicker();
 }
 
+document.getElementById("newGame").addEventListener("click",startGame);
 startBtn.addEventListener("click",startGame);
-
-document.getElementById("restart").addEventListener("click",()=>{
+document.getElementById("restart").addEventListener("click",()=>beginLevel());
+document.getElementById("levelPickerButton").addEventListener("click",showLevelSelection);
+continueBtn.addEventListener("click",()=>{
+ if(progress.active){level=progress.currentLevel;beginLevel({resume:true})}
+});
+nextBtn.addEventListener("click",()=>{
+ if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
+ level++;
+ time=0;
  beginLevel();
 });
 
-nextBtn.addEventListener("click",()=>{
- if(level<paths.length-1){
-  level++;
-  beginLevel();
- }
-});
-
-makeBoard();
 updateHUD();
+renderLevelPicker();
 </script>
 </body>
 </html>
