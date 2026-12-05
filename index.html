@@ -650,6 +650,8 @@ html[data-tile-design="pixel"] #playArea.hidden-path-mode .tile[data-special]:no
 #playArea .tile.current-row:not(:disabled){box-shadow:0 7px 0 #151b30,0 13px 17px #03071188,inset 0 1px #ffffff25,inset 0 -4px 8px #07101f77,0 0 18px var(--platform-glow,#11182700)}
 #playArea .tile.journey-start,#playArea .tile.journey-finish{outline:0;outline-offset:0}
 #playArea .tile:not(:disabled):hover{transform:translateY(-4px) scale(1.015);border-color:#d6c68a99;box-shadow:0 11px 0 #151b30,0 19px 26px #030711aa,inset 0 1px #ffffff35,inset 0 -4px 8px #07101f77,0 0 24px var(--platform-glow,#11182700)}
+#playArea .tile.memory-safe{z-index:5;border-color:#76edaa!important;background:linear-gradient(150deg,#45695c,#354e49 65%,#263d3d)!important;box-shadow:0 5px 0 #1d3832,0 0 20px #41e692aa,inset 0 0 14px #4ef1a51c!important;animation:adventureSafeReveal .48s cubic-bezier(.2,.8,.2,1) both}
+#playArea .tile.memory-safe::after{inset:6% 6% auto auto;z-index:7;display:grid;place-items:center;width:clamp(18px,3.8vw,25px);aspect-ratio:1;border:1px solid #a6ffd077;border-radius:50%;background:linear-gradient(145deg,#247d57,#16533f);color:#caffdf;font-size:clamp(12px,2.8vw,17px);font-weight:950;line-height:1;text-shadow:0 0 9px #8dffc4;box-shadow:0 0 13px #40e99588,inset 0 1px #ffffff4d;content:"✓" !important}
 #playArea .tile.path-safe{z-index:5;border-color:#76edaa!important;background:linear-gradient(150deg,#45695c,#354e49 65%,#263d3d)!important;box-shadow:0 5px 0 #1d3832,0 0 16px #41e69288,inset 0 0 14px #4ef1a51c!important;animation:adventureSafeReveal .48s cubic-bezier(.2,.8,.2,1) both}
 #playArea .tile.path-safe[data-special]::after{content:none}
 #playArea .tile.trap-danger{z-index:6;border-color:#ff8c83!important;background:linear-gradient(145deg,#8f3c43,#512b3b)!important;box-shadow:0 0 20px #ff5a5a88,inset 0 0 18px #ff554d44!important}
@@ -716,7 +718,7 @@ html[data-tile-design="pixel"] #playArea.hidden-path-mode .tile[data-special]:no
 @keyframes fireflyDrift{0%{transform:translate3d(0,0,0) scale(.65);opacity:.35}55%{opacity:1}100%{transform:translate3d(8px,-13px,0) scale(1.15);opacity:.55}}
 @keyframes portalPulse{from{box-shadow:0 0 11px #54e6cc66,inset 0 0 8px #b5fff144;filter:saturate(.88)}to{box-shadow:0 0 24px #54e6ccbb,inset 0 0 17px #b5fff199;filter:saturate(1.18)}}
 @media(max-width:480px){#playArea .board-wrap{padding:8px;border-radius:19px}#playArea .board{gap:6px}#playArea .journey-guide{padding:11px 12px}#playArea .scene-crystal{width:10px;height:21px}#playArea .scene-tree{width:38px;height:54px}#playArea .adventure-overview{gap:6px}#playArea .adventure-map{width:58%;gap:4px}#playArea .map-stop{width:19px;height:19px;font-size:9px}#playArea .adventure-theme-label{font-size:8px}}
-@media(prefers-reduced-motion:reduce){#playArea .safe-mark,#playArea .tile.path-safe,.result-card.victory::before,#playArea .scene-cloud,#playArea .scene-tree,#playArea .scene-crystal,#playArea .scene-particle,#playArea .finish-gate,#playArea .adventure-particle,#playArea .safe-label,#playArea .journey-progress-fill::after,#playArea .tile.trap-danger,#playArea .tile.trap-danger::before{animation:none}}
+@media(prefers-reduced-motion:reduce){#playArea .safe-mark,#playArea .tile.memory-safe,#playArea .tile.path-safe,.result-card.victory::before,#playArea .scene-cloud,#playArea .scene-tree,#playArea .scene-crystal,#playArea .scene-particle,#playArea .finish-gate,#playArea .adventure-particle,#playArea .safe-label,#playArea .journey-progress-fill::after,#playArea .tile.trap-danger,#playArea .tile.trap-danger::before{animation:none}}
 </style>
 </head>
 <body>
@@ -1011,7 +1013,7 @@ html[data-tile-design="pixel"] #playArea.hidden-path-mode .tile[data-special]:no
   <button id="twoPlayerExit" class="secondary two-player-exit" type="button">END MATCH</button>
  </section>
  <div id="message">Select a level to begin.</div>
- <div id="overlay">The path is hidden. Explore from START HERE toward the glowing finish portal.</div>
+ <div id="overlay">Memorize the glowing safe path, then follow it to the finish.</div>
  <div class="powerup-controls">
   <button id="hint" type="button">HINT</button>
   <button id="useShield" type="button">SHIELD x0</button>
@@ -1179,10 +1181,10 @@ html[data-tile-design="pixel"] #playArea.hidden-path-mode .tile[data-special]:no
 
 <script>
 const LEVELS=[
- {name:"First Steps",columns:4,path:[0,3,0,3],memorizeMs:6500},
- {name:"Wider Way",columns:5,path:[0,0,3,1,4],memorizeMs:5500},
- {name:"Trap Garden",columns:6,path:[0,1,5,2,0,5],memorizeMs:4500,mechanics:["frozen"]},
- {name:"Moving Floor",columns:6,path:[0,4,2,5,3,5],memorizeMs:4000,movingObstacle:true,mechanics:["mystery"]},
+ {name:"First Steps",columns:4,path:[0,3,0,3],memorizeMs:5000},
+ {name:"Wider Way",columns:5,path:[0,0,3,1,4],memorizeMs:4500},
+ {name:"Trap Garden",columns:6,path:[0,1,5,2,0,5],memorizeMs:4000,mechanics:["frozen"]},
+ {name:"Moving Floor",columns:6,path:[0,4,2,5,3,5],memorizeMs:3500,movingObstacle:true,mechanics:["mystery"]},
  {name:"Final Test",columns:7,path:[0,6,1,4,0,5,6],memorizeMs:3000,movingObstacle:true,timeLimit:75,mechanics:["bonus","teleport","disappearing"]}
 ];
 const ADVENTURE_THEMES=[
@@ -1591,6 +1593,7 @@ let levelMovesStart=progress.levelMovesStart;
 let timerInterval=null;
 let blockerInterval=null;
 let phaseTimeout=null;
+let memorizeInterval=null;
 let characterMoveTimeout=null;
 let phaseDeadline=0;
 let phaseRemaining=0;
@@ -3200,11 +3203,13 @@ function makeBoard(){
 function stopTimers(){
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
+ clearInterval(memorizeInterval);
  clearTimeout(phaseTimeout);
  clearTimeout(hintTimeout);
  clearTimeout(characterMoveTimeout);
  timerInterval=null;
  blockerInterval=null;
+ memorizeInterval=null;
  phaseTimeout=null;
  hintTimeout=null;
  characterMoveTimeout=null;
@@ -3314,7 +3319,7 @@ function beginLevel({resume=false}={}){
  message.textContent="GET READY";
  setStatus("COUNTDOWN");
  overlay.textContent=gameMode==="classic"
-  ?"The safe route is hidden. Explore one tile at a time toward the glowing finish."
+  ?"The safe route will glow briefly. Memorize it before your turn begins."
   :`${getStageLabel()}: ${config.name}. Get ready to memorize the path.`;
  updatePowerupControls();
  if(showMechanicTutorial(config))return;
@@ -3357,29 +3362,44 @@ function startMemorize(){
  if(!started)return;
  phase="memorize";
  const config=getCurrentConfig();
- if(gameMode==="classic"){
-  message.textContent="FIND THE SAFE PATH";
-  setStatus("START");
-  overlay.textContent="The route is hidden. Choose a tile in each row, advancing toward the glowing portal.";
-  finishMemorize();
-  return;
- }
- message.textContent="MEMORIZE THE SAFE TILES";
  setStatus("MEMORIZE");
- overlay.textContent=`Remember the green path. You have ${Math.ceil(config.memorizeMs/1000)} seconds.`;
- config.path.forEach((column,row)=>tiles[row][column].classList.add("safe"));
+ config.path.forEach((column,row)=>{
+  const tile=tiles[row][column];
+  tile.classList.add("safe","memory-safe");
+  tile.setAttribute("aria-label",`${tile.dataset.baseLabel}, safe tile, memorize this position`);
+ });
  config.decoys?.forEach(({row,column})=>{
   const tile=tiles[row][column];
   tile.classList.add("shadow-decoy");
   tile.setAttribute("aria-label",`Row ${row+1}, column ${column+1}, shadow decoy, not safe`);
  });
  schedulePhase(finishMemorize,config.memorizeMs);
+ startMemorizeCountdown();
+}
+
+function startMemorizeCountdown(){
+ clearInterval(memorizeInterval);
+ memorizeInterval=null;
+ let displayedSeconds=-1;
+ const updateCountdown=()=>{
+  if(phase!=="memorize")return;
+  const seconds=Math.max(1,Math.ceil(Math.max(0,phaseDeadline-Date.now())/1000));
+  if(seconds===displayedSeconds)return;
+  displayedSeconds=seconds;
+  message.textContent=`MEMORIZE THE PATH! ${seconds}`;
+  overlay.textContent=`Remember every green tile. The challenge begins in ${seconds} second${seconds===1?"":"s"}.`;
+ };
+ updateCountdown();
+ memorizeInterval=setInterval(updateCountdown,100);
 }
 
 function finishMemorize(){
  if(!started||phase!=="memorize")return;
+ clearInterval(memorizeInterval);
+ memorizeInterval=null;
  tiles.flat().forEach(tile=>{
   tile.classList.remove("safe");
+  tile.classList.remove("memory-safe");
   tile.classList.remove("shadow-decoy");
   tile.disabled=true;
   tile.setAttribute("aria-label",tile.dataset.baseLabel);
@@ -3490,8 +3510,10 @@ function pauseGame(){
  }
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
+ clearInterval(memorizeInterval);
  timerInterval=null;
  blockerInterval=null;
+ memorizeInterval=null;
  playing=false;
  phase="paused";
  playArea.classList.add("paused");
@@ -3525,15 +3547,14 @@ function resumeGame(){
  }else{
   playing=false;
   setStatus(phase==="countdown"?"COUNTDOWN":"MEMORIZE");
-  message.textContent=phase==="countdown"?"GET READY":gameMode==="classic"?"FIND THE SAFE PATH":"MEMORIZE THE SAFE TILES";
+  message.textContent=phase==="countdown"?"GET READY":"MEMORIZE THE PATH!";
   schedulePhase(phaseAction||(phase==="countdown"?runCountdown:finishMemorize),phaseRemaining);
+  if(phase==="memorize")startMemorizeCountdown();
  }
  overlay.textContent=phase==="playing"
    ?getCurrentConfig().movingObstacle?"Choose one tile in each row, moving toward the bottom-right. Wait for moving obstacles to clear your choice.":gameMode==="classic"?"Choose one tile in each row, moving toward the bottom-right.":"Choose one safe tile in each row, moving toward the bottom-right."
-   :phase==="memorize"&&gameMode==="classic"
-    ?"The route is hidden. Get ready to explore toward the glowing finish portal."
    :phase==="memorize"
-    ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
+    ?`Remember every green tile. The challenge begins in ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
    :`${getStageLabel()}: ${getCurrentConfig().name}. Get ready to memorize the path.`;
  updatePowerupControls();
 }
