@@ -17,14 +17,32 @@ h1{color:#a99bff;margin:5px}
 #status{font-size:12px}
 #message{min-height:28px;color:#ffe69b;font-weight:bold}
 #overlay{margin:10px 0 16px;color:#cbd2f2;line-height:1.5;min-height:24px}
-.board{--columns:5;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(4px,1.5vw,9px);width:min(100%,520px);margin:18px auto}
-.tile{aspect-ratio:1;min-width:0;background:#414d72;border:2px solid #657399;border-radius:clamp(5px,1.8vw,12px);cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;touch-action:manipulation;padding:0}
+.board{--columns:5;position:relative;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(4px,1.5vw,9px);width:min(100%,520px);margin:18px auto}
+.tile{position:relative;aspect-ratio:1;min-width:0;background:#414d72;border:2px solid #657399;border-radius:clamp(5px,1.8vw,12px);cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;touch-action:manipulation;padding:0}
 .tile:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 5px 14px #0004}
 .tile:disabled{cursor:default}
+.tile.current-row:not(:disabled){box-shadow:0 0 0 2px #a99bff66}
+.tile.journey-start{outline:2px solid #8bffda;outline-offset:2px}
+.tile.journey-finish{outline:2px solid #ffe69b;outline-offset:2px}
 .tile.safe{background:#38c997;border-color:#8bffda;animation:glow .7s ease-in-out infinite alternate}
 .tile.wrong{background:#e85b77;border-color:#ff9daf;animation:shake .25s ease-in-out}
+.tile.trap-danger::after{content:"⚠️";position:absolute;z-index:4;inset:0;display:grid;place-items:center;font-size:clamp(20px,5vw,34px);background:#751b37bb;border-radius:inherit;animation:trapFlash .38s ease-out both}
 .tile.blocker{background:#e89b42;border-color:#ffd28c;box-shadow:inset 0 0 0 3px #ffd28c66}
 .tile.done{background:#3985d8;border-color:#a2d5ff;animation:pop .2s ease-out}
+.player-character{position:absolute;z-index:8;top:0;left:0;display:grid;place-items:center;width:clamp(24px,6vw,38px);height:clamp(24px,6vw,38px);font-size:clamp(22px,5.5vw,34px);line-height:1;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #07101dcc);transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1);animation:characterIdle 1.5s ease-in-out infinite}
+.player-character.character-jump{animation:characterJump .36s cubic-bezier(.2,.8,.2,1) both}
+.player-character.character-victory{animation:characterVictory .48s cubic-bezier(.2,.8,.2,1) both}
+.player-character.character-fall{animation:characterFall .42s ease-in both}
+.player-character.character-fallen{opacity:0;transform:translate(-50%,35%) scale(.2)}
+.journey-guide{width:min(100%,520px);margin:12px auto 16px;padding:12px 14px;border:1px solid var(--theme-border,#ffffff20);border-radius:14px;background:var(--card-surface,#ffffff08)}
+.journey-endpoints{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--theme-muted,#cbd2f2);font-size:10px;font-weight:850;letter-spacing:.08em}
+.journey-endpoints span{display:inline-flex;align-items:center;gap:5px}
+.journey-start-label{color:var(--theme-accent-2,#8bffda)}
+.journey-finish-label{color:var(--theme-accent,#ffe69b);text-align:right}
+.journey-position{margin:8px 0 6px;color:var(--theme-text,#f5f6ff);font-size:12px;font-weight:750}
+.journey-progress-track{height:8px;overflow:hidden;border-radius:999px;background:var(--theme-border,#ffffff1a)}
+.journey-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--theme-safe,#38c997),var(--theme-accent,#ffe69b));transition:width .34s ease}
+.journey-progress-text{display:block;margin-top:5px;color:var(--theme-muted,#aeb9d8);font-size:10px}
 button{border:0;border-radius:10px;padding:12px 18px;margin:5px;background:#8875f5;color:white;font-size:14px;font-weight:bold;cursor:pointer;transition:filter .18s,transform .18s,background .18s}
 button:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -142,6 +160,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes glow{from{box-shadow:0 0 4px #38c99755}to{box-shadow:0 0 18px #38c997aa}}
 @keyframes pop{50%{transform:scale(.9)}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes characterIdle{50%{transform:translate(-50%,-58%)}}
+@keyframes characterJump{0%{transform:translate(-50%,-50%) scale(.82)}45%{transform:translate(-50%,-112%) scale(1.12)}78%{transform:translate(-50%,-44%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes characterVictory{0%,100%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-130%) scale(1.18)}72%{transform:translate(-50%,-42%) scale(.94)}}
+@keyframes characterFall{0%{transform:translate(-50%,-50%) rotate(0) scale(1);opacity:1}35%{transform:translate(-50%,-86%) rotate(-12deg) scale(1.08);opacity:1}100%{transform:translate(-50%,45%) rotate(28deg) scale(.25);opacity:0}}
+@keyframes trapFlash{0%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
 @keyframes tileFlip{0%{transform:perspective(280px) rotateY(0) scale(1)}48%{transform:perspective(280px) rotateY(88deg) scale(.96)}100%{transform:perspective(280px) rotateY(0) scale(1)}}
 @keyframes correctGlow{0%{box-shadow:0 0 0 #47e5b300}45%{box-shadow:0 0 25px #47e5b3}100%{box-shadow:0 0 12px #47e5b399}}
 @keyframes countPulse{0%{opacity:0;transform:scale(1.45)}25%{opacity:1}100%{opacity:1;transform:scale(1)}}
@@ -648,7 +671,7 @@ body::after{animation-delay:-9s}
 <section id="twoPlayerSetup" class="two-player-setup hidden" aria-label="Two-player match setup">
  <button id="twoPlayerBack" class="secondary mode-back" type="button">BACK TO MODES</button>
  <h2>Memory Battle</h2>
- <p>Take turns climbing a fresh board. Each player gets three turns; safe tiles earn 10 points and a wrong tile costs 5.</p>
+ <p>Take turns moving from the top-left to the bottom-right. Each player gets three turns; safe tiles earn 10 points and a wrong tile costs 5.</p>
  <form id="twoPlayerForm" class="two-player-form">
   <div class="two-player-players">
    <div class="two-player-player-setup">
@@ -763,15 +786,15 @@ body::after{animation-delay:-9s}
  <div class="instruction-grid">
   <article class="instruction-card">
    <div class="instruction-board" aria-hidden="true">
+    <span class="instruction-tile safe"></span><span class="instruction-tile"></span><span class="instruction-tile"></span>
     <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
-    <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
-    <span class="instruction-tile"></span><span class="instruction-tile safe"></span><span class="instruction-tile"></span>
+    <span class="instruction-tile"></span><span class="instruction-tile"></span><span class="instruction-tile safe"></span>
    </div>
    <h3>1. Remember</h3><p>Green tiles show the safe path. Take a moment to memorize their positions.</p>
   </article>
   <article class="instruction-card">
-   <div class="instruction-arrow" aria-hidden="true">↑</div>
-   <h3>2. Climb</h3><p>Start at the bottom and choose one safe tile in each row to reach the goal.</p>
+   <div class="instruction-arrow" aria-hidden="true">↓</div>
+   <h3>2. Move forward</h3><p>Start at the top-left and choose one safe tile in each row to reach the bottom-right.</p>
   </article>
   <article class="instruction-card">
    <div class="instruction-board" aria-hidden="true">
@@ -867,7 +890,7 @@ body::after{animation-delay:-9s}
   <button id="twoPlayerExit" class="secondary two-player-exit" type="button">END MATCH</button>
  </section>
  <div id="message">Select a level to begin.</div>
- <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
+ <div id="overlay">Memorize the safe tiles, then move one row at a time from the top-left to the bottom-right.</div>
  <div class="powerup-controls">
   <button id="hint" type="button">HINT</button>
   <button id="useShield" type="button">SHIELD x0</button>
@@ -879,6 +902,17 @@ body::after{animation-delay:-9s}
    <span id="bossProgressFill" class="boss-progress-fill"></span>
   </div>
   <div class="boss-hud-footer"><span id="bossProgressText">0% complete</span><span id="bossHealthLabel">BOSS HEALTH</span></div>
+ </section>
+ <section class="journey-guide" aria-label="Path progress">
+  <div class="journey-endpoints">
+   <span class="journey-start-label"><span aria-hidden="true">🚩</span> START HERE</span>
+   <span class="journey-finish-label">REACH THE FINISH <span aria-hidden="true">🏁</span></span>
+  </div>
+  <p id="journeyPosition" class="journey-position" aria-live="polite">Current position: Row 1, column 1</p>
+  <div id="journeyProgress" class="journey-progress-track" role="progressbar" aria-label="Path progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <span id="journeyProgressFill" class="journey-progress-fill"></span>
+  </div>
+  <span id="journeyProgressText" class="journey-progress-text">0 of 3 rows travelled · 0%</span>
  </section>
  <div class="board-wrap">
   <div class="board" id="board"></div>
@@ -930,6 +964,7 @@ body::after{animation-delay:-9s}
 
   <div class="result-actions">
    <button id="resultRetry">RETRY LEVEL</button>
+   <button id="resultRestart">RESTART</button>
    <button id="resultNext">NEXT LEVEL</button>
    <button id="resultLevels" class="secondary">LEVELS</button>
   </div>
@@ -1006,11 +1041,11 @@ body::after{animation-delay:-9s}
 
 <script>
 const LEVELS=[
- {name:"First Steps",columns:4,path:[1,3,0,2],memorizeMs:6500},
- {name:"Wider Way",columns:5,path:[2,0,3,1,4],memorizeMs:5500},
- {name:"Trap Garden",columns:6,path:[4,1,5,2,0,3],memorizeMs:4500,mechanics:["frozen"]},
- {name:"Moving Floor",columns:6,path:[1,4,2,5,3,0],memorizeMs:4000,movingObstacle:true,mechanics:["mystery"]},
- {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75,mechanics:["bonus","teleport","disappearing"]}
+ {name:"First Steps",columns:4,path:[0,3,0,3],memorizeMs:6500},
+ {name:"Wider Way",columns:5,path:[0,0,3,1,4],memorizeMs:5500},
+ {name:"Trap Garden",columns:6,path:[0,1,5,2,0,5],memorizeMs:4500,mechanics:["frozen"]},
+ {name:"Moving Floor",columns:6,path:[0,4,2,5,3,5],memorizeMs:4000,movingObstacle:true,mechanics:["mystery"]},
+ {name:"Final Test",columns:7,path:[0,6,1,4,0,5,6],memorizeMs:3000,movingObstacle:true,timeLimit:75,mechanics:["bonus","teleport","disappearing"]}
 ];
 const STORAGE_KEY="tileMemoryProgressV2";
 const MODE_STORAGE_KEY="tileMemoryModesV1";
@@ -1146,7 +1181,7 @@ const TWO_PLAYER_ROUNDS=3;
 const MODE_CARDS=[
  {id:"classic",title:"Classic",icon:"🧩",description:"The original five-level Tile Memory journey."},
  {id:"time",title:"Time Challenge",icon:"⏱️",description:"Clear all five levels before the shared clock runs out."},
- {id:"endless",title:"Endless Memory",icon:"♾️",description:`Keep climbing through harder grids, up to ${MAX_ENDLESS_ROUND} rounds.`},
+ {id:"endless",title:"Endless Memory",icon:"♾️",description:`Keep moving forward through harder grids, up to ${MAX_ENDLESS_ROUND} rounds.`},
  {id:"challenge",title:"Challenge Mode",icon:"🎯",description:"Take on special objectives with different board rules."},
  {id:"daily",title:"Daily Challenge",icon:"📅",description:"One deterministic memory board each local calendar day."},
  {id:"two-player",title:"Two-Player Battle",icon:"⚔️",description:"Challenge a friend on the same device. Take equal turns and race for the high score."}
@@ -1165,7 +1200,7 @@ const MECHANIC_INFO={
  frozen:{icon:"❄️",title:"Frozen tiles",description:"Tap a frozen safe tile once to crack the ice, then tap it again to reveal the path."},
  mystery:{icon:"?",title:"Mystery tiles",description:"A mystery tile may be a safe shortcut or a trap. Its result is revealed when you choose it."},
  bonus:{icon:"✦",title:"Bonus tiles",description:"Follow the glowing bonus marker for extra points and coins."},
- teleport:{icon:"↗",title:"Teleport tiles",description:"Step on a portal to jump to its paired safe tile and skip the row in between."},
+ teleport:{icon:"↗",title:"Teleport tiles",description:"Step on a portal to jump to its paired safe tile in the next row."},
  disappearing:{icon:"◌",title:"Disappearing tiles",description:"Some safe tiles briefly fade away. Remember their position and wait for them to return."},
  obstacle:{icon:"↔",title:"Moving obstacles",description:"The blocker sweeps across a row and can temporarily cover any tile. If it blocks your choice, wait for it to move."}
 };
@@ -1235,9 +1270,10 @@ function classicCampaignComplete(){return LEVELS.every((_,index)=>progress.compl
 function localDateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
 function createPath(rows,columns,seed){
  let state=seed>>>0;
- return Array.from({length:rows},()=>{
+ return Array.from({length:rows},(_,row)=>{
   state=(Math.imul(state,1664525)+1013904223)>>>0;
-  return Math.floor(state/4294967296*columns);
+  const column=Math.floor(state/4294967296*columns);
+  return row===0?0:row===rows-1?columns-1:column;
  });
 }
 function getDailySeed(dateKey){return [...dateKey].reduce((seed,char)=>(Math.imul(seed^char.charCodeAt(0),16777619)>>>0),2166136261)}
@@ -1261,10 +1297,9 @@ function buildSpecialTiles(config){
  if(config.mechanics?.includes("disappearing"))reservePathTile("disappearing");
  if(config.mechanics?.includes("teleport")){
   const pairs=[];
-  for(let row=2;row<config.path.length;row++){
-   const destinationRow=row-2;
-   const skippedRow=row-1;
-   if(!occupied.has(key(row,config.path[row]))&&!occupied.has(key(destinationRow,config.path[destinationRow]))&&!occupied.has(key(skippedRow,config.path[skippedRow])))pairs.push({row,destinationRow});
+  for(let row=0;row<config.path.length-1;row++){
+   const destinationRow=row+1;
+   if(!occupied.has(key(row,config.path[row]))&&!occupied.has(key(destinationRow,config.path[destinationRow])))pairs.push({row,destinationRow});
   }
   if(pairs.length){
    const {row,destinationRow}=choose(pairs);
@@ -1279,7 +1314,7 @@ function buildSpecialTiles(config){
   const excludedRows=new Set(specialTiles.map(special=>special.row));
   const mysteryCount=Math.min(2,Math.floor(config.path.length/4));
   for(let index=0;index<mysteryCount;index++){
-   const rows=config.path.map((_,row)=>row).filter(row=>!excludedRows.has(row));
+   const rows=config.path.map((_,row)=>row).filter(row=>row>0&&row<config.path.length-1&&!excludedRows.has(row));
    if(!rows.length)break;
    const row=choose(rows);
    const columns=Array.from({length:config.columns},(_,column)=>column).filter(column=>column!==config.path[row]&&!occupied.has(key(row,column)));
@@ -1411,6 +1446,7 @@ let levelMovesStart=progress.levelMovesStart;
 let timerInterval=null;
 let blockerInterval=null;
 let phaseTimeout=null;
+let characterMoveTimeout=null;
 let phaseDeadline=0;
 let phaseRemaining=0;
 let phaseAction=null;
@@ -1418,6 +1454,8 @@ let phase="idle";
 let pausedPhase=null;
 let countdownValue=3;
 let currentRow=0;
+let characterMoving=false;
+let characterTile=null;
 let playing=false;
 let started=false;
 let blockerCol=0;
@@ -1473,6 +1511,10 @@ function loadTwoPlayerStats(){
 let twoPlayerStats=loadTwoPlayerStats();
 
 const board=document.getElementById("board");
+const journeyPosition=document.getElementById("journeyPosition");
+const journeyProgress=document.getElementById("journeyProgress");
+const journeyProgressFill=document.getElementById("journeyProgressFill");
+const journeyProgressText=document.getElementById("journeyProgressText");
 const gameRoot=document.querySelector(".game");
 const message=document.getElementById("message");
 const overlay=document.getElementById("overlay");
@@ -1507,6 +1549,7 @@ const resultCard=document.getElementById("resultCard");
 const resultTitle=document.getElementById("resultTitle");
 const resultText=document.getElementById("resultText");
 const resultRetry=document.getElementById("resultRetry");
+const resultRestart=document.getElementById("resultRestart");
 const resultNext=document.getElementById("resultNext");
 const confettiField=document.getElementById("confettiField");
 const mechanicTutorialBackdrop=document.getElementById("mechanicTutorialBackdrop");
@@ -1648,7 +1691,7 @@ function beginTwoPlayerTurn(){
   memorizeMs:TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].memorizeMs,
   mechanics:[]
  });
- currentRow=twoPlayerConfig.path.length-1;
+ currentRow=0;
  started=true;
  playing=false;
  phase="countdown";
@@ -1668,31 +1711,49 @@ function beginTwoPlayerTurn(){
 }
 
 function chooseTwoPlayerTile(row,column){
- if(!playing||phase!=="playing"||row!==currentRow)return;
+ if(!playing||phase!=="playing"||row!==currentRow||characterMoving)return;
  const tile=tiles[row][column];
  tile.disabled=true;
  tile.classList.add("flipping");
  if(!isSafeTile(twoPlayerConfig,row,column)){
   twoPlayerScores[twoPlayerActiveIndex]-=5;
-  tile.classList.add("wrong");
+  tile.classList.add("wrong","trap-danger");
   playSound("wrong");
   updateTwoPlayerHUD();
   message.textContent=`Wrong tile. ${twoPlayerNames[twoPlayerActiveIndex]} loses 5 points.`;
-  endTwoPlayerTurn();
+  setStatus("DANGER");
+  playing=false;
+  phase="falling";
+  tiles.flat().forEach(boardTile=>boardTile.disabled=true);
+  animateCharacterTo(tile,row,column,twoPlayerConfig,"character-jump",character=>{
+   character.classList.add("character-fall");
+   characterMoving=true;
+   characterMoveTimeout=setTimeout(()=>{
+    character.classList.remove("character-fall");
+    character.classList.add("character-fallen");
+    characterMoveTimeout=null;
+    characterMoving=false;
+    endTwoPlayerTurn();
+   },animationDurationMs(character,420));
+  });
   return;
  }
  twoPlayerScores[twoPlayerActiveIndex]+=10;
  tile.classList.add("done");
  playSound("correct");
- currentRow--;
+ currentRow++;
  updateTwoPlayerHUD();
- if(currentRow<0){
-  message.textContent=`Path cleared! ${twoPlayerNames[twoPlayerActiveIndex]} earns 10 points per safe tile.`;
-  endTwoPlayerTurn();
- }else{
-  message.textContent=`Correct! ${twoPlayerNames[twoPlayerActiveIndex]}, choose row ${currentRow+1}.`;
-  overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: choose one tile in the highlighted row.`;
- }
+ const completed= currentRow>=twoPlayerConfig.path.length;
+ animateCharacterTo(tile,row,column,twoPlayerConfig,completed?"character-victory":"character-jump",()=>{
+  if(completed){
+   message.textContent=`Path cleared! ${twoPlayerNames[twoPlayerActiveIndex]} earns 10 points per safe tile.`;
+   endTwoPlayerTurn();
+  }else{
+   activateJourneyRow(currentRow);
+   message.textContent=`Correct! ${twoPlayerNames[twoPlayerActiveIndex]}, choose row ${currentRow+1}.`;
+   overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: choose one tile in the highlighted row.`;
+  }
+ });
 }
 
 function endTwoPlayerTurn(){
@@ -2741,6 +2802,72 @@ function startMode(mode,challengeId=""){
  beginLevel();
 }
 
+function getCharacterAvatar(){
+ return gameMode==="two-player"?twoPlayerAvatars[twoPlayerActiveIndex]:playerProfile.avatar||"🎮";
+}
+
+function updateJourneyProgress(row,column,rows){
+ const completedRows=Math.max(0,Math.min(rows-1,row));
+ const percent=Math.round(completedRows/Math.max(1,rows-1)*100);
+ journeyPosition.textContent=`Current position: Row ${row+1}, column ${column+1}`;
+ journeyProgress.setAttribute("aria-valuenow",String(percent));
+ journeyProgress.setAttribute("aria-valuetext",`${completedRows} of ${rows-1} rows travelled, ${percent}%`);
+ journeyProgressFill.style.width=`${percent}%`;
+ journeyProgressText.textContent=`${completedRows} of ${rows-1} rows travelled · ${percent}%`;
+ tiles.flat().forEach(tile=>{
+  const label=tile.dataset.baseLabel;
+  tile.setAttribute("aria-label",tile===characterTile?`${label}, player is here`:label);
+ });
+}
+
+function positionCharacter(tile){
+ const character=board.querySelector(".player-character");
+ if(!character||!tile)return;
+ const boardRect=board.getBoundingClientRect();
+ const tileRect=tile.getBoundingClientRect();
+ if(!boardRect.width||!tileRect.width)return;
+ character.style.left=`${tileRect.left-boardRect.left+tileRect.width/2}px`;
+ character.style.top=`${tileRect.top-boardRect.top+tileRect.height/2}px`;
+}
+
+function animationDurationMs(element,fallback){
+ const duration=getComputedStyle(element).animationDuration.split(",")[0].trim();
+ const value=parseFloat(duration);
+ if(!Number.isFinite(value))return fallback;
+ return Math.max(20,value*(duration.endsWith("ms")?1:1000)+20);
+}
+
+function animateCharacterTo(tile,row,column,config,animation="character-jump",onComplete=null){
+ const character=board.querySelector(".player-character");
+ if(!character)return;
+ clearTimeout(characterMoveTimeout);
+ characterMoving=true;
+ characterTile=tile;
+ character.textContent=getCharacterAvatar();
+ character.classList.remove("character-jump","character-victory","character-fall","character-fallen");
+ positionCharacter(tile);
+ void character.offsetWidth;
+ character.classList.add(animation);
+ const finishMove=()=>{
+  character.classList.remove(animation);
+  characterMoveTimeout=null;
+  characterMoving=false;
+  updateJourneyProgress(row,column,config.path.length);
+  if(onComplete)onComplete(character);
+ };
+ requestAnimationFrame(()=>positionCharacter(tile));
+ characterMoveTimeout=setTimeout(finishMove,animationDurationMs(character,animation==="character-victory"?480:360));
+}
+
+function activateJourneyRow(row){
+ tiles.forEach((rowTiles,rowIndex)=>{
+  rowTiles.forEach(tile=>{
+   tile.classList.toggle("current-row",rowIndex===row);
+   tile.disabled=rowIndex!==row||tile.classList.contains("done")||tile.classList.contains("wrong")||tile.classList.contains("teleport-arrival");
+  });
+ });
+}
+
 function makeBoard(){
  const config=getCurrentConfig();
  board.innerHTML="";
@@ -2765,6 +2892,23 @@ function makeBoard(){
      tiles[r][c]=tile;
     }
  }
+ const startTile=tiles[0][0];
+ const finishTile=tiles[tiles.length-1][config.columns-1];
+ startTile.classList.add("journey-start");
+ finishTile.classList.add("journey-finish");
+ startTile.dataset.baseLabel+=", start here";
+ finishTile.dataset.baseLabel+=", reach the finish";
+ startTile.setAttribute("aria-label",startTile.dataset.baseLabel);
+ finishTile.setAttribute("aria-label",finishTile.dataset.baseLabel);
+ const character=document.createElement("span");
+ character.className="player-character";
+ character.setAttribute("aria-hidden","true");
+ character.textContent=getCharacterAvatar();
+ board.appendChild(character);
+ characterTile=startTile;
+ characterMoving=false;
+ updateJourneyProgress(0,0,config.path.length);
+ requestAnimationFrame(()=>positionCharacter(startTile));
 }
 
 function stopTimers(){
@@ -2772,10 +2916,13 @@ function stopTimers(){
  clearInterval(blockerInterval);
  clearTimeout(phaseTimeout);
  clearTimeout(hintTimeout);
+ clearTimeout(characterMoveTimeout);
  timerInterval=null;
  blockerInterval=null;
  phaseTimeout=null;
  hintTimeout=null;
+ characterMoveTimeout=null;
+ characterMoving=false;
  phaseAction=null;
  phaseRemaining=0;
  hintActive=false;
@@ -2840,7 +2987,7 @@ function beginLevel({resume=false}={}){
  mechanicTutorialBackdrop.classList.add("hidden");
  const config=getCurrentConfig();
  applyBossTheme(gameMode==="boss"?BOSS_CHALLENGES[activeBossIndex].theme:"");
- currentRow=config.path.length-1;
+ currentRow=0;
  playing=false;
  started=true;
  phase="countdown";
@@ -2939,16 +3086,17 @@ function finishMemorize(){
  tiles.flat().forEach(tile=>{
   tile.classList.remove("safe");
   tile.classList.remove("shadow-decoy");
-  tile.disabled=false;
+  tile.disabled=true;
   tile.setAttribute("aria-label",tile.dataset.baseLabel);
  });
  countdown.classList.add("hidden");
  phase="playing";
  playing=true;
+ activateJourneyRow(currentRow);
  if(gameMode==="two-player"){
   message.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}, find the safe path!`;
   setStatus("YOUR TURN");
-  overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: start at the bottom row and climb.`;
+  overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: start at the top-left and move toward the bottom-right.`;
   updateTwoPlayerHUD();
   return;
  }
@@ -2963,9 +3111,9 @@ function finishMemorize(){
   showBlocker();
   blockerInterval=setInterval(showBlocker,750);
  }
- message.textContent="YOUR TURN! Start from the bottom row.";
+ message.textContent="YOUR TURN! Start at the top-left tile.";
  setStatus("PLAYING");
- overlay.textContent=config.movingObstacle?"Choose one tile in each row. Wait for a moving obstacle to clear your choice.":"Choose one tile in each row and climb to the top.";
+ overlay.textContent=config.movingObstacle?"Choose one tile in each row, moving toward the bottom-right. Wait for moving obstacles to clear your choice.":"Choose one safe tile in each row, moving toward the bottom-right.";
  updatePowerupControls();
  updateBossHUD();
  startTimer();
@@ -3068,6 +3216,7 @@ function resumeGame(){
   const waitingForBlocker=blockedChoice&&tiles[blockedChoice.row][blockedChoice.column].classList.contains("blocker");
   message.textContent=waitingForBlocker?"BLOCKED! WAIT FOR THE OBSTACLE TO MOVE.":"YOUR TURN! Continue from the highlighted row.";
   setStatus(waitingForBlocker?"WAIT":"PLAYING");
+  activateJourneyRow(currentRow);
   startTimer();
    if(getCurrentConfig().movingObstacle)blockerInterval=setInterval(showBlocker,750);
    if(hintActive){
@@ -3081,11 +3230,37 @@ function resumeGame(){
   schedulePhase(phaseAction||(phase==="countdown"?runCountdown:finishMemorize),phaseRemaining);
  }
  overlay.textContent=phase==="playing"
-   ?getCurrentConfig().movingObstacle?"Choose one tile in each row. Wait for a moving obstacle to clear your choice.":"Choose one tile in each row and climb to the top."
+   ?getCurrentConfig().movingObstacle?"Choose one tile in each row, moving toward the bottom-right. Wait for moving obstacles to clear your choice.":"Choose one safe tile in each row, moving toward the bottom-right."
    :phase==="memorize"
     ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
    :`${getStageLabel()}: ${getCurrentConfig().name}. Get ready to memorize the path.`;
  updatePowerupControls();
+}
+
+function animateTrapFall(tile,row,column,config,onComplete){
+ tile.classList.add("wrong","trap-danger");
+ animateCharacterTo(tile,row,column,config,"character-jump",character=>{
+  character.classList.add("character-fall");
+  characterMoving=true;
+  characterMoveTimeout=setTimeout(()=>{
+   character.classList.remove("character-fall");
+   character.classList.add("character-fallen");
+   characterMoveTimeout=null;
+   characterMoving=false;
+   onComplete();
+  },animationDurationMs(character,420));
+ });
+}
+
+function triggerTrap(tile,row,column,config,text){
+ playing=false;
+ phase="falling";
+ pauseBtn.disabled=true;
+ tiles.flat().forEach(boardTile=>boardTile.disabled=true);
+ message.textContent="TRAP! WATCH YOUR STEP.";
+ setStatus("DANGER");
+ overlay.textContent="A trap opened beneath your character.";
+ animateTrapFall(tile,row,column,config,()=>loseGame(text));
 }
 
 function chooseTile(row,column){
@@ -3093,7 +3268,7 @@ function chooseTile(row,column){
   chooseTwoPlayerTile(row,column);
   return;
  }
- if(!playing||row!==currentRow)return;
+ if(!playing||row!==currentRow||characterMoving)return;
  const config=getCurrentConfig();
  const tile=tiles[row][column];
  const special=getTileSpecial(config,row,column);
@@ -3147,7 +3322,7 @@ function chooseTile(row,column){
   }
   if(gameMode==="challenge"&&config.maxMistakes!==undefined){
    if(challengeMistakes>config.maxMistakes){
-    loseGame("Challenge objective failed: you exceeded the mistake limit.");
+    triggerTrap(tile,row,column,config,"Challenge objective failed: you exceeded the mistake limit.");
     return;
    }
    tile.disabled=true;
@@ -3158,7 +3333,7 @@ function chooseTile(row,column){
    updatePowerupControls();
    return;
   }
-  loseGame(special?.type==="mystery"?"The mystery tile was a trap. Try again!":"That tile was a trap. Try again!");
+  triggerTrap(tile,row,column,config,special?.type==="mystery"?"The mystery tile was a trap. Try again!":"That tile was a trap. Try again!");
   return;
  }
  playSound("correct");
@@ -3178,23 +3353,43 @@ function chooseTile(row,column){
  if(special?.type==="teleport"&&special.role==="entry"){
   const destination=special.destination;
   const landingTile=tiles[destination.row][destination.column];
-  landingTile.classList.add("done","teleport-arrival");
-  landingTile.disabled=true;
+  currentRow=destination.row+1;
   score+=10;
   playerProfile.totalScore+=10;
-  currentRow=destination.row-1;
   playSound("teleport");
   message.textContent=`TELEPORT! YOU LANDED ON ROW ${destination.row+1}.`;
-  overlay.textContent="The paired portal carried you safely past the row in between.";
- }else currentRow--;
+  overlay.textContent="The paired portal carried you safely to the next row.";
+  if(gameMode==="boss"){
+   bossRowsCleared=Math.min(bossRowsTotal,bossRowsCleared+currentRow-previousRow);
+   updateBossHUD();
+  }
+  saveProgress();
+  updateHUD();
+  animateCharacterTo(tile,row,column,config,"character-jump",()=>{
+   landingTile.classList.add("done","teleport-arrival");
+   landingTile.disabled=true;
+   const completed=currentRow>=config.path.length;
+   animateCharacterTo(landingTile,destination.row,destination.column,config,completed?"character-victory":"character-jump",()=>{
+    if(completed)winLevel();
+    else activateJourneyRow(currentRow);
+   });
+  });
+  return;
+ }
+ currentRow++;
  if(gameMode==="boss"){
-  bossRowsCleared=Math.min(bossRowsTotal,bossRowsCleared+previousRow-currentRow);
+  bossRowsCleared=Math.min(bossRowsTotal,bossRowsCleared+currentRow-previousRow);
   updateBossHUD();
  }
  saveProgress();
  updateHUD();
- if(currentRow<0){winLevel()}
- else message.textContent=`Correct! Now choose row ${currentRow+1}.`;
+ const completed=currentRow>=config.path.length;
+ message.textContent=completed?"LEVEL COMPLETED!":`Correct! Now choose row ${currentRow+1}.`;
+ if(completed){
+  animateCharacterTo(tile,row,column,config,"character-victory",winLevel);
+ }else{
+  animateCharacterTo(tile,row,column,config,"character-jump",()=>activateJourneyRow(currentRow));
+ }
 }
 
 function loseGame(text){
@@ -3345,7 +3540,7 @@ function completeModeStage(){
  recordLeaderboardScore();
  updateHUD();
  setStatus("COMPLETE");
- message.textContent=finalStage?`${MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Mode"} COMPLETE!`:gameMode==="endless"?`ROUND ${modeRound} COMPLETE!`:`LEVEL ${level+1} COMPLETE!`;
+ message.textContent=finalStage?`${MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Mode"} COMPLETE!`:gameMode==="endless"?`ROUND ${modeRound} COMPLETE!`:"LEVEL COMPLETED!";
  overlay.textContent=modeRewardCoins?`You earned ${modeRewardCoins} bonus coins. Best score: ${modeProgress.bestScores[gameMode]}.`:`Best score: ${modeProgress.bestScores[gameMode]}.`;
  pauseBtn.disabled=true;
  startBtn.disabled=true;
@@ -3402,10 +3597,10 @@ function winLevel(){
  updateHUD();
  setStatus("COMPLETE");
  if(level===LEVELS.length-1){
-    message.textContent="ALL FIVE LEVELS COMPLETE!";
+    message.textContent="LEVEL COMPLETED!";
     overlay.textContent=`Final level cleared in ${time} seconds. Your best time is saved.`;
  }else{
-    message.textContent=`LEVEL ${level+1} COMPLETE!`;
+    message.textContent="LEVEL COMPLETED!";
     overlay.textContent=`The next level is unlocked. Completed in ${time} seconds.`;
     nextBtn.disabled=false;
  }
@@ -3428,16 +3623,16 @@ function showResult(type){
  const modeTitle=MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Challenge";
  const boss=BOSS_CHALLENGES[activeBossIndex];
  resultTitle.textContent=finalVictory
-  ?type==="boss-final"?"THE MEMORY KING IS DEFEATED!":gameMode==="daily"?"DAILY CHALLENGE COMPLETE!":gameMode==="challenge"?"CHALLENGE CLEARED!":gameMode==="endless"?"ENDLESS MASTER!":gameMode==="time"?"TIME CHALLENGE COMPLETE!":"A PERFECT MEMORY!"
+  ?type==="boss-final"?"THE MEMORY KING IS DEFEATED!":gameMode==="classic"?"LEVEL COMPLETED!":gameMode==="daily"?"DAILY CHALLENGE COMPLETE!":gameMode==="challenge"?"CHALLENGE CLEARED!":gameMode==="endless"?"ENDLESS MASTER!":gameMode==="time"?"TIME CHALLENGE COMPLETE!":"A PERFECT MEMORY!"
   :bossPhaseClear?`${boss.title.toUpperCase()} · ARENA ${bossPhaseIndex+1} CLEAR`
    :bossDefeated?`${boss.name.toUpperCase()} DEFEATED!`
-   :type==="round"?`ROUND ${modeRound} COMPLETE!`:type==="mode-level"?`${modeTitle.toUpperCase()} · LEVEL ${level+1} CLEAR`:victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
+   :type==="level"||type==="mode-level"?"LEVEL COMPLETED!":type==="round"?`ROUND ${modeRound} COMPLETE!`:victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
  resultText.textContent=gameMode==="boss"
   ?bossPhaseClear?`The arena has shifted. Your challenge progress is ${Math.round(bossRowsCleared/bossRowsTotal*100)}%. Prepare for the next arrangement.`
    :bossDefeated?type==="boss-final"?"All three bosses have fallen. Claim your champion certificate to celebrate the full campaign.":`${bossRewardEarned?`${boss.reward.coins} coins and `:""}${boss.reward.points} points earned. The next boss arena is now unlocked.`
    :"The boss caught you. Retry the arena and keep your unlocked campaign progress."
   :gameMode==="classic"
-  ?finalVictory?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`:victory?`The next level is unlocked. You finished in ${time} seconds.`:"That path caught you. Retry this level and keep your progress."
+  ?finalVictory?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`:victory?`The next level is unlocked. You finished in ${time} seconds.`:"That path caught you. Try again and keep your progress."
   :victory?`${modeRewardCoins?`You earned ${modeRewardCoins} bonus coins. `:""}Best ${modeTitle} score: ${modeProgress.bestScores[gameMode]||score}.`:gameMode==="daily"?"The daily board is still available. Retry before today's challenge is completed.":"Run ended. Retry to improve your mode best.";
  rewardSummary.hidden=!victory||gameMode!=="classic";
  if(victory&&gameMode==="classic"){
@@ -3449,15 +3644,17 @@ function showResult(type){
   void rewardSummary.offsetWidth;
   rewardSummary.classList.add("reward-burst");
  }
- resultRetry.textContent=gameMode==="boss"?"RETRY BOSS":gameMode==="classic"?(victory?"PLAY LEVEL AGAIN":"RETRY LEVEL"):"RETRY MODE";
+ resultRetry.textContent=type==="gameover"?"TRY AGAIN":gameMode==="boss"?"RETRY BOSS":gameMode==="classic"?(victory?"PLAY LEVEL AGAIN":"RETRY LEVEL"):"RETRY MODE";
  resultRetry.hidden=gameMode==="daily"&&finalVictory;
  resultRetry.disabled=resultRetry.hidden;
+ resultRestart.hidden=type!=="gameover";
+ resultRestart.disabled=resultRestart.hidden;
  resultNext.hidden=!nextStage;
  resultNext.disabled=!nextStage;
  resultNext.textContent=type==="boss-phase"?"NEXT ARENA":type==="boss-defeated"?"NEXT BOSS":type==="boss-final"?"VIEW CERTIFICATE":classicBossUnlocked?"BOSS GAUNTLET":gameMode==="endless"?"NEXT ROUND":"NEXT LEVEL";
  document.getElementById("resultLevels").textContent=gameMode==="boss"?"BOSS CAMPAIGN":"LEVELS";
  confettiField.innerHTML="";
- if(finalVictory){
+ if(victory){
   const colors=["#38c997","#ffe69b","#a99bff","#ff7896","#72d5ff"];
   for(let i=0;i<42;i++){
    const particle=document.createElement("span");
@@ -3507,6 +3704,18 @@ function retryRun(){
  else startMode(gameMode,activeChallengeId);
 }
 
+function restartRun(){
+ if(gameMode==="boss"){
+  startBossChallenge(activeBossIndex);
+  return;
+ }
+ if(gameMode==="classic"){
+  startGame();
+  return;
+ }
+ startMode(gameMode,activeChallengeId);
+}
+
 document.getElementById("newGame").addEventListener("click",startGame);
 startBtn.addEventListener("click",startGame);
 document.getElementById("restart").addEventListener("click",()=>beginLevel());
@@ -3527,6 +3736,7 @@ document.getElementById("shopClose").addEventListener("click",closeShop);
 document.getElementById("buyShield").addEventListener("click",()=>buyPowerup("shield"));
 document.getElementById("buyTime").addEventListener("click",()=>buyPowerup("time"));
 document.getElementById("resultRetry").addEventListener("click",retryRun);
+resultRestart.addEventListener("click",restartRun);
 document.getElementById("resultNext").addEventListener("click",advanceLevel);
 document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
 document.getElementById("bossIntroContinue").addEventListener("click",()=>{
@@ -3581,6 +3791,7 @@ document.addEventListener("keydown",event=>{
  else if(!shopBackdrop.classList.contains("hidden"))closeShop();
  else if(resultBackdrop.classList.contains("hidden")&&gameMode!=="two-player")pauseGame();
 });
+window.addEventListener("resize",()=>positionCharacter(characterTile));
 
 renderTwoPlayerAvatars();
 refreshTwoPlayerSetup();
