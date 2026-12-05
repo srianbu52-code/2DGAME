@@ -555,6 +555,11 @@ html[data-appearance="light"] .game{color:var(--theme-text)}
 html[data-appearance="light"] .stat,.game[data-appearance="light"] .stat{color:var(--theme-muted)}
 @media(max-width:560px){.personalization-select,.theme-preview{grid-template-columns:1fr}.theme-preview>button{width:100%}.setting-row select{width:100%}.personalization-row{align-items:stretch;flex-direction:column;gap:9px}.volume-row{align-items:stretch;flex-direction:column;gap:8px}.range-control{width:100%}.settings-actions{flex-direction:column-reverse}.settings-actions button{width:100%}}
 @media(max-width:390px){.theme-settings,.settings-avatar-picker{padding:12px}.settings-list{gap:7px}.setting-row{padding:12px}.range-control{min-width:0}}
+html{scroll-behavior:smooth;scroll-padding-block:16px;scrollbar-color:var(--theme-accent,#9d8cff) #111a2c;scrollbar-width:thin}
+.result-backdrop,.shop-backdrop,.two-player-results{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.result-card,.shop-panel,.two-player-results-card{max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--theme-accent,#9d8cff) #111a2c;scrollbar-width:thin}
+.result-card{overflow-x:hidden}
+@media(max-height:520px){.result-backdrop,.shop-backdrop,.two-player-results{padding-block:10px}.result-card,.shop-panel,.two-player-results-card{max-height:calc(100vh - 20px);max-height:calc(100svh - 20px)}}
 </style>
 </head>
 <body>
