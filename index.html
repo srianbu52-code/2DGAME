@@ -355,6 +355,70 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
 @keyframes tileVanish{0%,14%,88%,100%{opacity:1}38%,62%{opacity:.04;filter:brightness(.25)}}
 @keyframes blockerBump{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(max-width:480px){.mechanic-tutorial-backdrop{padding:10px}.mechanic-tutorial-card{max-height:92vh;padding:20px 16px;border-radius:19px}.mechanic-tutorial-cards{gap:7px}.mechanic-tutorial-item{padding:10px}}
+.boss-campaign{margin:30px 0 12px;padding:clamp(16px,3vw,24px);border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#202a47bb,#111a31cc);text-align:left}
+.boss-campaign-heading,.boss-hud-heading,.boss-hud-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.boss-kicker{color:#92e9d1;font-size:9px;font-weight:850;letter-spacing:.2em}
+.boss-campaign h3{margin:5px 0;color:#f5f6ff;font-size:clamp(20px,4vw,27px)}
+.boss-campaign-progress{flex:0 0 auto;padding:7px 10px;border:1px solid #a99bff36;border-radius:999px;background:#a99bff12;color:#d4cbff;font-size:10px;font-weight:800}
+.boss-campaign>p{margin:8px 0 16px;color:#b5c1dc;font-size:12px;line-height:1.5}
+.boss-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.boss-card{position:relative;display:flex;min-width:0;min-height:145px;flex-direction:column;align-items:flex-start;gap:8px;overflow:hidden;padding:15px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#202a46,#141d35);color:#f5f6ff;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+.boss-card:not(:disabled):hover{transform:translateY(-3px);border-color:#c3b9ff88;box-shadow:0 12px 30px #03081666}
+.boss-card:disabled{opacity:.55;cursor:not-allowed}
+.boss-card[data-boss="shadow"]{--boss-glow:#a88bff}
+.boss-card[data-boss="ice"]{--boss-glow:#79dcff}
+.boss-card[data-boss="king"]{--boss-glow:#ffd36e}
+.boss-card::before{position:absolute;top:-36px;right:-20px;width:100px;height:100px;border-radius:50%;content:"";background:var(--boss-glow);opacity:.14;filter:blur(20px)}
+.boss-card-icon{position:relative;color:var(--boss-glow);font-size:25px;filter:drop-shadow(0 0 10px var(--boss-glow))}
+.boss-card strong{position:relative;font-size:13px;line-height:1.3}
+.boss-card-copy{position:relative;color:#b8c3dc;font-size:10px;line-height:1.45}
+.boss-card-status{position:relative;margin-top:auto;color:var(--boss-glow);font-size:9px;font-weight:850;letter-spacing:.1em}
+.boss-certificate-prompt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px;border:1px solid #ffd97838;border-radius:14px;background:#ffd9780c;color:#f5dfa4;font-size:11px}
+.boss-certificate-prompt button{flex:0 0 auto;margin:0;padding:10px 12px;font-size:10px}
+.boss-hud{width:min(100%,520px);margin:14px auto;padding:12px 15px;border:1px solid #ffffff22;border-radius:15px;background:#0b122699;text-align:left}
+.boss-hud-heading strong{color:var(--boss-accent,#c3baff);font-size:12px;letter-spacing:.04em}
+.boss-hud-heading span,.boss-hud-footer{color:#bdc7dd;font-size:9px;font-weight:750;letter-spacing:.1em}
+.boss-progress-track{height:10px;margin:9px 0 7px;overflow:hidden;border:1px solid #ffffff22;border-radius:999px;background:#080e1d}
+.boss-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--boss-accent,#9d8cff),var(--boss-highlight,#5ce1ba));box-shadow:0 0 14px var(--boss-highlight,#5ce1ba);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.boss-hud-footer{font-size:8px}
+.game.boss-shadow{--boss-accent:#c2a8ff;--boss-highlight:#8e72e8;border-color:#a88bff66;background:radial-gradient(ellipse at 50% 0%,#6e46a444,transparent 42%),linear-gradient(145deg,#1c1c3b,#101529 70%);box-shadow:0 28px 90px #02061199,0 0 60px #8869e82b}
+.game.boss-ice{--boss-accent:#a3edff;--boss-highlight:#54c9f0;border-color:#83dfff72;background:radial-gradient(ellipse at 50% 0%,#317eac55,transparent 44%),linear-gradient(145deg,#18364d,#111b33 72%);box-shadow:0 28px 90px #02061199,0 0 60px #54c9f026}
+.game.boss-king{--boss-accent:#ffe39a;--boss-highlight:#f4ad48;border-color:#ffd97880;background:radial-gradient(ellipse at 50% 0%,#a66c234d,transparent 44%),linear-gradient(145deg,#392c32,#151a31 72%);box-shadow:0 28px 90px #02061199,0 0 65px #f4ad4824}
+.game.boss-ice .tile{animation:iceArrangement .62s cubic-bezier(.2,.8,.2,1) both}
+.tile.shadow-decoy{border-color:#a991d8;background:linear-gradient(145deg,#54456d,#302d49);box-shadow:inset 0 0 16px #b191e522}
+.tile.shadow-decoy::after{content:"◌";color:#cfbaff88}
+.tile.shadow-decoy.safe{border-color:#8bffda;background:linear-gradient(145deg,#38c997,#237b89);box-shadow:0 0 20px #38c997aa}
+.tile.shadow-decoy.safe::after{content:""}
+.boss-intro-backdrop,.boss-certificate-backdrop{position:fixed;inset:0;z-index:38;display:grid;place-items:center;overflow-y:auto;padding:18px;background:#060b18eb;backdrop-filter:blur(12px);animation:fadeIn .25s ease-out both}
+.boss-intro-card,.boss-certificate{position:relative;width:min(100%,540px);max-height:92vh;overflow-y:auto;padding:clamp(24px,6vw,42px);border:1px solid #a88bff66;border-radius:25px;background:radial-gradient(circle at 50% 0%,#6c4ca244,transparent 46%),linear-gradient(145deg,#202443,#11172b 78%);box-shadow:0 30px 100px #020611dd;text-align:center;animation:bossIntroRise .55s cubic-bezier(.2,.8,.2,1) both}
+.boss-intro-card[data-boss="ice"]{border-color:#83dfff80;background:radial-gradient(circle at 50% 0%,#317eac55,transparent 46%),linear-gradient(145deg,#1b3d51,#11172b 78%)}
+.boss-intro-card[data-boss="king"]{border-color:#ffd97899;background:radial-gradient(circle at 50% 0%,#a66c2355,transparent 46%),linear-gradient(145deg,#3b3031,#11172b 78%)}
+.boss-intro-back{position:absolute;top:14px;left:14px;margin:0;padding:9px 11px;font-size:9px}
+.boss-intro-icon{display:grid;place-items:center;width:92px;height:92px;margin:28px auto 16px;border:1px solid #a88bff66;border-radius:28px;background:#a88bff18;color:#d4c3ff;font-size:48px;box-shadow:0 0 38px #8869e844;animation:shadowPulse 2.4s ease-in-out infinite}
+.boss-intro-card[data-boss="ice"] .boss-intro-icon{border-color:#83dfff80;background:#54c9f018;color:#b6f1ff;box-shadow:0 0 38px #54c9f044;animation:iceOrbit 3s ease-in-out infinite}
+.boss-intro-card[data-boss="king"] .boss-intro-icon{border-color:#ffd978aa;background:#f4ad481c;color:#ffe8a6;box-shadow:0 0 42px #f4ad4844;animation:kingPulse 2s ease-in-out infinite}
+.boss-intro-card h2{margin:10px 0;color:#f7f6ff;font-size:clamp(25px,6vw,38px)}
+.boss-intro-card>p{max-width:390px;margin:10px auto;color:#c1c9df;font-size:13px;line-height:1.6}
+.boss-intro-objective{padding:11px 13px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08}
+.boss-intro-card>button:last-child{width:min(100%,280px);margin-top:16px}
+.boss-certificate{width:min(100%,620px);border-color:#ffd97888;background:radial-gradient(circle at 50% 0%,#a66c2344,transparent 48%),linear-gradient(145deg,#352d3b,#11172b 78%);box-shadow:0 30px 100px #020611dd,0 0 50px #f4ad4822}
+.certificate-seal{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 13px;border:2px solid #ffd97899;border-radius:50%;background:#ffd97816;color:#ffe7a0;font-size:38px;box-shadow:0 0 30px #f4ad4844}
+.boss-certificate h2{margin:8px 0 18px;color:#ffe7a0;font-size:clamp(28px,6vw,40px)}
+.boss-certificate>p{margin:9px auto;color:#c5cee1;font-size:12px;line-height:1.55}
+.certificate-username{display:block;margin:10px 0;color:#fff4ce;font-size:clamp(24px,6vw,34px);overflow-wrap:anywhere}
+.certificate-score{display:grid;gap:5px;margin:20px auto;padding:13px;border:1px solid #ffd97844;border-radius:15px;background:#ffd9780c}
+.certificate-score span{color:#eadba9;font-size:9px;font-weight:850;letter-spacing:.18em}
+.certificate-score strong{color:#ffe7a0;font-size:28px}
+.certificate-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0 20px}
+.certificate-badge{padding:7px 10px;border:1px solid #ffd97848;border-radius:999px;background:#ffd9780c;color:#f7e6b6;font-size:9px;font-weight:800}
+.boss-certificate>button{width:min(100%,280px)}
+@keyframes bossIntroRise{0%{opacity:0;transform:translateY(25px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes shadowPulse{0%,100%{transform:scale(.96) rotate(-4deg);filter:brightness(.85)}50%{transform:scale(1.05) rotate(4deg);filter:brightness(1.25)}}
+@keyframes iceOrbit{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-7px) rotate(8deg)}}
+@keyframes kingPulse{0%,100%{transform:scale(.96);box-shadow:0 0 22px #f4ad4833}50%{transform:scale(1.06);box-shadow:0 0 48px #f4ad4877}}
+@keyframes iceArrangement{0%{opacity:.5;transform:rotateY(70deg) scale(.85)}100%{opacity:1;transform:rotateY(0) scale(1)}}
+@media(max-width:640px){.boss-card-grid{grid-template-columns:1fr}.boss-card{min-height:105px}.boss-certificate-prompt{align-items:stretch;flex-direction:column}.boss-certificate-prompt button{width:100%}}
+@media(max-width:390px){.boss-campaign{padding:14px}.boss-card{padding:12px}.boss-hud{padding:10px 12px}.boss-intro-backdrop,.boss-certificate-backdrop{padding:10px}.boss-intro-card,.boss-certificate{max-height:94vh;padding:24px 17px;border-radius:19px}.boss-intro-back{top:10px;left:10px}.boss-intro-icon{width:76px;height:76px;font-size:40px}}
 </style>
 </head>
 <body>
@@ -517,6 +581,18 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
  <h2>Choose a level</h2>
  <p id="selectionStatus">Complete each level to unlock the next one.</p>
  <div class="level-grid" id="levelGrid"></div>
+ <section id="bossCampaign" class="boss-campaign" aria-labelledby="bossCampaignTitle">
+  <div class="boss-campaign-heading">
+   <div><span class="boss-kicker">THE NEXT CHAPTER</span><h3 id="bossCampaignTitle">Boss Gauntlet</h3></div>
+   <span id="bossCampaignProgress" class="boss-campaign-progress"></span>
+  </div>
+  <p id="bossCampaignStatus">Complete all five Classic levels to unlock the boss challenges.</p>
+  <div id="bossCards" class="boss-card-grid"></div>
+  <div id="bossCertificatePrompt" class="boss-certificate-prompt hidden">
+   <span>All three bosses defeated. Your champion certificate is ready.</span>
+   <button id="bossViewCertificate" type="button">VIEW CERTIFICATE</button>
+  </div>
+ </section>
  <button id="continue" class="secondary" disabled>CONTINUE</button>
  <button id="newGame">NEW GAME</button>
 </section>
@@ -530,6 +606,13 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
   <button id="useShield" type="button">SHIELD x0</button>
   <button id="useTime" type="button">TIME BONUS x0</button>
  </div>
+ <section id="bossHud" class="boss-hud hidden" aria-label="Boss challenge progress">
+  <div class="boss-hud-heading"><strong id="bossHudName">Boss</strong><span id="bossHudPhase"></span></div>
+  <div id="bossProgressBar" class="boss-progress-track" role="progressbar" aria-label="Boss challenge progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <span id="bossProgressFill" class="boss-progress-fill"></span>
+  </div>
+  <div class="boss-hud-footer"><span id="bossProgressText">0% complete</span><span id="bossHealthLabel">BOSS HEALTH</span></div>
+ </section>
  <div class="board-wrap">
   <div class="board" id="board"></div>
   <div id="countdown" class="countdown hidden" aria-live="assertive"></div>
@@ -554,6 +637,18 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
  </section>
 </div>
 
+<div id="bossIntroBackdrop" class="boss-intro-backdrop hidden" data-boss="shadow">
+ <section class="boss-intro-card" role="dialog" aria-modal="true" aria-labelledby="bossIntroName" aria-describedby="bossIntroDescription">
+  <button id="bossIntroBack" class="secondary boss-intro-back" type="button">BACK TO BOSSES</button>
+  <div id="bossIntroIcon" class="boss-intro-icon" aria-hidden="true">🌑</div>
+  <span id="bossIntroKicker" class="boss-kicker">BOSS CHALLENGE 1</span>
+  <h2 id="bossIntroName">The Shadow Master</h2>
+  <p id="bossIntroDescription"></p>
+  <p id="bossIntroObjective" class="boss-intro-objective"></p>
+  <button id="bossIntroContinue" type="button">ENTER THE ARENA</button>
+ </section>
+</div>
+
 <div id="resultBackdrop" class="result-backdrop hidden">
  <section id="resultCard" class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
   <div id="confettiField" class="confetti-field" aria-hidden="true"></div>
@@ -570,6 +665,20 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
    <button id="resultNext">NEXT LEVEL</button>
    <button id="resultLevels" class="secondary">LEVELS</button>
   </div>
+ </section>
+</div>
+
+<div id="bossCertificateBackdrop" class="boss-certificate-backdrop hidden">
+ <section class="boss-certificate" role="dialog" aria-modal="true" aria-labelledby="bossCertificateTitle">
+  <div class="certificate-seal" aria-hidden="true">👑</div>
+  <span class="boss-kicker">OFFICIAL TILE MEMORY CERTIFICATE</span>
+  <h2 id="bossCertificateTitle">Memory Champion</h2>
+  <p>This certificate is proudly awarded to</p>
+  <strong id="certificateUsername" class="certificate-username">Player</strong>
+  <p>for defeating all five Classic levels and the three legendary bosses.</p>
+  <div class="certificate-score"><span>CAREER TOTAL SCORE</span><strong id="certificateScore">0</strong></div>
+  <div id="certificateBossBadges" class="certificate-badges"></div>
+  <button id="bossCertificateClose" type="button">BACK TO CAMPAIGN</button>
  </section>
 </div>
 
@@ -652,6 +761,11 @@ const CHALLENGES=[
  {id:"one-mistake",title:"One-Mistake Run",description:"Finish a 6 × 6 board with at most one mistake.",rows:6,columns:6,seed:928,memorizeMs:3300,maxMistakes:1,mechanics:["mystery","bonus"]},
  {id:"fast-recall",title:"Fast Recall",description:"Reach the goal on a 6 × 6 board within 35 seconds.",rows:6,columns:6,seed:1703,memorizeMs:3000,timeLimit:35,movingObstacle:true,mechanics:["teleport","disappearing"]}
 ];
+const BOSS_CHALLENGES=[
+ {id:"shadow-master",name:"The Shadow Master",title:"Shadow Master",icon:"🌑",theme:"shadow",description:"The Shadow Master fills the board with false echoes. Track the emerald pattern; violet shadows are decoys.",objective:"Survive a short preview and follow the true path through every row.",reward:{coins:60,points:150},achievement:"boss-shadow",phases:[{rows:7,columns:6,seed:6413,memorizeMs:2700,shadowDecoys:true}]},
+ {id:"frozen-guardian",name:"The Frozen Guardian",title:"Frozen Guardian",icon:"🧊",theme:"ice",description:"The Guardian freezes safe tiles, then reshapes the arena between rounds. Crack each frozen tile and relearn the new arrangement.",objective:"Clear both shifting boards. Frozen path tiles need two taps.",reward:{coins:90,points:250},achievement:"boss-frozen",phases:[{rows:6,columns:6,seed:8201,memorizeMs:3300,mechanics:["frozen"]},{rows:8,columns:7,seed:8219,memorizeMs:2800,mechanics:["frozen"]}]},
+ {id:"memory-king",name:"The Memory King",title:"Memory King",icon:"👑",theme:"king",description:"The King commands frozen, mystery, bonus, teleport, and disappearing tiles while a moving obstacle guards the path.",objective:"Survive two increasingly difficult arenas. The green path is always safe; wait for blockers to pass.",reward:{coins:150,points:450},achievement:"boss-king",phases:[{rows:8,columns:7,seed:9701,memorizeMs:2700,movingObstacle:true,mechanics:["frozen","mystery","bonus","teleport"]},{rows:10,columns:8,seed:9733,memorizeMs:2200,movingObstacle:true,mechanics:["frozen","mystery","bonus","teleport","disappearing"]}]}
+];
 const MECHANIC_INFO={
  frozen:{icon:"❄️",title:"Frozen tiles",description:"Tap a frozen safe tile once to crack the ice, then tap it again to reveal the path."},
  mystery:{icon:"?",title:"Mystery tiles",description:"A mystery tile may be a safe shortcut or a trap. Its result is revealed when you choose it."},
@@ -660,7 +774,7 @@ const MECHANIC_INFO={
  disappearing:{icon:"◌",title:"Disappearing tiles",description:"Some safe tiles briefly fade away. Remember their position and wait for them to return."},
  obstacle:{icon:"↔",title:"Moving obstacles",description:"The blocker sweeps across a row and can temporarily cover any tile. If it blocks your choice, wait for it to move."}
 };
-const emptyModeProgress=()=>({bestScores:{classic:0,time:0,endless:0,challenge:0,daily:0},endlessBestRound:0,dailyCompletedDate:"",dailyBestScore:0,challengeCompleted:[],challengeRewards:[],challengeBestScores:{}});
+const emptyModeProgress=()=>({bestScores:{classic:0,time:0,endless:0,challenge:0,daily:0},endlessBestRound:0,dailyCompletedDate:"",dailyBestScore:0,challengeCompleted:[],challengeRewards:[],challengeBestScores:{},bossUnlockedIndex:-1,bossCompleted:[],bossRewards:[],bossBestScores:{},bossCertificateIssued:false});
 const ACHIEVEMENTS=[
  {id:"first-level",title:"First Level Completed",description:"Complete any level.",icon:"🏁"},
  {id:"memory-master",title:"Memory Master",description:"Earn three stars on a level.",icon:"🧠"},
@@ -668,7 +782,11 @@ const ACHIEVEMENTS=[
  {id:"five-levels",title:"Five Levels Completed",description:"Complete all five levels.",icon:"🏆"},
  {id:"power-up-expert",title:"Power-Up Expert",description:"Use Hint, Shield and Time Bonus.",icon:"✨"},
  {id:"special-discoverer",title:"Curious Mind",description:"Discover your first special tile.",icon:"🔎"},
- {id:"special-master",title:"Mechanic Master",description:"Complete a stage featuring special tile mechanics.",icon:"🌀"}
+ {id:"special-master",title:"Mechanic Master",description:"Complete a stage featuring special tile mechanics.",icon:"🌀"},
+ {id:"boss-shadow",title:"Shadow Bane",description:"Defeat the Shadow Master.",icon:"🌑"},
+ {id:"boss-frozen",title:"Icebreaker",description:"Defeat the Frozen Guardian.",icon:"🧊"},
+ {id:"boss-king",title:"Memory Sovereign",description:"Defeat the Memory King.",icon:"👑"},
+ {id:"boss-champion",title:"Boss Champion",description:"Defeat all three bosses and earn your certificate.",icon:"🏅"}
 ];
 const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null),coins:0,stars:0,levelStars:Array(LEVELS.length).fill(0),rewardedLevels:[],inventory:{shield:0,time:0},levelMovesStart:0,timeBonusRemaining:0});
 function loadProgress(){
@@ -709,9 +827,16 @@ function loadModeProgress(){
   modes.challengeCompleted=Array.isArray(saved.challengeCompleted)?saved.challengeCompleted.filter(id=>CHALLENGES.some(challenge=>challenge.id===id)):[];
   modes.challengeRewards=Array.isArray(saved.challengeRewards)?saved.challengeRewards.filter(id=>CHALLENGES.some(challenge=>challenge.id===id)):[];
    for(const challenge of CHALLENGES)modes.challengeBestScores[challenge.id]=Number.isFinite(saved.challengeBestScores?.[challenge.id])?Math.max(0,Math.floor(saved.challengeBestScores[challenge.id])):0;
+  modes.bossUnlockedIndex=Number.isInteger(saved.bossUnlockedIndex)?Math.max(-1,Math.min(BOSS_CHALLENGES.length,saved.bossUnlockedIndex)):-1;
+  modes.bossCompleted=Array.isArray(saved.bossCompleted)?saved.bossCompleted.filter(id=>BOSS_CHALLENGES.some(boss=>boss.id===id)):[];
+  modes.bossRewards=Array.isArray(saved.bossRewards)?saved.bossRewards.filter(id=>BOSS_CHALLENGES.some(boss=>boss.id===id)):[];
+  for(const boss of BOSS_CHALLENGES)modes.bossBestScores[boss.id]=Number.isFinite(saved.bossBestScores?.[boss.id])?Math.max(0,Math.floor(saved.bossBestScores[boss.id])):0;
+  modes.bossCertificateIssued=saved.bossCertificateIssued===true||BOSS_CHALLENGES.every(boss=>modes.bossCompleted.includes(boss.id));
+  if(classicCampaignComplete())modes.bossUnlockedIndex=Math.max(modes.bossUnlockedIndex,0);
   return modes;
  }catch{return emptyModeProgress()}
 }
+function classicCampaignComplete(){return LEVELS.every((_,index)=>progress.completedLevels.includes(index))}
 function localDateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
 function createPath(rows,columns,seed){
  let state=seed>>>0;
@@ -737,11 +862,14 @@ function buildSpecialTiles(config){
   return row;
  };
  if(config.mechanics?.includes("frozen"))reservePathTile("frozen");
+ if(config.mechanics?.includes("bonus"))reservePathTile("bonus",{points:20,coins:5});
+ if(config.mechanics?.includes("disappearing"))reservePathTile("disappearing");
  if(config.mechanics?.includes("teleport")){
   const pairs=[];
   for(let row=2;row<config.path.length;row++){
    const destinationRow=row-2;
-   if(!occupied.has(key(row,config.path[row]))&&!occupied.has(key(destinationRow,config.path[destinationRow])))pairs.push({row,destinationRow});
+   const skippedRow=row-1;
+   if(!occupied.has(key(row,config.path[row]))&&!occupied.has(key(destinationRow,config.path[destinationRow]))&&!occupied.has(key(skippedRow,config.path[skippedRow])))pairs.push({row,destinationRow});
   }
   if(pairs.length){
    const {row,destinationRow}=choose(pairs);
@@ -752,8 +880,6 @@ function buildSpecialTiles(config){
    specialTiles.push({type:"teleport",role:"exit",row:destinationRow,column:destinationColumn});
   }
  }
- if(config.mechanics?.includes("bonus"))reservePathTile("bonus",{points:20,coins:5});
- if(config.mechanics?.includes("disappearing"))reservePathTile("disappearing");
  if(config.mechanics?.includes("mystery")){
   const excludedRows=new Set(specialTiles.map(special=>special.row));
   const mysteryCount=Math.min(2,Math.floor(config.path.length/4));
@@ -774,6 +900,16 @@ function buildSpecialTiles(config){
 }
 function decorateConfig(config){return{...config,specialTiles:buildSpecialTiles(config)}}
 function getCurrentConfig(){
+ if(gameMode==="boss"){
+  const boss=BOSS_CHALLENGES[activeBossIndex]||BOSS_CHALLENGES[0];
+  const phaseConfig=boss.phases[bossPhaseIndex]||boss.phases[0];
+  const path=createPath(phaseConfig.rows,phaseConfig.columns,phaseConfig.seed);
+  const config=decorateConfig({...phaseConfig,name:`${boss.name} · Arena ${bossPhaseIndex+1}`,path,mechanicSeed:phaseConfig.seed});
+  if(phaseConfig.shadowDecoys){
+   config.decoys=path.map((column,row)=>({row,column:(column+1+(phaseConfig.seed+row)%(phaseConfig.columns-1))%phaseConfig.columns}));
+  }
+  return config;
+ }
  if(gameMode==="endless"){
   const rows=Math.min(13,4+Math.floor((modeRound-1)/2));
   const columns=Math.min(9,4+Math.floor((modeRound-1)/2));
@@ -799,6 +935,7 @@ function getCurrentConfig(){
  return decorateConfig({...LEVELS[level],mechanicSeed:(level+1)*7919});
 }
 function getStageLabel(){
+ if(gameMode==="boss")return `Boss ${activeBossIndex+1} · Phase ${bossPhaseIndex+1}`;
  if(gameMode==="endless")return `Round ${modeRound}`;
  if(gameMode==="daily")return "Daily Challenge";
  return `Level ${level+1}`;
@@ -896,6 +1033,11 @@ let shieldActive=false;
 let shopPausedGame=false;
 let levelReward={stars:0,newStars:0,coins:0};
 let pendingMechanicTutorials=[];
+let activeBossIndex=0;
+let bossPhaseIndex=0;
+let bossRowsCleared=0;
+let bossRowsTotal=0;
+let bossRewardEarned=false;
 
 const board=document.getElementById("board");
 const gameRoot=document.querySelector(".game");
@@ -906,6 +1048,24 @@ const nextBtn=document.getElementById("next");
 const levelPicker=document.getElementById("levelPicker");
 const playArea=document.getElementById("playArea");
 const levelGrid=document.getElementById("levelGrid");
+const bossCards=document.getElementById("bossCards");
+const bossCampaignProgress=document.getElementById("bossCampaignProgress");
+const bossCampaignStatus=document.getElementById("bossCampaignStatus");
+const bossCertificatePrompt=document.getElementById("bossCertificatePrompt");
+const bossHud=document.getElementById("bossHud");
+const bossHudName=document.getElementById("bossHudName");
+const bossHudPhase=document.getElementById("bossHudPhase");
+const bossProgressBar=document.getElementById("bossProgressBar");
+const bossProgressFill=document.getElementById("bossProgressFill");
+const bossProgressText=document.getElementById("bossProgressText");
+const bossIntroBackdrop=document.getElementById("bossIntroBackdrop");
+const bossIntroCard=document.querySelector(".boss-intro-card");
+const bossIntroIcon=document.getElementById("bossIntroIcon");
+const bossIntroKicker=document.getElementById("bossIntroKicker");
+const bossIntroName=document.getElementById("bossIntroName");
+const bossIntroDescription=document.getElementById("bossIntroDescription");
+const bossIntroObjective=document.getElementById("bossIntroObjective");
+const bossCertificateBackdrop=document.getElementById("bossCertificateBackdrop");
 const continueBtn=document.getElementById("continue");
 const countdown=document.getElementById("countdown");
 const pauseBtn=document.getElementById("pause");
@@ -1467,16 +1627,22 @@ function saveProgress(){
 
 function updateHUD(){
  const levelLabel=document.getElementById("levelLabel");
- levelLabel.textContent=gameMode==="endless"?"ROUND":gameMode==="daily"?"DAILY":"LEVEL";
- document.getElementById("level").textContent=gameMode==="endless"?modeRound:gameMode==="daily"?"TODAY":level+1;
+ levelLabel.textContent=gameMode==="boss"?"BOSS":gameMode==="endless"?"ROUND":gameMode==="daily"?"DAILY":"LEVEL";
+ document.getElementById("level").textContent=gameMode==="boss"?`${activeBossIndex+1}.${bossPhaseIndex+1}`:gameMode==="endless"?modeRound:gameMode==="daily"?"TODAY":level+1;
  const modeName=gameMode==="challenge"?(CHALLENGES.find(item=>item.id===activeChallengeId)?.title||"Challenge"):MODE_CARDS.find(item=>item.id===gameMode)?.title||"Classic";
  activeModeLabel.textContent=`${modeName.toUpperCase()} MODE`;
+ if(gameMode==="boss"){
+  levelLabel.textContent="BOSS";
+  document.getElementById("level").textContent=`${activeBossIndex+1}.${bossPhaseIndex+1}`;
+  activeModeLabel.textContent=`${BOSS_CHALLENGES[activeBossIndex].title.toUpperCase()} MODE`;
+ }
  document.getElementById("score").textContent=score;
  document.getElementById("moves").textContent=moves;
  document.getElementById("timer").textContent=gameMode==="time"?modeRemainingSeconds:time;
  document.getElementById("coins").textContent=progress.coins;
  document.getElementById("stars").textContent=progress.stars;
  updatePowerupControls();
+ updateBossHUD();
 }
 
 function setStatus(text){document.getElementById("status").textContent=text}
@@ -1507,6 +1673,7 @@ function renderLevelPicker(){
  document.getElementById("selectionStatus").textContent=progress.completedLevels.length
     ?`${progress.completedLevels.length} of ${LEVELS.length} levels complete. Keep going!`
     :"Complete each level to unlock the next one.";
+ renderBossCampaign();
 }
 
 function renderModeCards(){
@@ -1540,9 +1707,144 @@ function renderChallengeCards(){
  });
 }
 
+function updateBossHUD(){
+ if(gameMode!=="boss"){
+  bossHud.classList.add("hidden");
+  return;
+ }
+ const boss=BOSS_CHALLENGES[activeBossIndex];
+ if(!boss)return;
+ bossHud.classList.remove("hidden");
+ bossHudName.textContent=`${boss.icon} ${boss.title}`;
+ bossHudPhase.textContent=`ARENA ${bossPhaseIndex+1} / ${boss.phases.length}`;
+ const progressPercent=bossRowsTotal?Math.min(100,Math.round(bossRowsCleared/bossRowsTotal*100)):0;
+ bossProgressFill.style.width=`${progressPercent}%`;
+ bossProgressBar.setAttribute("aria-valuenow",String(progressPercent));
+ bossProgressBar.setAttribute("aria-valuetext",`${progressPercent}% of ${boss.name} challenge complete`);
+ bossProgressText.textContent=`${progressPercent}% COMPLETE`;
+}
+
+function renderBossCampaign(){
+ const classicComplete=classicCampaignComplete();
+ if(classicComplete&&modeProgress.bossUnlockedIndex<0){
+  modeProgress.bossUnlockedIndex=0;
+  saveModeProgress();
+ }
+ const completedCount=BOSS_CHALLENGES.filter(boss=>modeProgress.bossCompleted.includes(boss.id)).length;
+ bossCampaignProgress.textContent=`${completedCount} / ${BOSS_CHALLENGES.length} DEFEATED`;
+ bossCampaignStatus.textContent=!classicComplete
+  ?"Complete all five Classic levels to unlock the boss challenges."
+  :completedCount===BOSS_CHALLENGES.length
+   ?"The gauntlet is conquered. Your champion certificate is ready."
+   :`Defeat each guardian to unlock the next arena. ${BOSS_CHALLENGES.length-completedCount} boss${BOSS_CHALLENGES.length-completedCount===1?" remains":"es remain"}.`;
+ bossCards.innerHTML="";
+ BOSS_CHALLENGES.forEach((boss,index)=>{
+  const unlocked=classicComplete&&index<=modeProgress.bossUnlockedIndex;
+  const defeated=modeProgress.bossCompleted.includes(boss.id);
+  const card=document.createElement("button");
+  card.type="button";
+  card.className=`boss-card${defeated?" defeated":""}`;
+  card.dataset.boss=boss.theme;
+  card.disabled=!unlocked;
+  card.setAttribute("aria-label",`${boss.name}: ${defeated?"defeated":unlocked?"ready":"locked"}`);
+  const status=defeated?"DEFEATED · REPLAY":unlocked?"ENTER ARENA":!classicComplete?"LOCKED · CLEAR CLASSIC":"LOCKED · DEFEAT THE PREVIOUS BOSS";
+  card.innerHTML=`<span class="boss-card-icon" aria-hidden="true">${boss.icon}</span><strong>${boss.name}</strong><span class="boss-card-copy">${boss.description}</span><span class="boss-card-status">${status} · BEST ${modeProgress.bossBestScores[boss.id]||0}</span>`;
+  card.addEventListener("click",()=>startBossChallenge(index));
+  bossCards.appendChild(card);
+ });
+ bossCertificatePrompt.classList.toggle("hidden",!modeProgress.bossCertificateIssued);
+}
+
+function applyBossTheme(theme=""){
+ gameRoot.classList.remove("boss-shadow","boss-ice","boss-king");
+ if(theme)gameRoot.classList.add(`boss-${theme}`);
+}
+
+function showBossIntro(){
+ const boss=BOSS_CHALLENGES[activeBossIndex];
+ bossIntroBackdrop.dataset.boss=boss.theme;
+ bossIntroCard.dataset.boss=boss.theme;
+ bossIntroIcon.textContent=boss.icon;
+ bossIntroKicker.textContent=`BOSS CHALLENGE ${activeBossIndex+1} · ${boss.phases.length} ARENA${boss.phases.length===1?"":"S"}`;
+ bossIntroName.textContent=boss.name;
+ bossIntroDescription.textContent=boss.description;
+ bossIntroObjective.textContent=boss.objective;
+ bossIntroBackdrop.classList.remove("hidden");
+ requestAnimationFrame(()=>document.getElementById("bossIntroContinue").focus());
+}
+
+function startBossChallenge(index){
+ if(index<0||index>=BOSS_CHALLENGES.length||!classicCampaignComplete()||index>modeProgress.bossUnlockedIndex)return;
+ activeBossIndex=index;
+ bossPhaseIndex=0;
+ bossRowsCleared=0;
+ bossRewardEarned=false;
+ bossRowsTotal=BOSS_CHALLENGES[index].phases.reduce((total,phaseConfig)=>total+phaseConfig.rows,0);
+ gameMode="boss";
+ score=0;
+ moves=0;
+ time=0;
+ timeBonusRemaining=0;
+ modeRewardCoins=0;
+ playing=false;
+ started=false;
+ phase="idle";
+ playerProfile.gamesPlayed++;
+ savePlayerProfile();
+ applyBossTheme(BOSS_CHALLENGES[index].theme);
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
+ levelPicker.classList.add("hidden");
+ playArea.classList.add("hidden");
+ hideResult();
+ updateHUD();
+ showBossIntro();
+}
+
+function showBossCampaign(){
+ stopTimers();
+ playing=false;
+ started=false;
+ phase="idle";
+ gameMode="classic";
+ level=progress.currentLevel;
+ score=progress.score;
+ moves=progress.moves;
+ time=progress.time;
+ pauseBtn.disabled=true;
+ hideResult();
+ bossIntroBackdrop.classList.add("hidden");
+ bossCertificateBackdrop.classList.add("hidden");
+ applyBossTheme();
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
+ playArea.classList.add("hidden");
+ levelPicker.classList.remove("hidden");
+ renderLevelPicker();
+ updateHUD();
+}
+
+function openBossCertificate(){
+ if(!modeProgress.bossCertificateIssued)return;
+ document.getElementById("certificateUsername").textContent=playerProfile.username;
+ document.getElementById("certificateScore").textContent=playerProfile.totalScore.toLocaleString();
+ const badges=document.getElementById("certificateBossBadges");
+ badges.innerHTML="";
+ BOSS_CHALLENGES.forEach(boss=>{
+  const achievement=ACHIEVEMENTS.find(item=>item.id===boss.achievement);
+  const badge=document.createElement("span");
+  badge.className="certificate-badge";
+  badge.textContent=`${boss.icon} ${achievement?.title||boss.title}`;
+  badges.appendChild(badge);
+ });
+ bossCertificateBackdrop.classList.remove("hidden");
+ requestAnimationFrame(()=>document.getElementById("bossCertificateClose").focus());
+}
+
 function showModeSelection(){
  if(started){
   if(gameMode==="classic")saveProgress();
+  else if(gameMode==="boss")saveBossBest();
   else{
    saveModeBest();
    playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
@@ -1558,6 +1860,8 @@ function showModeSelection(){
  profileScreen.classList.add("hidden");
  settingsScreen.classList.add("hidden");
  howToPlayScreen.classList.add("hidden");
+ bossIntroBackdrop.classList.add("hidden");
+ bossCertificateBackdrop.classList.add("hidden");
  gameRoot.classList.remove("utility-view-open");
  utilityPausedGame=false;
  utilityReturnScreen="modeSelect";
@@ -1565,6 +1869,8 @@ function showModeSelection(){
  challengeSelect.classList.add("hidden");
  levelPicker.classList.add("hidden");
  playArea.classList.add("hidden");
+ applyBossTheme();
+ updateBossHUD();
  renderModeCards();
 }
 
@@ -1659,9 +1965,14 @@ function stopTimers(){
  hintActive=false;
  hintRemaining=0;
  tiles.flat().forEach(tile=>tile.classList.remove("hint-safe","vanish-active"));
+ tiles.flat().forEach(tile=>tile.classList.remove("shadow-decoy"));
 }
 
 function showLevelSelection(){
+ if(gameMode==="boss"){
+  showBossCampaign();
+  return;
+ }
  if(gameMode!=="classic"){
   showModeSelection();
   return;
@@ -1712,6 +2023,7 @@ function beginLevel({resume=false}={}){
  hideResult();
  mechanicTutorialBackdrop.classList.add("hidden");
  const config=getCurrentConfig();
+ applyBossTheme(gameMode==="boss"?BOSS_CHALLENGES[activeBossIndex].theme:"");
  currentRow=config.path.length-1;
  playing=false;
  started=true;
@@ -1739,6 +2051,7 @@ function beginLevel({resume=false}={}){
  challengeSelect.classList.add("hidden");
  playArea.classList.remove("hidden");
  nextBtn.disabled=true;
+ nextBtn.textContent=gameMode==="boss"?"NEXT BOSS PHASE":"NEXT LEVEL";
  pauseBtn.disabled=false;
  pauseBtn.textContent="PAUSE";
  startBtn.disabled=true;
@@ -1746,6 +2059,7 @@ function beginLevel({resume=false}={}){
   progress.currentLevel=level;
   progress.active=true;
  }
+ document.getElementById("levelPickerButton").textContent=gameMode==="boss"?"BOSS CAMPAIGN":"LEVELS";
  saveProgress();
 
  message.textContent="GET READY";
@@ -1796,6 +2110,11 @@ function startMemorize(){
  setStatus("MEMORIZE");
  overlay.textContent=`Remember the green path. You have ${Math.ceil(config.memorizeMs/1000)} seconds.`;
  config.path.forEach((column,row)=>tiles[row][column].classList.add("safe"));
+ config.decoys?.forEach(({row,column})=>{
+  const tile=tiles[row][column];
+  tile.classList.add("shadow-decoy");
+  tile.setAttribute("aria-label",`Row ${row+1}, column ${column+1}, shadow decoy, not safe`);
+ });
  schedulePhase(finishMemorize,config.memorizeMs);
 }
 
@@ -1803,7 +2122,9 @@ function finishMemorize(){
  if(!started||phase!=="memorize")return;
  tiles.flat().forEach(tile=>{
   tile.classList.remove("safe");
+  tile.classList.remove("shadow-decoy");
   tile.disabled=false;
+  tile.setAttribute("aria-label",tile.dataset.baseLabel);
  });
  countdown.classList.add("hidden");
  phase="playing";
@@ -1823,6 +2144,7 @@ function finishMemorize(){
  setStatus("PLAYING");
  overlay.textContent=config.movingObstacle?"Choose one tile in each row. Wait for a moving obstacle to clear your choice.":"Choose one tile in each row and climb to the top.";
  updatePowerupControls();
+ updateBossHUD();
  startTimer();
 }
 
@@ -2024,6 +2346,7 @@ function chooseTile(row,column){
   message.textContent=`BONUS! +${special.points} POINTS AND +${special.coins} COINS.`;
   overlay.textContent="A glowing bonus tile rewards a safe choice.";
  }
+ const previousRow=currentRow;
  if(special?.type==="teleport"&&special.role==="entry"){
   const destination=special.destination;
   const landingTile=tiles[destination.row][destination.column];
@@ -2036,6 +2359,10 @@ function chooseTile(row,column){
   message.textContent=`TELEPORT! YOU LANDED ON ROW ${destination.row+1}.`;
   overlay.textContent="The paired portal carried you safely past the row in between.";
  }else currentRow--;
+ if(gameMode==="boss"){
+  bossRowsCleared=Math.min(bossRowsTotal,bossRowsCleared+previousRow-currentRow);
+  updateBossHUD();
+ }
  saveProgress();
  updateHUD();
  if(currentRow<0){winLevel()}
@@ -2057,7 +2384,8 @@ function loseGame(text){
   progress.active=false;
   modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,score);
   saveModeProgress();
- }else saveModeBest();
+ }else if(gameMode==="boss")saveBossBest();
+ else saveModeBest();
  saveProgress();
  recordLeaderboardScore();
  renderModeCards();
@@ -2065,10 +2393,74 @@ function loseGame(text){
 }
 
 function saveModeBest(){
+ if(gameMode==="boss"){
+  saveBossBest();
+  return;
+ }
  modeProgress.bestScores[gameMode]=Math.max(modeProgress.bestScores[gameMode]||0,score);
  if(gameMode==="daily")modeProgress.dailyBestScore=Math.max(modeProgress.dailyBestScore,score);
  if(gameMode==="challenge")modeProgress.challengeBestScores[activeChallengeId]=Math.max(modeProgress.challengeBestScores[activeChallengeId]||0,score);
  saveModeProgress();
+}
+
+function saveBossBest(){
+ const boss=BOSS_CHALLENGES[activeBossIndex];
+ if(!boss)return;
+ modeProgress.bossBestScores[boss.id]=Math.max(modeProgress.bossBestScores[boss.id]||0,score);
+ playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
+ saveModeProgress();
+ savePlayerProfile();
+}
+
+function completeBossChallenge(){
+ const boss=BOSS_CHALLENGES[activeBossIndex];
+ score+=boss.reward.points;
+ const firstClear=!modeProgress.bossRewards.includes(boss.id);
+ bossRewardEarned=firstClear;
+ if(firstClear){
+  progress.coins+=boss.reward.coins;
+  modeProgress.bossRewards.push(boss.id);
+ }
+ if(!modeProgress.bossCompleted.includes(boss.id))modeProgress.bossCompleted.push(boss.id);
+ modeProgress.bossUnlockedIndex=Math.max(modeProgress.bossUnlockedIndex,Math.min(BOSS_CHALLENGES.length,activeBossIndex+1));
+ modeProgress.bossCertificateIssued=BOSS_CHALLENGES.every(item=>modeProgress.bossCompleted.includes(item.id));
+ playerProfile.totalScore+=bossRowsTotal*10+boss.reward.points;
+ playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
+ grantAchievement(boss.achievement);
+ if(modeProgress.bossCertificateIssued){
+  grantAchievement("boss-champion");
+ }
+ saveBossBest();
+ saveModeProgress();
+ savePlayerProfile();
+ saveProgress();
+ recordLeaderboardScore();
+ updateHUD();
+ renderLevelPicker();
+ message.textContent=activeBossIndex===BOSS_CHALLENGES.length-1?"ALL THREE BOSSES DEFEATED!":"BOSS DEFEATED!";
+ overlay.textContent=firstClear?`Guardian reward: ${boss.reward.coins} coins and ${boss.reward.points} points.`:`Boss clear! Best score: ${modeProgress.bossBestScores[boss.id]}.`;
+ pauseBtn.disabled=true;
+ startBtn.disabled=true;
+ showResult(activeBossIndex===BOSS_CHALLENGES.length-1?"boss-final":"boss-defeated");
+}
+
+function completeBossPhase(){
+ const boss=BOSS_CHALLENGES[activeBossIndex];
+ const config=getCurrentConfig();
+ playing=false;
+ started=false;
+ phase="complete";
+ stopTimers();
+ playSound("complete");
+ if(config.specialTiles.length||config.movingObstacle)grantAchievement("special-master");
+ updateBossHUD();
+ pauseBtn.disabled=true;
+ startBtn.disabled=true;
+ if(bossPhaseIndex<boss.phases.length-1){
+  message.textContent="THE ARENA SHIFTS!";
+  overlay.textContent=`${boss.name} changed the tile arrangement. Study the new pattern for arena ${bossPhaseIndex+2}.`;
+  showResult("boss-phase");
+ }else completeBossChallenge();
 }
 
 function completeModeStage(){
@@ -2136,6 +2528,10 @@ function completeModeStage(){
 
 function winLevel(){
  if(phase!=="playing")return;
+ if(gameMode==="boss"){
+  completeBossPhase();
+  return;
+ }
  if(gameMode!=="classic"){
   completeModeStage();
   return;
@@ -2163,9 +2559,10 @@ function winLevel(){
  playerProfile.totalScore+=LEVELS[level].path.length*10+50;
  playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
  modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,score);
- saveModeProgress();
  progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
  progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
+ if(classicCampaignComplete())modeProgress.bossUnlockedIndex=Math.max(modeProgress.bossUnlockedIndex,0);
+ saveModeProgress();
  evaluateAchievements(starRating);
  progress.bestTimes[level]=progress.bestTimes[level]===null?time:Math.min(progress.bestTimes[level],time);
  progress.active=false;
@@ -2193,15 +2590,25 @@ function winLevel(){
 }
 
 function showResult(type){
- const finalVictory=type==="victory";
- const nextStage=type==="level"||type==="mode-level"||type==="round";
+ const finalVictory=type==="victory"||type==="boss-final";
+ const bossPhaseClear=type==="boss-phase";
+ const bossDefeated=type==="boss-defeated"||type==="boss-final";
+ const classicBossUnlocked=gameMode==="classic"&&type==="victory"&&classicCampaignComplete();
+ const nextStage=type==="level"||type==="mode-level"||type==="round"||bossPhaseClear||bossDefeated||classicBossUnlocked;
  const victory=nextStage||finalVictory;
  resultCard.className=`result-card${victory?" victory":" game-over"}${finalVictory?" final-victory":""}`;
  const modeTitle=MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Challenge";
+ const boss=BOSS_CHALLENGES[activeBossIndex];
  resultTitle.textContent=finalVictory
-  ?gameMode==="daily"?"DAILY CHALLENGE COMPLETE!":gameMode==="challenge"?"CHALLENGE CLEARED!":gameMode==="endless"?"ENDLESS MASTER!":gameMode==="time"?"TIME CHALLENGE COMPLETE!":"A PERFECT MEMORY!"
-  :type==="round"?`ROUND ${modeRound} COMPLETE!`:type==="mode-level"?`${modeTitle.toUpperCase()} · LEVEL ${level+1} CLEAR`:victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
- resultText.textContent=gameMode==="classic"
+  ?type==="boss-final"?"THE MEMORY KING IS DEFEATED!":gameMode==="daily"?"DAILY CHALLENGE COMPLETE!":gameMode==="challenge"?"CHALLENGE CLEARED!":gameMode==="endless"?"ENDLESS MASTER!":gameMode==="time"?"TIME CHALLENGE COMPLETE!":"A PERFECT MEMORY!"
+  :bossPhaseClear?`${boss.title.toUpperCase()} · ARENA ${bossPhaseIndex+1} CLEAR`
+   :bossDefeated?`${boss.name.toUpperCase()} DEFEATED!`
+   :type==="round"?`ROUND ${modeRound} COMPLETE!`:type==="mode-level"?`${modeTitle.toUpperCase()} · LEVEL ${level+1} CLEAR`:victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
+ resultText.textContent=gameMode==="boss"
+  ?bossPhaseClear?`The arena has shifted. Your challenge progress is ${Math.round(bossRowsCleared/bossRowsTotal*100)}%. Prepare for the next arrangement.`
+   :bossDefeated?type==="boss-final"?"All three bosses have fallen. Claim your champion certificate to celebrate the full campaign.":`${bossRewardEarned?`${boss.reward.coins} coins and `:""}${boss.reward.points} points earned. The next boss arena is now unlocked.`
+   :"The boss caught you. Retry the arena and keep your unlocked campaign progress."
+  :gameMode==="classic"
   ?finalVictory?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`:victory?`The next level is unlocked. You finished in ${time} seconds.`:"That path caught you. Retry this level and keep your progress."
   :victory?`${modeRewardCoins?`You earned ${modeRewardCoins} bonus coins. `:""}Best ${modeTitle} score: ${modeProgress.bestScores[gameMode]||score}.`:gameMode==="daily"?"The daily board is still available. Retry before today's challenge is completed.":"Run ended. Retry to improve your mode best.";
  rewardSummary.hidden=!victory||gameMode!=="classic";
@@ -2214,12 +2621,13 @@ function showResult(type){
   void rewardSummary.offsetWidth;
   rewardSummary.classList.add("reward-burst");
  }
- resultRetry.textContent=gameMode==="classic"?(victory?"PLAY LEVEL AGAIN":"RETRY LEVEL"):"RETRY MODE";
+ resultRetry.textContent=gameMode==="boss"?"RETRY BOSS":gameMode==="classic"?(victory?"PLAY LEVEL AGAIN":"RETRY LEVEL"):"RETRY MODE";
  resultRetry.hidden=gameMode==="daily"&&finalVictory;
  resultRetry.disabled=resultRetry.hidden;
  resultNext.hidden=!nextStage;
  resultNext.disabled=!nextStage;
- resultNext.textContent=gameMode==="endless"?"NEXT ROUND":"NEXT LEVEL";
+ resultNext.textContent=type==="boss-phase"?"NEXT ARENA":type==="boss-defeated"?"NEXT BOSS":type==="boss-final"?"VIEW CERTIFICATE":classicBossUnlocked?"BOSS GAUNTLET":gameMode==="endless"?"NEXT ROUND":"NEXT LEVEL";
+ document.getElementById("resultLevels").textContent=gameMode==="boss"?"BOSS CAMPAIGN":"LEVELS";
  confettiField.innerHTML="";
  if(finalVictory){
   const colors=["#38c997","#ffe69b","#a99bff","#ff7896","#72d5ff"];
@@ -2239,9 +2647,21 @@ function showResult(type){
 
 function advanceLevel(){
  if(gameMode==="classic"){
+  if(level===LEVELS.length-1&&classicCampaignComplete()){
+   showBossCampaign();
+   return;
+  }
   if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
   level++;
   time=0;
+ }else if(gameMode==="boss"){
+  const boss=BOSS_CHALLENGES[activeBossIndex];
+  if(bossPhaseIndex<boss.phases.length-1){
+   bossPhaseIndex++;
+   beginLevel();
+  }else if(activeBossIndex<BOSS_CHALLENGES.length-1)startBossChallenge(activeBossIndex+1);
+  else openBossCertificate();
+  return;
  }else if(gameMode==="time"){
   if(level>=LEVELS.length-1)return;
   level++;
@@ -2255,6 +2675,7 @@ function advanceLevel(){
 
 function retryRun(){
  if(gameMode==="classic")beginLevel();
+ else if(gameMode==="boss")startBossChallenge(activeBossIndex);
  else startMode(gameMode,activeChallengeId);
 }
 
@@ -2280,6 +2701,13 @@ document.getElementById("buyTime").addEventListener("click",()=>buyPowerup("time
 document.getElementById("resultRetry").addEventListener("click",retryRun);
 document.getElementById("resultNext").addEventListener("click",advanceLevel);
 document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
+document.getElementById("bossIntroContinue").addEventListener("click",()=>{
+ bossIntroBackdrop.classList.add("hidden");
+ beginLevel();
+});
+document.getElementById("bossIntroBack").addEventListener("click",showBossCampaign);
+document.getElementById("bossCertificateClose").addEventListener("click",showBossCampaign);
+document.getElementById("bossViewCertificate").addEventListener("click",openBossCertificate);
 document.getElementById("modeBack").addEventListener("click",showModeSelection);
 document.getElementById("challengeBack").addEventListener("click",showModeSelection);
 document.getElementById("settingsOpen").addEventListener("click",()=>openUtilityScreen("settingsScreen"));
