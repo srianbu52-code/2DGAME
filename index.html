@@ -308,6 +308,53 @@ body.animations-off *,body.animations-off *::before,body.animations-off *::after
 @media(max-width:760px){.game{border-radius:23px}.game-header{align-items:flex-start;flex-direction:column}.utility-controls{justify-content:flex-start}.level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.instruction-grid{grid-template-columns:1fr}.instruction-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:0 12px;text-align:left}.instruction-board,.instruction-arrow{grid-row:span 2}.instruction-card h3{align-self:end;margin:0 0 5px}.instruction-card p{align-self:start}}
 @media(max-width:580px){.game{padding:18px;border-radius:20px}.brand-mark{flex-basis:52px;width:52px;height:52px;border-radius:16px}.brand-mark svg{width:37px;height:37px}.menu-hero{min-height:132px}.menu-hero-art{grid-template-columns:repeat(3,21px);gap:4px}.hero-tile{width:21px;height:21px;border-radius:6px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{min-height:67px;padding:10px 7px;font-size:8px}.stat strong{font-size:17px}.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.level-option{min-height:128px}.economy-strip{gap:6px}.economy-strip>span{padding:6px 9px}.mode-card{min-height:96px}.utility-controls{width:100%}.utility-controls button{flex:1 1 auto}}
 @media(max-width:390px){.game{padding:15px}.game-header h1{font-size:22px}.game-tagline{font-size:11px}.utility-controls button{padding:8px;font-size:9px}.menu-hero{padding:16px}.menu-hero-art{grid-template-columns:repeat(3,17px);gap:3px}.hero-tile{width:17px;height:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:61px}.instruction-card{grid-template-columns:72px minmax(0,1fr);padding:13px}.instruction-board{grid-template-columns:repeat(3,19px)}.instruction-tile{width:19px;height:19px}}
+.tile[data-special]{position:relative}
+.tile[data-special]::after{position:absolute;inset:0;display:grid;place-items:center;color:#fff4;font-size:clamp(12px,3vw,20px);font-weight:900;text-shadow:0 1px 5px #10162f99;pointer-events:none}
+.tile.frozen{border-color:#9beaff;background:linear-gradient(145deg,#527d9d,#365578);box-shadow:inset 0 0 0 2px #bdefff22}
+.tile.frozen::after{content:"❄";color:#c8f4ff}
+.tile.frozen.thawed{border-color:#c3d9ef;background:linear-gradient(145deg,#697d99,#445775)}
+.tile.frozen.thawed::after{content:"✓";color:#d8fff1}
+.tile.thawing{animation:iceCrack .38s ease-out}
+.tile.mystery{border-color:#c1a6ff;background:linear-gradient(145deg,#7654aa,#4b427b)}
+.tile.mystery::after{content:"?";color:#f1ddff}
+.tile.mystery-safe{border-color:#8bffda;background:linear-gradient(145deg,#38c997,#237b89)}
+.tile.mystery-safe::after{content:"✓";color:#fff}
+.tile.mystery-trap{border-color:#ff9daf;background:linear-gradient(145deg,#e85b77,#9c365f)}
+.tile.mystery-trap::after{content:"×";color:#fff}
+.tile.bonus{border-color:#ffe28c;background:linear-gradient(145deg,#9b7438,#62513d);box-shadow:0 0 14px #ffd97828}
+.tile.bonus::after{content:"✦";color:#ffe28c}
+.tile.bonus-hit{animation:bonusBurst .5s ease-out}
+.tile.teleport{border-color:#8ed4ff;background:linear-gradient(145deg,#3979a3,#425181);box-shadow:inset 0 0 0 2px #8ed4ff22}
+.tile.teleport-entry::after{content:"↗";color:#c6efff}
+.tile.teleport-exit::after{content:"◎";color:#c6efff}
+.tile.teleport-arrival{animation:teleportRipple .58s ease-out}
+.tile.disappearing{border-color:#d4c6ff;background:linear-gradient(145deg,#615a91,#3b456a)}
+.tile.disappearing::after{content:"◌";color:#e2d9ff}
+.tile.vanish-active{animation:tileVanish 2.8s ease-in-out 1}
+.tile.blocker{z-index:1}
+.tile.blocker::after{content:"↔";color:#fff2;font-size:18px}
+.tile.blocker-hit{animation:blockerBump .28s ease-out}
+.tile.done[data-special]::after{content:"✓";color:#eafff8}
+.tile.hint-safe{z-index:2;border-color:#b4ffed!important;background:linear-gradient(145deg,#38c997,#237b89)!important;box-shadow:0 0 20px #38c997cc!important;opacity:1!important;filter:none!important;animation:none!important}
+#playArea.paused .tile.vanish-active{animation-play-state:paused}
+body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animation-iteration-count:1!important}
+.mechanic-tutorial-backdrop{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:18px;background:#060b18e8;backdrop-filter:blur(10px);animation:fadeIn .2s ease-out both}
+.mechanic-tutorial-card{width:min(100%,560px);max-height:min(90vh,760px);overflow-y:auto;padding:clamp(22px,5vw,36px);border:1px solid #a99bff4d;border-radius:24px;background:radial-gradient(circle at 90% 0%,#907bff24,transparent 38%),linear-gradient(145deg,#202d4d,#111b33 78%);box-shadow:0 28px 90px #020611c9,0 0 42px #8875f51c;text-align:center;animation:resultEnter .34s cubic-bezier(.2,.8,.2,1) both}
+.mechanic-tutorial-kicker{color:#7de9c8;font-size:9px;font-weight:850;letter-spacing:.22em}
+.mechanic-tutorial-card h2{margin:8px 0;color:#f5f6ff;font-size:clamp(23px,5vw,32px)}
+.mechanic-tutorial-card>p{margin:0 auto 18px;color:#b9c4df;font-size:12px;line-height:1.55}
+.mechanic-tutorial-cards{display:grid;gap:9px;margin:17px 0 21px;text-align:left}
+.mechanic-tutorial-item{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:10px;padding:12px;border:1px solid #ffffff15;border-radius:14px;background:#ffffff08}
+.mechanic-tutorial-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #a99bff38;border-radius:12px;background:#8b78ff1c;color:#e5ddff;font-size:20px}
+.mechanic-tutorial-item h3{margin:0 0 4px;color:#f4f5ff;font-size:12px}
+.mechanic-tutorial-item p{margin:0;color:#b2bedb;font-size:11px;line-height:1.5}
+.mechanic-tutorial-card>button{width:min(100%,260px)}
+@keyframes iceCrack{0%{transform:scale(1)}35%{transform:scale(.91) rotate(-3deg)}70%{transform:scale(1.05) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes bonusBurst{0%{transform:scale(1)}45%{transform:scale(1.13);box-shadow:0 0 30px #ffd978cc}100%{transform:scale(1)}}
+@keyframes teleportRipple{0%{transform:scale(.75);box-shadow:0 0 0 #8ed4ff00}55%{transform:scale(1.12);box-shadow:0 0 28px #8ed4ffaa}100%{transform:scale(1);box-shadow:0 0 12px #8ed4ff55}}
+@keyframes tileVanish{0%,14%,88%,100%{opacity:1}38%,62%{opacity:.04;filter:brightness(.25)}}
+@keyframes blockerBump{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:480px){.mechanic-tutorial-backdrop{padding:10px}.mechanic-tutorial-card{max-height:92vh;padding:20px 16px;border-radius:19px}.mechanic-tutorial-cards{gap:7px}.mechanic-tutorial-item{padding:10px}}
 </style>
 </head>
 <body>
@@ -497,6 +544,16 @@ body.animations-off *,body.animations-off *::before,body.animations-off *::after
 </section>
 </div>
 
+<div id="mechanicTutorialBackdrop" class="mechanic-tutorial-backdrop hidden">
+ <section class="mechanic-tutorial-card" role="dialog" aria-modal="true" aria-labelledby="mechanicTutorialTitle" aria-describedby="mechanicTutorialIntro">
+  <span class="mechanic-tutorial-kicker">NEW PUZZLE MECHANICS</span>
+  <h2 id="mechanicTutorialTitle">New tiles ahead</h2>
+  <p id="mechanicTutorialIntro">Learn what to look for before you start.</p>
+  <div id="mechanicTutorialCards" class="mechanic-tutorial-cards"></div>
+  <button id="mechanicTutorialContinue" type="button">GOT IT — START LEVEL</button>
+ </section>
+</div>
+
 <div id="resultBackdrop" class="result-backdrop hidden">
  <section id="resultCard" class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
   <div id="confettiField" class="confetti-field" aria-hidden="true"></div>
@@ -556,9 +613,9 @@ body.animations-off *,body.animations-off *::before,body.animations-off *::after
 const LEVELS=[
  {name:"First Steps",columns:4,path:[1,3,0,2],memorizeMs:6500},
  {name:"Wider Way",columns:5,path:[2,0,3,1,4],memorizeMs:5500},
- {name:"Trap Garden",columns:6,path:[4,1,5,2,0,3],memorizeMs:4500},
- {name:"Moving Floor",columns:6,path:[1,4,2,5,3,0],memorizeMs:4000,movingObstacle:true},
- {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75}
+ {name:"Trap Garden",columns:6,path:[4,1,5,2,0,3],memorizeMs:4500,mechanics:["frozen"]},
+ {name:"Moving Floor",columns:6,path:[1,4,2,5,3,0],memorizeMs:4000,movingObstacle:true,mechanics:["mystery"]},
+ {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75,mechanics:["bonus","teleport","disappearing"]}
 ];
 const STORAGE_KEY="tileMemoryProgressV2";
 const MODE_STORAGE_KEY="tileMemoryModesV1";
@@ -591,17 +648,27 @@ const MODE_CARDS=[
  {id:"daily",title:"Daily Challenge",icon:"📅",description:"One deterministic memory board each local calendar day."}
 ];
 const CHALLENGES=[
- {id:"no-hints",title:"No-Hint Sprint",description:"Clear a 5 × 5 path without using Hint.",rows:5,columns:5,seed:411,memorizeMs:3600,allowHint:false},
- {id:"one-mistake",title:"One-Mistake Run",description:"Finish a 6 × 6 board with at most one mistake.",rows:6,columns:6,seed:928,memorizeMs:3300,maxMistakes:1},
- {id:"fast-recall",title:"Fast Recall",description:"Reach the goal on a 6 × 6 board within 35 seconds.",rows:6,columns:6,seed:1703,memorizeMs:3000,timeLimit:35}
+ {id:"no-hints",title:"No-Hint Sprint",description:"Clear a 5 × 5 path without using Hint.",rows:5,columns:5,seed:411,memorizeMs:3600,allowHint:false,mechanics:["frozen"]},
+ {id:"one-mistake",title:"One-Mistake Run",description:"Finish a 6 × 6 board with at most one mistake.",rows:6,columns:6,seed:928,memorizeMs:3300,maxMistakes:1,mechanics:["mystery","bonus"]},
+ {id:"fast-recall",title:"Fast Recall",description:"Reach the goal on a 6 × 6 board within 35 seconds.",rows:6,columns:6,seed:1703,memorizeMs:3000,timeLimit:35,movingObstacle:true,mechanics:["teleport","disappearing"]}
 ];
+const MECHANIC_INFO={
+ frozen:{icon:"❄️",title:"Frozen tiles",description:"Tap a frozen safe tile once to crack the ice, then tap it again to reveal the path."},
+ mystery:{icon:"?",title:"Mystery tiles",description:"A mystery tile may be a safe shortcut or a trap. Its result is revealed when you choose it."},
+ bonus:{icon:"✦",title:"Bonus tiles",description:"Follow the glowing bonus marker for extra points and coins."},
+ teleport:{icon:"↗",title:"Teleport tiles",description:"Step on a portal to jump to its paired safe tile and skip the row in between."},
+ disappearing:{icon:"◌",title:"Disappearing tiles",description:"Some safe tiles briefly fade away. Remember their position and wait for them to return."},
+ obstacle:{icon:"↔",title:"Moving obstacles",description:"The blocker sweeps across a row and can temporarily cover any tile. If it blocks your choice, wait for it to move."}
+};
 const emptyModeProgress=()=>({bestScores:{classic:0,time:0,endless:0,challenge:0,daily:0},endlessBestRound:0,dailyCompletedDate:"",dailyBestScore:0,challengeCompleted:[],challengeRewards:[],challengeBestScores:{}});
 const ACHIEVEMENTS=[
  {id:"first-level",title:"First Level Completed",description:"Complete any level.",icon:"🏁"},
  {id:"memory-master",title:"Memory Master",description:"Earn three stars on a level.",icon:"🧠"},
  {id:"perfect-score",title:"Perfect Score",description:"Earn three stars on all five levels.",icon:"💯"},
  {id:"five-levels",title:"Five Levels Completed",description:"Complete all five levels.",icon:"🏆"},
- {id:"power-up-expert",title:"Power-Up Expert",description:"Use Hint, Shield and Time Bonus.",icon:"✨"}
+ {id:"power-up-expert",title:"Power-Up Expert",description:"Use Hint, Shield and Time Bonus.",icon:"✨"},
+ {id:"special-discoverer",title:"Curious Mind",description:"Discover your first special tile.",icon:"🔎"},
+ {id:"special-master",title:"Mechanic Master",description:"Complete a stage featuring special tile mechanics.",icon:"🌀"}
 ];
 const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null),coins:0,stars:0,levelStars:Array(LEVELS.length).fill(0),rewardedLevels:[],inventory:{shield:0,time:0},levelMovesStart:0,timeBonusRemaining:0});
 function loadProgress(){
@@ -654,22 +721,82 @@ function createPath(rows,columns,seed){
  });
 }
 function getDailySeed(dateKey){return [...dateKey].reduce((seed,char)=>(Math.imul(seed^char.charCodeAt(0),16777619)>>>0),2166136261)}
+function buildSpecialTiles(config){
+ const specialTiles=[];
+ const occupied=new Set();
+ const key=(row,column)=>`${row}:${column}`;
+ let state=(Number.isInteger(config.mechanicSeed)?config.mechanicSeed:config.seed||config.path.reduce((value,column,row)=>(Math.imul(value^(column+row*17),16777619)>>>0),2166136261))>>>0;
+ const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+ const choose=items=>items[Math.floor(random()*items.length)];
+ const reservePathTile=(type,extra={})=>{
+  const rows=config.path.map((_,row)=>row).filter(row=>!occupied.has(key(row,config.path[row])));
+  if(!rows.length)return null;
+  const row=choose(rows),column=config.path[row];
+  occupied.add(key(row,column));
+  specialTiles.push({type,row,column,...extra});
+  return row;
+ };
+ if(config.mechanics?.includes("frozen"))reservePathTile("frozen");
+ if(config.mechanics?.includes("teleport")){
+  const pairs=[];
+  for(let row=2;row<config.path.length;row++){
+   const destinationRow=row-2;
+   if(!occupied.has(key(row,config.path[row]))&&!occupied.has(key(destinationRow,config.path[destinationRow])))pairs.push({row,destinationRow});
+  }
+  if(pairs.length){
+   const {row,destinationRow}=choose(pairs);
+   const sourceColumn=config.path[row],destinationColumn=config.path[destinationRow];
+   occupied.add(key(row,sourceColumn));
+   occupied.add(key(destinationRow,destinationColumn));
+   specialTiles.push({type:"teleport",role:"entry",row,column:sourceColumn,destination:{row:destinationRow,column:destinationColumn}});
+   specialTiles.push({type:"teleport",role:"exit",row:destinationRow,column:destinationColumn});
+  }
+ }
+ if(config.mechanics?.includes("bonus"))reservePathTile("bonus",{points:20,coins:5});
+ if(config.mechanics?.includes("disappearing"))reservePathTile("disappearing");
+ if(config.mechanics?.includes("mystery")){
+  const excludedRows=new Set(specialTiles.map(special=>special.row));
+  const mysteryCount=Math.min(2,Math.floor(config.path.length/4));
+  for(let index=0;index<mysteryCount;index++){
+   const rows=config.path.map((_,row)=>row).filter(row=>!excludedRows.has(row));
+   if(!rows.length)break;
+   const row=choose(rows);
+   const columns=Array.from({length:config.columns},(_,column)=>column).filter(column=>column!==config.path[row]&&!occupied.has(key(row,column)));
+   if(!columns.length){excludedRows.add(row);continue}
+   const column=choose(columns);
+   const safe=random()<.5;
+   occupied.add(key(row,column));
+   excludedRows.add(row);
+   specialTiles.push({type:"mystery",row,column,safe});
+  }
+ }
+ return specialTiles;
+}
+function decorateConfig(config){return{...config,specialTiles:buildSpecialTiles(config)}}
 function getCurrentConfig(){
  if(gameMode==="endless"){
   const rows=Math.min(13,4+Math.floor((modeRound-1)/2));
   const columns=Math.min(9,4+Math.floor((modeRound-1)/2));
-  return{name:`Endless Round ${modeRound}`,rows,columns,path:createPath(rows,columns,modeRound*7919),memorizeMs:Math.max(1500,5600-modeRound*190),movingObstacle:modeRound>=6};
+  const mechanics=[];
+  if(modeRound>=3)mechanics.push("frozen");
+  if(modeRound>=5)mechanics.push("mystery");
+  if(modeRound>=6)mechanics.push("obstacle");
+  if(modeRound>=7)mechanics.push("bonus");
+  if(modeRound>=9)mechanics.push("disappearing");
+  if(modeRound>=11)mechanics.push("teleport");
+  return decorateConfig({name:`Endless Round ${modeRound}`,rows,columns,path:createPath(rows,columns,modeRound*7919),memorizeMs:Math.max(1500,5600-modeRound*190),movingObstacle:modeRound>=6,mechanics,mechanicSeed:modeRound*7919});
  }
  if(gameMode==="challenge"){
   const challenge=CHALLENGES.find(item=>item.id===activeChallengeId)||CHALLENGES[0];
-  return{...challenge,path:createPath(challenge.rows,challenge.columns,challenge.seed)};
+  return decorateConfig({...challenge,path:createPath(challenge.rows,challenge.columns,challenge.seed),mechanicSeed:challenge.seed});
  }
  if(gameMode==="daily"){
   const seed=getDailySeed(dailyRunDate||localDateKey());
   const dimension=6+(seed%2);
-  return{name:"Daily Memory",rows:dimension,columns:dimension,path:createPath(dimension,dimension,seed),memorizeMs:3100,timeLimit:50};
+  const mechanics=seed%2===0?["mystery","bonus"]:["frozen","disappearing"];
+  return decorateConfig({name:"Daily Memory",rows:dimension,columns:dimension,path:createPath(dimension,dimension,seed),memorizeMs:3100,timeLimit:50,mechanics,mechanicSeed:seed});
  }
- return LEVELS[level];
+ return decorateConfig({...LEVELS[level],mechanicSeed:(level+1)*7919});
 }
 function getStageLabel(){
  if(gameMode==="endless")return `Round ${modeRound}`;
@@ -691,10 +818,11 @@ function loadPlayerProfile(){
    totalScore:Number.isFinite(saved.totalScore)?Math.max(0,saved.totalScore):progress.score,
    bestScore:Number.isFinite(saved.bestScore)?Math.max(0,saved.bestScore):progress.score,
    unlockedAchievements:Array.isArray(saved.unlockedAchievements)?saved.unlockedAchievements.filter(id=>ACHIEVEMENTS.some(item=>item.id===id)):[],
-   usedPowerups:Array.isArray(saved.usedPowerups)?[...new Set(saved.usedPowerups.filter(id=>["hint","shield","time"].includes(id)))]:[]
+   usedPowerups:Array.isArray(saved.usedPowerups)?[...new Set(saved.usedPowerups.filter(id=>["hint","shield","time"].includes(id)))]:[],
+   seenMechanicTutorials:Array.isArray(saved.seenMechanicTutorials)?[...new Set(saved.seenMechanicTutorials.filter(id=>Object.prototype.hasOwnProperty.call(MECHANIC_INFO,id)))]:[]
   };
  }catch{}
- return{id:makeProfileId(),username:"Player",avatar:AVATARS[0],gamesPlayed:0,totalScore:progress.score,bestScore:progress.score,unlockedAchievements:[],usedPowerups:[]};
+ return{id:makeProfileId(),username:"Player",avatar:AVATARS[0],gamesPlayed:0,totalScore:progress.score,bestScore:progress.score,unlockedAchievements:[],usedPowerups:[],seenMechanicTutorials:[]};
 }
 function loadLeaderboard(){
  try{
@@ -751,6 +879,8 @@ let currentRow=0;
 let playing=false;
 let started=false;
 let blockerCol=0;
+let blockerHasAppeared=false;
+let blockedChoice=null;
 let tiles=[];
 let audioContext=null;
 let musicOscillator=null;
@@ -765,6 +895,7 @@ let hintRemaining=0;
 let shieldActive=false;
 let shopPausedGame=false;
 let levelReward={stars:0,newStars:0,coins:0};
+let pendingMechanicTutorials=[];
 
 const board=document.getElementById("board");
 const gameRoot=document.querySelector(".game");
@@ -785,6 +916,8 @@ const resultText=document.getElementById("resultText");
 const resultRetry=document.getElementById("resultRetry");
 const resultNext=document.getElementById("resultNext");
 const confettiField=document.getElementById("confettiField");
+const mechanicTutorialBackdrop=document.getElementById("mechanicTutorialBackdrop");
+const mechanicTutorialCards=document.getElementById("mechanicTutorialCards");
 const musicToggle=document.getElementById("musicToggle");
 const hintBtn=document.getElementById("hint");
 const shieldBtn=document.getElementById("useShield");
@@ -808,6 +941,85 @@ const howToPlayScreen=document.getElementById("howToPlayScreen");
 const soundSetting=document.getElementById("soundSetting");
 const musicSetting=document.getElementById("musicSetting");
 const animationsSetting=document.getElementById("animationsSetting");
+
+function getTileSpecial(config,row,column){
+ return config.specialTiles.find(special=>special.row===row&&special.column===column)||null;
+}
+
+function isSafeTile(config,row,column){
+ if(config.path[row]===column)return true;
+ const special=getTileSpecial(config,row,column);
+ return special?.type==="mystery"&&special.safe===true;
+}
+
+function getTileLabel(row,column,special,blocked=false,tile=null){
+ let label=`Row ${row+1}, column ${column+1}`;
+ if(special?.type==="frozen")label+=tile?.classList.contains("thawed")?", thawed safe tile":", frozen safe tile, tap twice";
+ else if(special?.type==="mystery")label+=tile?.classList.contains("mystery-safe")?", revealed safe mystery tile":tile?.classList.contains("mystery-trap")?", revealed trap mystery tile":", mystery tile";
+ else if(special?.type==="bonus")label+=", bonus tile";
+ else if(special?.type==="teleport")label+=special.role==="entry"?", teleport entrance":", teleport destination";
+ else if(special?.type==="disappearing")label+=", disappearing safe tile";
+ if(blocked)label+=", moving obstacle";
+ return label;
+}
+
+function discoverMechanic(type){
+ if(!MECHANIC_INFO[type])return;
+ grantAchievement("special-discoverer");
+}
+
+function showMechanicTutorial(config){
+ const types=[...new Set(config.specialTiles.map(special=>special.type))];
+ if(config.movingObstacle)types.push("obstacle");
+ pendingMechanicTutorials=[...new Set(types)].filter(type=>!playerProfile.seenMechanicTutorials.includes(type));
+ if(!pendingMechanicTutorials.length)return false;
+ mechanicTutorialCards.innerHTML="";
+ pendingMechanicTutorials.forEach(type=>{
+  const info=MECHANIC_INFO[type];
+  const card=document.createElement("article");
+  card.className="mechanic-tutorial-item";
+  const icon=document.createElement("span");
+  icon.className="mechanic-tutorial-icon";
+  icon.setAttribute("aria-hidden","true");
+  icon.textContent=info.icon;
+  const copy=document.createElement("div");
+  const title=document.createElement("h3");
+  title.textContent=info.title;
+  const description=document.createElement("p");
+  description.textContent=info.description;
+  copy.append(title,description);
+  card.append(icon,copy);
+  mechanicTutorialCards.appendChild(card);
+ });
+ document.getElementById("mechanicTutorialIntro").textContent=pendingMechanicTutorials.length===1
+  ?"This tile type is appearing for the first time. Here's what to expect:"
+  :"These tile types are appearing for the first time. Here's what to expect:";
+ phase="tutorial";
+ message.textContent="NEW TILE MECHANICS";
+ setStatus("TUTORIAL");
+ countdown.classList.add("hidden");
+ mechanicTutorialBackdrop.classList.remove("hidden");
+ requestAnimationFrame(()=>document.getElementById("mechanicTutorialContinue").focus());
+ return true;
+}
+
+function closeMechanicTutorial(){
+ pendingMechanicTutorials.forEach(type=>{
+  if(!playerProfile.seenMechanicTutorials.includes(type))playerProfile.seenMechanicTutorials.push(type);
+ });
+ savePlayerProfile();
+ pendingMechanicTutorials=[];
+ mechanicTutorialBackdrop.classList.add("hidden");
+ if(phase==="tutorial"){
+  phase="countdown";
+  countdownValue=3;
+  countdown.classList.remove("hidden","go");
+  countdown.textContent="3";
+  message.textContent="GET READY";
+  setStatus("COUNTDOWN");
+  runCountdown();
+ }
+}
 
 function savePlayerProfile(){
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(playerProfile));return true}catch{return false}
@@ -948,6 +1160,8 @@ function evaluateAchievements(starRating){
  if(starRating===3)grantAchievement("memory-master");
  if(progress.completedLevels.length===LEVELS.length)grantAchievement("five-levels");
  if(progress.levelStars.every(value=>value===3))grantAchievement("perfect-score");
+ const config=getCurrentConfig();
+ if(config.specialTiles.length||config.movingObstacle)grantAchievement("special-master");
 }
 
 function recordPowerupUse(type){
@@ -1039,7 +1253,13 @@ function playSound(name){
   tile:[[560,.055,0,.035]],
   correct:[[660,.085,0,.055],[880,.12,.065,.05]],
   wrong:[[290,.13,0,.07],[185,.2,.1,.065]],
-   powerup:[[587,.09,0,.05],[784,.14,.08,.06]],
+  powerup:[[587,.09,0,.05],[784,.14,.08,.06]],
+  freeze:[[440,.12,0,.04],[330,.16,.08,.045]],
+  mystery:[[510,.07,0,.035],[620,.09,.07,.045]],
+  bonus:[[740,.08,0,.045],[988,.14,.07,.05],[1175,.18,.16,.04]],
+  teleport:[[392,.08,0,.04],[784,.1,.07,.045],[587,.14,.16,.05]],
+  vanish:[[420,.12,0,.025],[320,.18,.1,.02]],
+  obstacle:[[260,.07,0,.025],[310,.08,.06,.025]],
   complete:[[523,.14,0,.065],[659,.14,.12,.065],[784,.2,.24,.07]],
   gameover:[[330,.14,0,.06],[247,.16,.13,.06],[165,.24,.28,.07]]
  };
@@ -1186,7 +1406,9 @@ function showHint(){
  if(phase!=="playing"||hintUsed||hintActive||(gameMode==="challenge"&&getCurrentConfig().allowHint===false))return;
  hintUsed=true;
  hintActive=true;
- getCurrentConfig().path.forEach((column,row)=>tiles[row][column].classList.add("hint-safe"));
+ const config=getCurrentConfig();
+ config.path.forEach((column,row)=>tiles[row][column].classList.add("hint-safe"));
+ config.specialTiles.filter(special=>special.type==="mystery"&&special.safe).forEach(special=>tiles[special.row][special.column].classList.add("hint-safe"));
  hintRemaining=1500;
  hintDeadline=Date.now()+hintRemaining;
  hintTimeout=setTimeout(hideHint,hintRemaining);
@@ -1408,7 +1630,14 @@ function makeBoard(){
      const tile=document.createElement("button");
      tile.className="tile";
      tile.disabled=true;
-     tile.setAttribute("aria-label",`Row ${r+1}, Column ${c+1}`);
+     const special=getTileSpecial(config,r,c);
+     if(special){
+      tile.dataset.special=special.type;
+      tile.classList.add(special.type);
+      if(special.type==="teleport")tile.classList.add(`teleport-${special.role}`);
+     }
+     tile.dataset.baseLabel=getTileLabel(r,c,special);
+     tile.setAttribute("aria-label",tile.dataset.baseLabel);
      tile.onclick=()=>chooseTile(r,c);
      board.appendChild(tile);
      tiles[r][c]=tile;
@@ -1429,7 +1658,7 @@ function stopTimers(){
  phaseRemaining=0;
  hintActive=false;
  hintRemaining=0;
- tiles.flat().forEach(tile=>tile.classList.remove("hint-safe"));
+ tiles.flat().forEach(tile=>tile.classList.remove("hint-safe","vanish-active"));
 }
 
 function showLevelSelection(){
@@ -1481,11 +1710,13 @@ function startGame(){
 function beginLevel({resume=false}={}){
  stopTimers();
  hideResult();
+ mechanicTutorialBackdrop.classList.add("hidden");
  const config=getCurrentConfig();
  currentRow=config.path.length-1;
  playing=false;
  started=true;
  phase="countdown";
+ playArea.classList.remove("paused");
  pausedPhase=null;
  if(!resume&&gameMode!=="time")time=0;
  if(!resume&&gameMode==="classic"){
@@ -1496,6 +1727,8 @@ function beginLevel({resume=false}={}){
  hintUsed=false;
  shieldActive=false;
  blockerCol=0;
+ blockerHasAppeared=false;
+ blockedChoice=null;
  countdownValue=3;
  countdown.classList.remove("hidden","go");
  countdown.textContent="3";
@@ -1518,8 +1751,9 @@ function beginLevel({resume=false}={}){
  message.textContent="GET READY";
  setStatus("COUNTDOWN");
  overlay.textContent=`${getStageLabel()}: ${config.name}. Get ready to memorize the path.`;
- runCountdown();
  updatePowerupControls();
+ if(showMechanicTutorial(config))return;
+ runCountdown();
 }
 
 function schedulePhase(action,delay){
@@ -1574,13 +1808,20 @@ function finishMemorize(){
  countdown.classList.add("hidden");
  phase="playing";
  playing=true;
- if(getCurrentConfig().movingObstacle){
+ const config=getCurrentConfig();
+ config.specialTiles.forEach(special=>{
+  if(special.type==="disappearing"){
+   tiles[special.row][special.column].classList.add("vanish-active");
+   playSound("vanish");
+  }
+ });
+ if(config.movingObstacle){
   showBlocker();
   blockerInterval=setInterval(showBlocker,750);
  }
  message.textContent="YOUR TURN! Start from the bottom row.";
  setStatus("PLAYING");
- overlay.textContent="Choose one tile in each row and climb to the top.";
+ overlay.textContent=config.movingObstacle?"Choose one tile in each row. Wait for a moving obstacle to clear your choice.":"Choose one tile in each row and climb to the top.";
  updatePowerupControls();
  startTimer();
 }
@@ -1589,9 +1830,27 @@ function showBlocker(){
  const config=getCurrentConfig();
  if(!config.movingObstacle||phase!=="playing")return;
  const row=Math.floor(config.path.length/2);
- tiles[row].forEach(tile=>tile.classList.remove("blocker"));
- tiles[row][blockerCol].classList.add("blocker");
- blockerCol=(blockerCol+1)%config.columns;
+ tiles[row].forEach((tile,column)=>{
+  if(tile.classList.contains("blocker")){
+   tile.classList.remove("blocker","blocker-hit");
+   tile.setAttribute("aria-label",getTileLabel(row,column,getTileSpecial(config,row,column),false,tile));
+  }
+ });
+ const column=blockerCol%config.columns;
+ const blocker=tiles[row][column];
+ blocker.classList.add("blocker");
+ blocker.setAttribute("aria-label",getTileLabel(row,column,getTileSpecial(config,row,column),true,blocker));
+ if(!blockerHasAppeared){discoverMechanic("obstacle");playSound("obstacle");blockerHasAppeared=true}
+ blockerCol=(column+1)%config.columns;
+ if(blockedChoice){
+  if(currentRow!==blockedChoice.row)blockedChoice=null;
+  else if(column!==blockedChoice.column){
+   blockedChoice=null;
+   message.textContent="OBSTACLE CLEARED. CONTINUE YOUR PATH.";
+   setStatus("PLAYING");
+   overlay.textContent="The obstacle moved away. Your safe path is still there.";
+  }
+ }
 }
 
 function startTimer(){
@@ -1642,6 +1901,7 @@ function pauseGame(){
  blockerInterval=null;
  playing=false;
  phase="paused";
+ playArea.classList.add("paused");
  pauseBtn.textContent="RESUME";
  message.textContent="GAME PAUSED";
  setStatus("PAUSED");
@@ -1654,12 +1914,14 @@ function resumeGame(){
  if(phase!=="paused"||!pausedPhase)return;
  phase=pausedPhase;
  pausedPhase=null;
+ playArea.classList.remove("paused");
  pauseBtn.textContent="PAUSE";
  started=true;
  if(phase==="playing"){
   playing=true;
-  message.textContent="YOUR TURN! Continue from the highlighted row.";
-  setStatus("PLAYING");
+  const waitingForBlocker=blockedChoice&&tiles[blockedChoice.row][blockedChoice.column].classList.contains("blocker");
+  message.textContent=waitingForBlocker?"BLOCKED! WAIT FOR THE OBSTACLE TO MOVE.":"YOUR TURN! Continue from the highlighted row.";
+  setStatus(waitingForBlocker?"WAIT":"PLAYING");
   startTimer();
    if(getCurrentConfig().movingObstacle)blockerInterval=setInterval(showBlocker,750);
    if(hintActive){
@@ -1673,7 +1935,7 @@ function resumeGame(){
   schedulePhase(phaseAction||(phase==="countdown"?runCountdown:finishMemorize),phaseRemaining);
  }
  overlay.textContent=phase==="playing"
-   ?"Choose one tile in each row and climb to the top."
+   ?getCurrentConfig().movingObstacle?"Choose one tile in each row. Wait for a moving obstacle to clear your choice.":"Choose one tile in each row and climb to the top."
    :phase==="memorize"
     ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
    :`${getStageLabel()}: ${getCurrentConfig().name}. Get ready to memorize the path.`;
@@ -1682,49 +1944,98 @@ function resumeGame(){
 
 function chooseTile(row,column){
  if(!playing||row!==currentRow)return;
- playSound("tile");
- tiles[row][column].classList.add("flipping");
- moves++;
  const config=getCurrentConfig();
- const obstacleHit=config.movingObstacle&&row===Math.floor(config.path.length/2)&&tiles[row][column].classList.contains("blocker");
- const correct=config.path[row]===column&&!obstacleHit;
+ const tile=tiles[row][column];
+ const special=getTileSpecial(config,row,column);
+ if(special)discoverMechanic(special.type);
+ const obstacleHit=config.movingObstacle&&row===Math.floor(config.path.length/2)&&tile.classList.contains("blocker");
+ if(obstacleHit){
+  blockedChoice={row,column};
+  tile.classList.add("blocker-hit");
+  playSound("obstacle");
+  message.textContent="BLOCKED! WAIT FOR THE OBSTACLE TO MOVE.";
+  setStatus("WAIT");
+  overlay.textContent="The obstacle only delays you. The safe path is still there.";
+  return;
+ }
+ if(special?.type==="frozen"&&!tile.classList.contains("thawed")){
+  moves++;
+  tile.classList.add("thawed","thawing");
+  tile.setAttribute("aria-label",getTileLabel(row,column,special,false,tile));
+  playSound("freeze");
+  message.textContent="ICE CRACKED! TAP THIS TILE AGAIN TO REVEAL IT.";
+  setStatus("FROZEN");
+  overlay.textContent="The safe tile is thawing. Choose it again to continue.";
+  updateHUD();
+  saveProgress();
+  return;
+ }
+ playSound("tile");
+ tile.classList.add("flipping");
+ moves++;
+ if(special?.type==="mystery"){
+  tile.classList.add(special.safe?"mystery-safe":"mystery-trap");
+  tile.setAttribute("aria-label",getTileLabel(row,column,special,false,tile));
+  playSound("mystery");
+ }
+ const correct=isSafeTile(config,row,column);
  updateHUD();
  if(!correct){
-    playSound("wrong");
-    tiles[row][column].classList.add("wrong");
-    if(gameMode==="challenge")challengeMistakes++;
-    if(shieldActive){
-     shieldActive=false;
-      if(gameMode==="challenge")challengeMistakes=Math.max(0,challengeMistakes-1);
-     tiles[row][column].disabled=true;
-     message.textContent="SHIELD ACTIVATED! Choose another tile in this row.";
-     setStatus("SHIELDED");
-     overlay.textContent="Your shield absorbed that trap. The rest of the path is unchanged.";
-     saveProgress();
-     updatePowerupControls();
-     return;
-    }
-   if(gameMode==="challenge"&&config.maxMistakes!==undefined){
-    if(challengeMistakes>config.maxMistakes){
-     loseGame("Challenge objective failed: you exceeded the mistake limit.");
-     return;
-    }
-    tiles[row][column].disabled=true;
-    message.textContent="MISTAKE ACCEPTED. Choose another tile in this row.";
-    setStatus("OBJECTIVE");
-    overlay.textContent="You still have one mistake available in this challenge.";
-    saveProgress();
-    updatePowerupControls();
+  playSound("wrong");
+  tile.classList.add("wrong");
+  if(gameMode==="challenge")challengeMistakes++;
+  if(shieldActive){
+   shieldActive=false;
+   if(gameMode==="challenge")challengeMistakes=Math.max(0,challengeMistakes-1);
+   tile.disabled=true;
+   message.textContent="SHIELD ACTIVATED! Choose another tile in this row.";
+   setStatus("SHIELDED");
+   overlay.textContent="Your shield absorbed that trap. The rest of the path is unchanged.";
+   saveProgress();
+   updatePowerupControls();
+   return;
+  }
+  if(gameMode==="challenge"&&config.maxMistakes!==undefined){
+   if(challengeMistakes>config.maxMistakes){
+    loseGame("Challenge objective failed: you exceeded the mistake limit.");
     return;
    }
-    loseGame(obstacleHit?"A moving obstacle blocked your tile. Try again!":"That tile was a trap. Try again!");
-    return;
+   tile.disabled=true;
+   message.textContent="MISTAKE ACCEPTED. Choose another tile in this row.";
+   setStatus("OBJECTIVE");
+   overlay.textContent="You still have one mistake available in this challenge.";
+   saveProgress();
+   updatePowerupControls();
+   return;
+  }
+  loseGame(special?.type==="mystery"?"The mystery tile was a trap. Try again!":"That tile was a trap. Try again!");
+  return;
  }
  playSound("correct");
- tiles[row][column].classList.add("done");
- tiles[row][column].disabled=true;
+ tile.classList.add("done");
+ tile.disabled=true;
+ blockedChoice=null;
  score+=10;
- currentRow--;
+ if(special?.type==="bonus"){
+  score+=special.points;
+  progress.coins+=special.coins;
+  playerProfile.totalScore+=special.points;
+  playSound("bonus");
+  message.textContent=`BONUS! +${special.points} POINTS AND +${special.coins} COINS.`;
+  overlay.textContent="A glowing bonus tile rewards a safe choice.";
+ }
+ if(special?.type==="teleport"&&special.role==="entry"){
+  const destination=special.destination;
+  const landingTile=tiles[destination.row][destination.column];
+  landingTile.classList.add("done","teleport-arrival");
+  landingTile.disabled=true;
+  score+=10;
+  playerProfile.totalScore+=10;
+  currentRow=destination.row-1;
+  playSound("teleport");
+  message.textContent=`TELEPORT! YOU LANDED ON ROW ${destination.row+1}.`;
+  overlay.textContent="The paired portal carried you safely past the row in between.";
+ }else currentRow--;
  saveProgress();
  updateHUD();
  if(currentRow<0){winLevel()}
@@ -1806,6 +2117,7 @@ function completeModeStage(){
  if(gameMode==="daily")modeProgress.dailyBestScore=Math.max(modeProgress.dailyBestScore,score);
  if(gameMode==="challenge")modeProgress.challengeBestScores[activeChallengeId]=Math.max(modeProgress.challengeBestScores[activeChallengeId]||0,score);
  playerProfile.totalScore+=config.path.length*10+50+(gameMode==="time"?modeRewardCoins*10:0);
+ if(config.specialTiles.length||config.movingObstacle)grantAchievement("special-master");
  playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
  saveModeProgress();
  savePlayerProfile();
@@ -1976,6 +2288,7 @@ document.getElementById("settingsDone").addEventListener("click",closeUtilityScr
 document.getElementById("howToPlayOpen").addEventListener("click",()=>openUtilityScreen("howToPlayScreen"));
 document.getElementById("howToPlayBack").addEventListener("click",closeUtilityScreen);
 document.getElementById("howToPlayDone").addEventListener("click",closeUtilityScreen);
+document.getElementById("mechanicTutorialContinue").addEventListener("click",closeMechanicTutorial);
 soundSetting.addEventListener("change",()=>updateSetting("sound",soundSetting.checked));
 musicSetting.addEventListener("change",()=>updateSetting("music",musicSetting.checked));
 animationsSetting.addEventListener("change",()=>updateSetting("animations",animationsSetting.checked));
