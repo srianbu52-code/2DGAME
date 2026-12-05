@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tile Memory</title>
+<title>TILE MEMORY</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(135deg,#10162f,#25205b,#171b38);color:white;display:flex;justify-content:center;align-items:center;padding:20px}
@@ -723,9 +723,9 @@ html[data-appearance="light"] .stat,.game[data-appearance="light"] .stat{color:v
    </select>
   </label>
   <label class="setting-row personalization-row">
-   <span class="setting-copy"><strong>Language</strong><small>Choose English or Tamil for the interface.</small></span>
+   <span class="setting-copy"><strong>Language</strong><small>English is the interface language.</small></span>
    <select id="languageSetting" aria-label="Language">
-    <option value="en">English</option><option value="ta">தமிழ்</option>
+    <option value="en">English</option>
    </select>
   </label>
   <section class="settings-avatar-picker" aria-labelledby="settingsAvatarHeading">
@@ -1002,10 +1002,18 @@ const THEME_OPTIONS=["neon","ocean","space","nature","candy"];
 const BACKGROUND_OPTIONS=["theme","aurora","sunset","midnight"];
 const TILE_DESIGNS=["classic","gem","pixel","glass"];
 const ANIMATION_LEVELS=["off","subtle","standard","vivid"];
-const LANGUAGES=["en","ta"];
+const LANGUAGES=["en"];
+let settingsLanguageMigrationFailed=false;
 function loadSettings(){
  try{
   const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));
+  if(typeof saved?.language==="string"&&saved.language!=="en"){
+   try{
+    localStorage.setItem(SETTINGS_KEY,JSON.stringify({...saved,language:"en"}));
+   }catch{
+    settingsLanguageMigrationFailed=true;
+   }
+  }
   return{
    sound:typeof saved?.sound==="boolean"?saved.sound:true,
    music:typeof saved?.music==="boolean"?saved.music:false,
@@ -1039,6 +1047,7 @@ function saveSettings(){
    animationIntensity,
    language
   }));
+  settingsLanguageMigrationFailed=false;
   return true;
  }catch{return false}
 }
@@ -2015,88 +2024,9 @@ function stopBackgroundMusic(){
  musicGain=null;
 }
 
-const TAMIL_TRANSLATIONS={
- "SETTINGS":"அமைப்புகள்","Settings":"அமைப்புகள்","BACK":"பின்செல்","DONE":"முடிந்தது","HOW TO PLAY":"விளையாடுவது எப்படி","How to play":"விளையாடுவது எப்படி","PROFILE":"சுயவிவரம்","Profile":"சுயவிவரம்","MAIN MENU":"முதன்மை பட்டி",
- "Game theme":"விளையாட்டு தோற்றம்","Choose a theme":"தோற்றத்தைத் தேர்ந்தெடுக்கவும்","Preview your colors and tiles":"நிறங்களையும் கட்டங்களையும் முன்னோட்டம் பார்க்கவும்","APPLY THEME":"இந்தத் தோற்றத்தைப் பயன்படுத்து",
- "Sound effects":"ஒலி விளைவுகள்","Game sounds, tile feedback, and countdown tones.":"விளையாட்டு ஒலிகள், கட்ட ஒலிகள் மற்றும் எண்ணிக்கை ஒலிகள்.",
- "Sound effect volume":"ஒலி விளைவு அளவு","Adjust tile, feedback, and countdown sounds.":"கட்டம், பின்னூட்டம் மற்றும் எண்ணிக்கை ஒலிகளைச் சரிசெய்யவும்.",
- "Background music":"பின்னணி இசை","A gentle soundtrack while you play.":"விளையாடும்போது மென்மையான பின்னணி இசை.",
- "Music volume":"இசை அளவு","Adjust the background soundtrack independently.":"பின்னணி இசையின் அளவைத் தனியாகச் சரிசெய்யவும்.",
- "Animations":"அசைவூட்டங்கள்","Tile flips, transitions, and ambient motion.":"கட்ட அசைவுகள், மாற்றங்கள் மற்றும் பின்னணி அசைவுகள்.",
- "Animation intensity":"அசைவூட்டத்தின் தீவிரம்","Choose how lively motion and effects feel.":"அசைவுகள் மற்றும் விளைவுகளின் வேகத்தைத் தேர்ந்தெடுக்கவும்.",
- "Game background":"விளையாட்டு பின்னணி","Change the backdrop independently from your theme.":"தோற்றத்திலிருந்து தனியாகப் பின்னணியை மாற்றவும்.",
- "Tile design":"கட்ட வடிவம்","Change the shape and finish of every board tile.":"பலகை கட்டங்களின் வடிவத்தையும் தோற்றத்தையும் மாற்றவும்.",
- "Appearance":"காட்சி முறை","Switch the interface between light and dark.":"ஒளி மற்றும் இருள் காட்சிகளுக்கு இடையே மாற்றவும்.",
- "Language":"மொழி","Choose English or Tamil for the interface.":"இடைமுக மொழியாக ஆங்கிலம் அல்லது தமிழைத் தேர்ந்தெடுக்கவும்.",
- "Player avatar":"வீரர் அவதாரம்","Choose the avatar shown on your profile and local leaderboard.":"உங்கள் சுயவிவரத்திலும் உள்ளூர் தரவரிசையிலும் காட்டப்படும் அவதாரத்தைத் தேர்ந்தெடுக்கவும்.",
- "RESET SETTINGS":"அமைப்புகளை மீட்டமை","Reset appearance, audio, tile, animation, language, and avatar preferences? Scores and progress will stay safe.":"காட்சி, ஒலி, கட்டம், அசைவூட்டம், மொழி மற்றும் அவதார விருப்பங்களை மீட்டமைக்கவா? மதிப்பெண்களும் முன்னேற்றமும் பாதுகாப்பாக இருக்கும்.",
- "Preferences saved on this device.":"விருப்பங்கள் இந்தச் சாதனத்தில் சேமிக்கப்பட்டன.","Preferences could not be saved in this browser.":"இந்த உலாவியில் விருப்பங்களைச் சேமிக்க முடியவில்லை.",
- "Profile could not be saved in this browser.":"இந்த உலாவியில் சுயவிவரத்தைச் சேமிக்க முடியவில்லை.",
- "Neon":"நியான்","Ocean":"கடல்","Space":"விண்வெளி","Nature":"இயற்கை","Candy":"மிட்டாய்",
- "Neon Theme":"நியான் தோற்றம்","Ocean Theme":"கடல் தோற்றம்","Space Theme":"விண்வெளி தோற்றம்","Nature Theme":"இயற்கை தோற்றம்","Candy Theme":"மிட்டாய் தோற்றம்",
- "Theme default":"தோற்றத்தின் இயல்புநிலை","Aurora":"அரோரா","Sunset":"சூரிய அஸ்தமனம்","Midnight":"நள்ளிரவு",
- "Classic":"பாரம்பரியம்","Gem":"ரத்தினம்","Pixel":"பிக்சல்","Glass":"கண்ணாடி",
- "Off":"நிறுத்தம்","Subtle":"மென்மை","Standard":"இயல்பு","Vivid":"துடிப்பு","Dark":"இருள்","Light":"ஒளி","English":"ஆங்கிலம்","தமிழ்":"தமிழ்","MUSIC: OFF":"இசை: நிறுத்தம்","MUSIC: ON":"இசை: இயக்கம்",
- "Preview your colors and tiles":"நிறங்களையும் கட்டங்களையும் முன்னோட்டம் பார்க்கவும்",
- "Tile Memory":"டைல் மெமரி","Remember the path. Avoid the traps. Reach the goal!":"பாதையை நினைவில் கொள்ளுங்கள். பொறிகளைத் தவிர்த்து இலக்கை அடையுங்கள்!",
- "Choose Your Mode":"விளையாட்டு முறையைத் தேர்ந்தெடுக்கவும்","Pick a way to test your memory.":"உங்கள் நினைவாற்றலைச் சோதிக்க ஒரு முறையைத் தேர்ந்தெடுக்கவும்.","Choose a Challenge":"ஒரு சவாலைத் தேர்ந்தெடுக்கவும்","Each challenge has its own objective and board rules.":"ஒவ்வொரு சவாலுக்கும் தனித்த இலக்கும் பலகை விதிகளும் உள்ளன.",
- "Classic":"பாரம்பரியம்","Time Challenge":"நேரச் சவால்","Endless Memory":"முடிவில்லா நினைவு","Challenge Mode":"சவால் முறை","Daily Challenge":"தினசரி சவால்","Two-Player Battle":"இருவர் நினைவுப் போர்",
- "POWER-UP SHOP":"சக்தி பொருட்கள்","LEVEL":"நிலை","SCORE":"மதிப்பெண்","MOVES":"நகர்வுகள்","STATUS":"நிலை","TIME":"நேரம்","COINS":"நாணயங்கள்","STARS":"நட்சத்திரங்கள்",
- "Choose a level":"ஒரு நிலையைத் தேர்ந்தெடுக்கவும்","GAME MODES":"விளையாட்டு முறைகள்","NEW GAME":"புதிய விளையாட்டு","CONTINUE":"தொடரவும்","CONTINUE PLAYING":"விளையாடத் தொடரவும்","LEVELS":"நிலைகள்",
- "Ready, player?":"தயாரா, வீரரே?","A LITTLE FOCUS GOES A LONG WAY":"சிறிது கவனம் பெரிய வெற்றியைத் தரும்",
- "Watch the path during the preview, then recreate it one row at a time.":"முன்னோட்டத்தில் பாதையைப் பார்த்து, ஒவ்வொரு வரிசையாக மீண்டும் தேர்ந்தெடுக்கவும்.",
- "1. Remember":"1. நினைவில் கொள்ளுங்கள்","2. Climb":"2. மேலேறுங்கள்","3. Avoid traps":"3. பொறிகளைத் தவிர்க்கவும்",
- "GET READY":"தயாராகுங்கள்","MEMORIZE THE SAFE TILES":"பாதுகாப்பான கட்டங்களை நினைவில் கொள்ளுங்கள்","YOUR TURN! Start from the bottom row.":"உங்கள் முறை! கீழ் வரிசையிலிருந்து தொடங்குங்கள்.",
- "Memorize the safe tiles, then climb from the bottom row to the goal.":"பாதுகாப்பான கட்டங்களை நினைவில் வைத்து, கீழ் வரிசையிலிருந்து இலக்கை நோக்கி மேலேறுங்கள்.",
- "BACK TO MODES":"முறைகளுக்குத் திரும்பு","Memory Battle":"நினைவுப் போர்","START MEMORY BATTLE":"நினைவுப் போரைத் தொடங்கு",
- "RETRY LEVEL":"நிலையை மீண்டும் முயற்சி","NEXT LEVEL":"அடுத்த நிலை","PAUSE":"இடைநிறுத்து","RESUME":"தொடரவும்","RESTART":"மீண்டும் தொடங்கு"
-};
-const languageOriginalText=new WeakMap();
-function translateEnglishText(text){
- const trimmed=text.trim();
- if(TAMIL_TRANSLATIONS[trimmed])return TAMIL_TRANSLATIONS[trimmed];
- let match=trimmed.match(/^Correct! Now choose row (\d+)\.$/);
- if(match)return `சரி! இப்போது ${match[1]}ஆம் வரிசையைத் தேர்ந்தெடுக்கவும்.`;
- match=trimmed.match(/^Round (\d+) of (\d+)\. (.+) is up first\.$/);
- if(match)return `${match[1]} / ${match[2]} சுற்று. முதலில் ${match[3]} விளையாடுவார்.`;
- match=trimmed.match(/^Row (\d+), column (\d+)$/);
- if(match)return `${match[1]}ஆம் வரிசை, ${match[2]}ஆம் நெடுவரிசை`;
- return "";
-}
-function translateTextNode(node){
- if(node.parentElement?.closest("#profileDisplayName,#twoPlayerHudName0,#twoPlayerHudName1,#twoPlayerFinalName0,#twoPlayerFinalName1,.leader-name"))return;
- if(language==="en"){
-  const original=languageOriginalText.get(node);
-  if(original!==undefined){node.nodeValue=original;languageOriginalText.delete(node)}
-  return;
- }
- const original=languageOriginalText.get(node)||node.nodeValue;
- const translated=translateEnglishText(original);
- if(translated&&node.nodeValue.trim()!==translated){
-  const leading=original.match(/^\s*/)[0];
-  const trailing=original.match(/\s*$/)[0];
-  languageOriginalText.set(node,original);
-  node.nodeValue=`${leading}${translated}${trailing}`;
- }
-}
-function translateTextTree(root){
- if(root.nodeType===Node.TEXT_NODE){translateTextNode(root);return}
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- let node;
- while((node=walker.nextNode()))translateTextNode(node);
-}
-const languageObserver=new MutationObserver(records=>{
- if(language==="en")return;
- records.forEach(record=>{
-  if(record.type==="characterData")translateTextNode(record.target);
-  record.addedNodes.forEach(node=>translateTextTree(node));
- });
-});
-languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 function applyLanguage(){
- document.documentElement.lang=language;
- document.title=language==="ta"?"டைல் மெமரி":"Tile Memory";
- translateTextTree(document.body);
+ document.documentElement.lang="en";
+ document.title="TILE MEMORY";
 }
 
 function updateMusicButton(){
@@ -2191,9 +2121,7 @@ function applyTheme(){
 }
 
 function resetSettings(){
- const confirmation=language==="ta"
-  ?"காட்சி, ஒலி, கட்டம், அசைவூட்டம், மொழி மற்றும் அவதார விருப்பங்களை மீட்டமைக்கவா? மதிப்பெண்களும் முன்னேற்றமும் பாதுகாப்பாக இருக்கும்."
-  :"Reset appearance, audio, tile, animation, language, and avatar preferences? Scores and progress will stay safe.";
+ const confirmation="Reset appearance, audio, tile, animation, language, and avatar preferences? Scores and progress will stay safe.";
  if(!window.confirm(confirmation))return;
  soundEnabled=true;
  musicEnabled=false;
@@ -2236,7 +2164,11 @@ function openUtilityScreen(screenId){
  if(screenId==="settingsScreen"){
   previewTheme=activeTheme;
   updateSettingsControls();
-  if(settingsLoadFailed){
+  if(settingsLanguageMigrationFailed){
+   const feedback=document.getElementById("settingsFeedback");
+   feedback.classList.add("error");
+   feedback.textContent="English is active, but the saved language preference could not be updated.";
+  }else if(settingsLoadFailed){
    const feedback=document.getElementById("settingsFeedback");
    feedback.classList.add("error");
    feedback.textContent="Saved settings could not be read. Defaults are active.";
@@ -2277,7 +2209,7 @@ function updateSetting(preference,value){
  }else if(preference==="animationIntensity"){
   animationIntensity=value;
  }else if(preference==="language"){
-  language=value;
+  language="en";
  }
  updateSettingsControls();
  showSettingsSaveResult(saveSettings());
