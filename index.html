@@ -101,6 +101,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .leaderboard .leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leaderboard .leader-score{color:#ffe69b;font-weight:bold}
 .leaderboard-empty{padding:14px 0;color:#aeb8d9;font-size:13px}
+.mode-select,.challenge-select{margin:18px 0;animation:arrive .35s ease-out both}
+.mode-select h2,.challenge-select h2{margin:8px 0;color:#e3e5ff;font-size:22px}
+.mode-select>p,.challenge-select>p{margin:8px 0 18px;color:#c4c9df}
+.mode-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.mode-card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:8px;min-height:110px;margin:0;padding:14px;border:1px solid #536287;border-radius:11px;background:#303b60;text-align:left}
+.mode-card:hover:not(:disabled){border-color:#a99bff;background:#39466d}
+.mode-icon{grid-row:span 2;font-size:28px;line-height:1.2}
+.mode-card strong{display:block;color:#f0f1ff;font-size:14px}
+.mode-card span:last-child{color:#c4c9df;font-size:11px;line-height:1.4}
+.mode-best{grid-column:2;color:#ffe69b;font-size:10px}
+.mode-card.daily-done{border-color:#38c997;background:#27574f}
+.challenge-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.challenge-card{min-height:126px;margin:0;padding:13px 10px;border:1px solid #536287;border-radius:10px;background:#303b60;text-align:left}
+.challenge-card strong{display:block;color:#e3e5ff;margin-bottom:8px}
+.challenge-card span{color:#c4c9df;font-size:11px;line-height:1.4}
+.mode-back{margin:0 0 12px}
 .utility-controls{display:flex;justify-content:center;margin:-8px 0 12px}
 .board-wrap{position:relative;width:min(100%,520px);margin:18px auto}
 .board-wrap .board{width:100%;margin:0}
@@ -135,6 +151,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes rewardPop{0%{opacity:0;transform:scale(.7) translateY(10px)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 @media(max-width:480px){body{padding:10px}.game{border-radius:16px}.level-grid{gap:5px}.level-option{min-height:78px}.level-option span{font-size:10px}.stats{gap:4px}.stat{font-size:9px;padding:8px 3px}.stat strong{font-size:16px}#status{font-size:10px}}
 @media(max-width:480px){.economy-strip{gap:8px;font-size:10px}.economy-strip strong{font-size:14px}.economy-strip button{padding:9px 10px;font-size:11px}.powerup-controls button{flex:1 1 28%;padding:10px 6px;font-size:11px}.shop-panel{padding:18px}.reward-summary{gap:4px}.reward-summary div{font-size:9px}.reward-summary strong{font-size:13px}}
+@media(max-width:580px){.mode-card-grid{grid-template-columns:1fr}.challenge-card-grid{grid-template-columns:1fr}.mode-card{min-height:88px}}
 @media(max-width:480px){.profile-nav button{font-size:11px;padding:10px 9px}.profile-avatar-large{flex-basis:58px;font-size:29px}.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.achievement-badge{padding:9px 4px}.achievement-badge strong{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.confetti{display:none}}
 </style>
@@ -145,7 +162,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p class="subtitle">Remember the path. Avoid the traps. Reach the goal!</p>
 
 <div class="stats">
- <div class="stat">LEVEL<strong id="level">1</strong></div>
+ <div class="stat"><span id="levelLabel">LEVEL</span><strong id="level">1</strong></div>
  <div class="stat">SCORE<strong id="score">0</strong></div>
  <div class="stat">MOVES<strong id="moves">0</strong></div>
  <div class="stat">STATUS<strong id="status">READY</strong></div>
@@ -162,6 +179,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <span>STARS<strong id="stars">0</strong></span>
  <button id="shopOpen" type="button">POWER-UP SHOP</button>
 </div>
+
+<section id="modeSelect" class="mode-select" aria-label="Game mode selection">
+ <h2>Choose Your Mode</h2>
+ <p id="modeNotice">Pick a way to test your memory.</p>
+ <div class="mode-card-grid" id="modeCards"></div>
+</section>
+
+<section id="challengeSelect" class="challenge-select hidden" aria-label="Challenge selection">
+ <button id="challengeBack" class="secondary mode-back" type="button">BACK TO MODES</button>
+ <h2>Choose a Challenge</h2>
+ <p>Each challenge has its own objective and board rules.</p>
+ <div class="challenge-card-grid" id="challengeCards"></div>
+</section>
 
 <section id="profileScreen" class="profile-screen hidden" aria-label="Player profile">
  <nav class="profile-nav" aria-label="Profile navigation">
@@ -200,7 +230,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </section>
 </section>
 
-<section class="level-picker" id="levelPicker" aria-label="Level selection">
+<section class="level-picker hidden" id="levelPicker" aria-label="Level selection">
+ <button id="modeBack" class="secondary mode-back" type="button">GAME MODES</button>
  <h2>Choose a level</h2>
  <p id="selectionStatus">Complete each level to unlock the next one.</p>
  <div class="level-grid" id="levelGrid"></div>
@@ -209,6 +240,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <section id="playArea" class="hidden" aria-live="polite">
+ <p id="activeModeLabel" class="subtitle"></p>
  <div id="message">Select a level to begin.</div>
  <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
  <div class="powerup-controls">
@@ -278,9 +310,24 @@ const LEVELS=[
  {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75}
 ];
 const STORAGE_KEY="tileMemoryProgressV2";
+const MODE_STORAGE_KEY="tileMemoryModesV1";
 const PROFILE_KEY="tileMemoryProfileV1";
 const LEADERBOARD_KEY="tileMemoryLeaderboardV1";
+const MAX_ENDLESS_ROUND=20;
 const AVATARS=["🎮","🌈","⚡","🌟","🚀","💎","🍀","🔥"];
+const MODE_CARDS=[
+ {id:"classic",title:"Classic",icon:"🧩",description:"The original five-level Tile Memory journey."},
+ {id:"time",title:"Time Challenge",icon:"⏱️",description:"Clear all five levels before the shared clock runs out."},
+ {id:"endless",title:"Endless Memory",icon:"♾️",description:`Keep climbing through harder grids, up to ${MAX_ENDLESS_ROUND} rounds.`},
+ {id:"challenge",title:"Challenge Mode",icon:"🎯",description:"Take on special objectives with different board rules."},
+ {id:"daily",title:"Daily Challenge",icon:"📅",description:"One deterministic memory board each local calendar day."}
+];
+const CHALLENGES=[
+ {id:"no-hints",title:"No-Hint Sprint",description:"Clear a 5 × 5 path without using Hint.",rows:5,columns:5,seed:411,memorizeMs:3600,allowHint:false},
+ {id:"one-mistake",title:"One-Mistake Run",description:"Finish a 6 × 6 board with at most one mistake.",rows:6,columns:6,seed:928,memorizeMs:3300,maxMistakes:1},
+ {id:"fast-recall",title:"Fast Recall",description:"Reach the goal on a 6 × 6 board within 35 seconds.",rows:6,columns:6,seed:1703,memorizeMs:3000,timeLimit:35}
+];
+const emptyModeProgress=()=>({bestScores:{classic:0,time:0,endless:0,challenge:0,daily:0},endlessBestRound:0,dailyCompletedDate:"",dailyBestScore:0,challengeCompleted:[],challengeRewards:[],challengeBestScores:{}});
 const ACHIEVEMENTS=[
  {id:"first-level",title:"First Level Completed",description:"Complete any level.",icon:"🏁"},
  {id:"memory-master",title:"Memory Master",description:"Earn three stars on a level.",icon:"🧠"},
@@ -315,7 +362,54 @@ function loadProgress(){
     return progress;
  }catch{return emptyProgress()}
 }
+function loadModeProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(MODE_STORAGE_KEY));
+  if(!saved||typeof saved!=="object")return emptyModeProgress();
+  const modes=emptyModeProgress();
+   for(const id of Object.keys(modes.bestScores))modes.bestScores[id]=Number.isFinite(saved.bestScores?.[id])?Math.max(0,Math.floor(saved.bestScores[id])):0;
+  modes.endlessBestRound=Number.isInteger(saved.endlessBestRound)?Math.max(0,Math.min(MAX_ENDLESS_ROUND,saved.endlessBestRound)):0;
+  modes.dailyCompletedDate=typeof saved.dailyCompletedDate==="string"?saved.dailyCompletedDate:"";
+  modes.dailyBestScore=Number.isFinite(saved.dailyBestScore)?Math.max(0,saved.dailyBestScore):0;
+  modes.challengeCompleted=Array.isArray(saved.challengeCompleted)?saved.challengeCompleted.filter(id=>CHALLENGES.some(challenge=>challenge.id===id)):[];
+  modes.challengeRewards=Array.isArray(saved.challengeRewards)?saved.challengeRewards.filter(id=>CHALLENGES.some(challenge=>challenge.id===id)):[];
+   for(const challenge of CHALLENGES)modes.challengeBestScores[challenge.id]=Number.isFinite(saved.challengeBestScores?.[challenge.id])?Math.max(0,Math.floor(saved.challengeBestScores[challenge.id])):0;
+  return modes;
+ }catch{return emptyModeProgress()}
+}
+function localDateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
+function createPath(rows,columns,seed){
+ let state=seed>>>0;
+ return Array.from({length:rows},()=>{
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  return Math.floor(state/4294967296*columns);
+ });
+}
+function getDailySeed(dateKey){return [...dateKey].reduce((seed,char)=>(Math.imul(seed^char.charCodeAt(0),16777619)>>>0),2166136261)}
+function getCurrentConfig(){
+ if(gameMode==="endless"){
+  const rows=Math.min(13,4+Math.floor((modeRound-1)/2));
+  const columns=Math.min(9,4+Math.floor((modeRound-1)/2));
+  return{name:`Endless Round ${modeRound}`,rows,columns,path:createPath(rows,columns,modeRound*7919),memorizeMs:Math.max(1500,5600-modeRound*190),movingObstacle:modeRound>=6};
+ }
+ if(gameMode==="challenge"){
+  const challenge=CHALLENGES.find(item=>item.id===activeChallengeId)||CHALLENGES[0];
+  return{...challenge,path:createPath(challenge.rows,challenge.columns,challenge.seed)};
+ }
+ if(gameMode==="daily"){
+  const seed=getDailySeed(dailyRunDate||localDateKey());
+  const dimension=6+(seed%2);
+  return{name:"Daily Memory",rows:dimension,columns:dimension,path:createPath(dimension,dimension,seed),memorizeMs:3100,timeLimit:50};
+ }
+ return LEVELS[level];
+}
+function getStageLabel(){
+ if(gameMode==="endless")return `Round ${modeRound}`;
+ if(gameMode==="daily")return "Daily Challenge";
+ return `Level ${level+1}`;
+}
 let progress=loadProgress();
+let modeProgress=loadModeProgress();
 function normalizedName(name){return name.trim().replace(/\s+/g," ").toLocaleLowerCase()}
 function makeProfileId(){return `player-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`}
 function loadPlayerProfile(){
@@ -353,9 +447,17 @@ function loadLeaderboard(){
 }
 let playerProfile=loadPlayerProfile();
 let leaderboard=loadLeaderboard();
+modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,progress.score);
 let selectedAvatar=playerProfile.avatar;
 let profileFromGame=false;
 let profilePausedGame=false;
+let gameMode="classic";
+let activeChallengeId=CHALLENGES[0].id;
+let modeRound=1;
+let modeRemainingSeconds=0;
+let dailyRunDate="";
+let challengeMistakes=0;
+let modeRewardCoins=0;
 let level=progress.currentLevel;
 let score=progress.score;
 let moves=progress.moves;
@@ -422,9 +524,18 @@ const usernameInput=document.getElementById("usernameInput");
 const avatarOptions=document.getElementById("avatarOptions");
 const achievementGrid=document.getElementById("achievementGrid");
 const leaderboardList=document.getElementById("leaderboardList");
+const modeSelect=document.getElementById("modeSelect");
+const modeCards=document.getElementById("modeCards");
+const challengeSelect=document.getElementById("challengeSelect");
+const challengeCards=document.getElementById("challengeCards");
+const activeModeLabel=document.getElementById("activeModeLabel");
 
 function savePlayerProfile(){
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(playerProfile));return true}catch{return false}
+}
+
+function saveModeProgress(){
+ try{localStorage.setItem(MODE_STORAGE_KEY,JSON.stringify(modeProgress))}catch{}
 }
 
 function saveLeaderboard(){
@@ -571,6 +682,8 @@ function openProfile(){
  profilePausedGame=profileFromGame&&started&&phase!=="paused";
  if(profilePausedGame)pauseGame();
  selectedAvatar=playerProfile.avatar;
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
  levelPicker.classList.add("hidden");
  playArea.classList.add("hidden");
  profileScreen.classList.remove("hidden");
@@ -581,7 +694,7 @@ function returnToMenuFromProfile(){
  profileScreen.classList.add("hidden");
  profileFromGame=false;
  profilePausedGame=false;
- showLevelSelection();
+ showModeSelection();
 }
 
 function continueFromProfile(){
@@ -594,7 +707,7 @@ function continueFromProfile(){
   level=progress.currentLevel;
   beginLevel({resume:true});
  }else{
-  showLevelSelection();
+   showModeSelection();
  }
  profileFromGame=false;
  profilePausedGame=false;
@@ -679,7 +792,8 @@ function updateMusicButton(){
 }
 
 function updatePowerupControls(){
- hintBtn.disabled=phase!=="playing"||hintUsed||hintActive;
+ const hintAllowed=gameMode!=="challenge"||getCurrentConfig().allowHint!==false;
+ hintBtn.disabled=phase!=="playing"||hintUsed||hintActive||!hintAllowed;
  shieldBtn.disabled=phase!=="playing"||progress.inventory.shield<1||shieldActive;
  shieldBtn.textContent=shieldActive?"SHIELD ACTIVE":`SHIELD x${progress.inventory.shield}`;
  shieldBtn.classList.toggle("active",shieldActive);
@@ -722,10 +836,10 @@ function buyPowerup(type){
 }
 
 function showHint(){
- if(phase!=="playing"||hintUsed||hintActive)return;
+ if(phase!=="playing"||hintUsed||hintActive||(gameMode==="challenge"&&getCurrentConfig().allowHint===false))return;
  hintUsed=true;
  hintActive=true;
- LEVELS[level].path.forEach((column,row)=>tiles[row][column].classList.add("hint-safe"));
+ getCurrentConfig().path.forEach((column,row)=>tiles[row][column].classList.add("hint-safe"));
  hintRemaining=1500;
  hintDeadline=Date.now()+hintRemaining;
  hintTimeout=setTimeout(hideHint,hintRemaining);
@@ -758,12 +872,18 @@ function activateShield(){
 function activateTimeBonus(){
  if(phase!=="playing"||progress.inventory.time<1)return;
  progress.inventory.time--;
- timeBonusRemaining+=20;
+ if(gameMode==="time"){
+  modeRemainingSeconds+=20;
+  overlay.textContent="Time Bonus active: 20 seconds were added to the shared clock.";
+ }else{
+  timeBonusRemaining+=20;
+  overlay.textContent="Time Bonus active: the level clock is frozen for 20 seconds.";
+ }
  saveProgress();
  updatePowerupControls();
- overlay.textContent="Time Bonus active: the level clock is frozen for 20 seconds.";
  playSound("powerup");
  recordPowerupUse("time");
+ updateHUD();
 }
 
 function toggleMusic(){
@@ -774,15 +894,20 @@ function toggleMusic(){
 }
 
 function saveProgress(){
- progress={...progress,currentLevel:level,score,moves,time,levelMovesStart,timeBonusRemaining};
+ if(gameMode==="classic")progress={...progress,currentLevel:level,score,moves,time,levelMovesStart,timeBonusRemaining};
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}catch{}
+ if(gameMode!=="classic")saveModeProgress();
 }
 
 function updateHUD(){
- document.getElementById("level").textContent=level+1;
+ const levelLabel=document.getElementById("levelLabel");
+ levelLabel.textContent=gameMode==="endless"?"ROUND":gameMode==="daily"?"DAILY":"LEVEL";
+ document.getElementById("level").textContent=gameMode==="endless"?modeRound:gameMode==="daily"?"TODAY":level+1;
+ const modeName=gameMode==="challenge"?(CHALLENGES.find(item=>item.id===activeChallengeId)?.title||"Challenge"):MODE_CARDS.find(item=>item.id===gameMode)?.title||"Classic";
+ activeModeLabel.textContent=`${modeName.toUpperCase()} MODE`;
  document.getElementById("score").textContent=score;
  document.getElementById("moves").textContent=moves;
- document.getElementById("timer").textContent=time;
+ document.getElementById("timer").textContent=gameMode==="time"?modeRemainingSeconds:time;
  document.getElementById("coins").textContent=progress.coins;
  document.getElementById("stars").textContent=progress.stars;
  updatePowerupControls();
@@ -818,8 +943,113 @@ function renderLevelPicker(){
     :"Complete each level to unlock the next one.";
 }
 
+function renderModeCards(){
+ modeCards.innerHTML="";
+ const today=localDateKey();
+ const dailyDone=modeProgress.dailyCompletedDate===today;
+ MODE_CARDS.forEach(mode=>{
+  const card=document.createElement("button");
+  card.type="button";
+  card.className=`mode-card${mode.id==="daily"&&dailyDone?" daily-done":""}`;
+  card.disabled=mode.id==="daily"&&dailyDone;
+  const best=mode.id==="endless"?`Best round ${modeProgress.endlessBestRound} · best score ${modeProgress.bestScores.endless}`:`Best score ${mode.id==="daily"?modeProgress.dailyBestScore:modeProgress.bestScores[mode.id]}`;
+  const description=mode.id==="daily"&&dailyDone?"Completed today. A new board arrives tomorrow.":mode.description;
+  card.innerHTML=`<span class="mode-icon">${mode.icon}</span><strong>${mode.title}${mode.id==="daily"&&dailyDone?" · DONE":""}</strong><span>${description}</span><span class="mode-best">${best}</span>`;
+  card.addEventListener("click",()=>chooseMode(mode.id));
+  modeCards.appendChild(card);
+ });
+ document.getElementById("modeNotice").textContent=dailyDone?"Daily Challenge complete for today. Your other modes are ready.":"Pick a way to test your memory.";
+}
+
+function renderChallengeCards(){
+ challengeCards.innerHTML="";
+ CHALLENGES.forEach(challenge=>{
+  const card=document.createElement("button");
+  card.type="button";
+  card.className="challenge-card";
+  const best=modeProgress.challengeBestScores[challenge.id]||0;
+  card.innerHTML=`<strong>${challenge.title}</strong><span>${challenge.description}<br>Best score: ${best}</span>`;
+  card.addEventListener("click",()=>startMode("challenge",challenge.id));
+  challengeCards.appendChild(card);
+ });
+}
+
+function showModeSelection(){
+ if(started){
+  if(gameMode==="classic")saveProgress();
+  else{
+   saveModeBest();
+   playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
+   savePlayerProfile();
+   recordLeaderboardScore();
+  }
+ }
+ playing=false;
+ started=false;
+ phase="idle";
+ stopTimers();
+ hideResult();
+ profileScreen.classList.add("hidden");
+ modeSelect.classList.remove("hidden");
+ challengeSelect.classList.add("hidden");
+ levelPicker.classList.add("hidden");
+ playArea.classList.add("hidden");
+ renderModeCards();
+}
+
+function chooseMode(mode){
+ if(mode==="classic"){
+  gameMode="classic";
+  level=progress.currentLevel;
+  score=progress.score;
+  moves=progress.moves;
+  time=progress.time;
+   timeBonusRemaining=progress.timeBonusRemaining;
+  modeSelect.classList.add("hidden");
+  challengeSelect.classList.add("hidden");
+  levelPicker.classList.remove("hidden");
+  renderLevelPicker();
+  updateHUD();
+  return;
+ }
+ if(mode==="challenge"){
+  modeSelect.classList.add("hidden");
+  challengeSelect.classList.remove("hidden");
+  renderChallengeCards();
+  return;
+ }
+ startMode(mode);
+}
+
+function startMode(mode,challengeId=""){
+ if(mode==="daily"&&modeProgress.dailyCompletedDate===localDateKey()){
+  renderModeCards();
+  return;
+ }
+ if(score>0)recordLeaderboardScore();
+ gameMode=mode;
+ activeChallengeId=challengeId||CHALLENGES[0].id;
+ modeRound=1;
+ challengeMistakes=0;
+ modeRewardCoins=0;
+ dailyRunDate=mode==="daily"?localDateKey():"";
+ modeRemainingSeconds=mode==="time"?150:0;
+ score=0;
+ moves=0;
+ time=0;
+ timeBonusRemaining=0;
+ level=0;
+ playerProfile.gamesPlayed++;
+ savePlayerProfile();
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
+ levelPicker.classList.add("hidden");
+ profileScreen.classList.add("hidden");
+ beginLevel();
+}
+
 function makeBoard(){
- const config=LEVELS[level];
+ const config=getCurrentConfig();
  board.innerHTML="";
  board.style.setProperty("--columns",config.columns);
  tiles=[];
@@ -854,12 +1084,18 @@ function stopTimers(){
 }
 
 function showLevelSelection(){
+ if(gameMode!=="classic"){
+  showModeSelection();
+  return;
+ }
  playing=false;
  started=false;
  phase="idle";
  pauseBtn.disabled=true;
  stopTimers();
  hideResult();
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
  profileScreen.classList.add("hidden");
  playArea.classList.add("hidden");
  levelPicker.classList.remove("hidden");
@@ -877,6 +1113,10 @@ function selectLevel(index){
 }
 
 function startGame(){
+ if(gameMode!=="classic"){
+  startMode(gameMode,activeChallengeId);
+  return;
+ }
  if(score>0)recordLeaderboardScore();
  playerProfile.gamesPlayed++;
  savePlayerProfile();
@@ -892,17 +1132,18 @@ function startGame(){
 function beginLevel({resume=false}={}){
  stopTimers();
  hideResult();
- const config=LEVELS[level];
+ const config=getCurrentConfig();
  currentRow=config.path.length-1;
  playing=false;
  started=true;
  phase="countdown";
  pausedPhase=null;
- if(!resume)time=0;
- if(!resume){
+ if(!resume&&gameMode!=="time")time=0;
+ if(!resume&&gameMode==="classic"){
   levelMovesStart=moves;
   timeBonusRemaining=0;
  }
+ if(gameMode!=="classic"&&!resume)timeBonusRemaining=0;
  hintUsed=false;
  shieldActive=false;
  blockerCol=0;
@@ -912,18 +1153,22 @@ function beginLevel({resume=false}={}){
  updateHUD();
  makeBoard();
  levelPicker.classList.add("hidden");
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
  playArea.classList.remove("hidden");
  nextBtn.disabled=true;
  pauseBtn.disabled=false;
  pauseBtn.textContent="PAUSE";
  startBtn.disabled=true;
- progress.currentLevel=level;
- progress.active=true;
+ if(gameMode==="classic"){
+  progress.currentLevel=level;
+  progress.active=true;
+ }
  saveProgress();
 
  message.textContent="GET READY";
  setStatus("COUNTDOWN");
- overlay.textContent=`Level ${level+1}: ${config.name}. Get ready to memorize the path.`;
+ overlay.textContent=`${getStageLabel()}: ${config.name}. Get ready to memorize the path.`;
  runCountdown();
  updatePowerupControls();
 }
@@ -963,7 +1208,7 @@ function runCountdown(){
 function startMemorize(){
  if(!started)return;
  phase="memorize";
- const config=LEVELS[level];
+ const config=getCurrentConfig();
  message.textContent="MEMORIZE THE SAFE TILES";
  setStatus("MEMORIZE");
  overlay.textContent=`Remember the green path. You have ${Math.ceil(config.memorizeMs/1000)} seconds.`;
@@ -980,7 +1225,7 @@ function finishMemorize(){
  countdown.classList.add("hidden");
  phase="playing";
  playing=true;
- if(LEVELS[level].movingObstacle){
+ if(getCurrentConfig().movingObstacle){
   showBlocker();
   blockerInterval=setInterval(showBlocker,750);
  }
@@ -992,16 +1237,25 @@ function finishMemorize(){
 }
 
 function showBlocker(){
- if(!LEVELS[level].movingObstacle||phase!=="playing")return;
- const row=Math.floor(LEVELS[level].path.length/2);
+ const config=getCurrentConfig();
+ if(!config.movingObstacle||phase!=="playing")return;
+ const row=Math.floor(config.path.length/2);
  tiles[row].forEach(tile=>tile.classList.remove("blocker"));
  tiles[row][blockerCol].classList.add("blocker");
- blockerCol=(blockerCol+1)%LEVELS[level].columns;
+ blockerCol=(blockerCol+1)%config.columns;
 }
 
 function startTimer(){
  timerInterval=setInterval(()=>{
     if(!playing)return;
+   if(gameMode==="time"){
+    modeRemainingSeconds--;
+    time++;
+    updateHUD();
+    saveProgress();
+    if(modeRemainingSeconds<=0)loseGame("Time is up. Retry Time Challenge with a fresh clock.");
+    return;
+   }
    if(timeBonusRemaining>0){
     timeBonusRemaining--;
     updatePowerupControls();
@@ -1011,7 +1265,8 @@ function startTimer(){
     time++;
     document.getElementById("timer").textContent=time;
     saveProgress();
-    if(LEVELS[level].timeLimit&&time>=LEVELS[level].timeLimit)loseGame("Time is up. Restart and try the path again.");
+   const config=getCurrentConfig();
+   if(config.timeLimit&&time>=config.timeLimit)loseGame("Time is up. Restart and try the path again.");
  },1000);
 }
 
@@ -1057,7 +1312,7 @@ function resumeGame(){
   message.textContent="YOUR TURN! Continue from the highlighted row.";
   setStatus("PLAYING");
   startTimer();
-  if(LEVELS[level].movingObstacle)blockerInterval=setInterval(showBlocker,750);
+   if(getCurrentConfig().movingObstacle)blockerInterval=setInterval(showBlocker,750);
    if(hintActive){
     hintDeadline=Date.now()+hintRemaining;
     hintTimeout=setTimeout(hideHint,hintRemaining);
@@ -1072,7 +1327,7 @@ function resumeGame(){
    ?"Choose one tile in each row and climb to the top."
    :phase==="memorize"
     ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
-    :`Level ${level+1}: ${LEVELS[level].name}. Get ready to memorize the path.`;
+   :`${getStageLabel()}: ${getCurrentConfig().name}. Get ready to memorize the path.`;
  updatePowerupControls();
 }
 
@@ -1081,14 +1336,17 @@ function chooseTile(row,column){
  playSound("tile");
  tiles[row][column].classList.add("flipping");
  moves++;
- const obstacleHit=LEVELS[level].movingObstacle&&row===Math.floor(LEVELS[level].path.length/2)&&tiles[row][column].classList.contains("blocker");
- const correct=LEVELS[level].path[row]===column&&!obstacleHit;
+ const config=getCurrentConfig();
+ const obstacleHit=config.movingObstacle&&row===Math.floor(config.path.length/2)&&tiles[row][column].classList.contains("blocker");
+ const correct=config.path[row]===column&&!obstacleHit;
  updateHUD();
  if(!correct){
     playSound("wrong");
     tiles[row][column].classList.add("wrong");
+    if(gameMode==="challenge")challengeMistakes++;
     if(shieldActive){
      shieldActive=false;
+      if(gameMode==="challenge")challengeMistakes=Math.max(0,challengeMistakes-1);
      tiles[row][column].disabled=true;
      message.textContent="SHIELD ACTIVATED! Choose another tile in this row.";
      setStatus("SHIELDED");
@@ -1097,6 +1355,19 @@ function chooseTile(row,column){
      updatePowerupControls();
      return;
     }
+   if(gameMode==="challenge"&&config.maxMistakes!==undefined){
+    if(challengeMistakes>config.maxMistakes){
+     loseGame("Challenge objective failed: you exceeded the mistake limit.");
+     return;
+    }
+    tiles[row][column].disabled=true;
+    message.textContent="MISTAKE ACCEPTED. Choose another tile in this row.";
+    setStatus("OBJECTIVE");
+    overlay.textContent="You still have one mistake available in this challenge.";
+    saveProgress();
+    updatePowerupControls();
+    return;
+   }
     loseGame(obstacleHit?"A moving obstacle blocked your tile. Try again!":"That tile was a trap. Try again!");
     return;
  }
@@ -1122,14 +1393,92 @@ function loseGame(text){
  overlay.textContent=text;
  pauseBtn.disabled=true;
  playSound("gameover");
- progress.active=false;
+ if(gameMode==="classic"){
+  progress.active=false;
+  modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,score);
+  saveModeProgress();
+ }else saveModeBest();
  saveProgress();
  recordLeaderboardScore();
+ renderModeCards();
  showResult("gameover");
+}
+
+function saveModeBest(){
+ modeProgress.bestScores[gameMode]=Math.max(modeProgress.bestScores[gameMode]||0,score);
+ if(gameMode==="daily")modeProgress.dailyBestScore=Math.max(modeProgress.dailyBestScore,score);
+ if(gameMode==="challenge")modeProgress.challengeBestScores[activeChallengeId]=Math.max(modeProgress.challengeBestScores[activeChallengeId]||0,score);
+ saveModeProgress();
+}
+
+function completeModeStage(){
+ const config=getCurrentConfig();
+ modeRewardCoins=0;
+ playing=false;
+ started=false;
+ phase="complete";
+ stopTimers();
+ playSound("complete");
+ score+=50;
+ let finalStage=false;
+ let resultType="mode-level";
+ if(gameMode==="time"){
+  const quickBonus=Math.max(0,Math.floor(modeRemainingSeconds/15));
+  score+=quickBonus*10;
+  modeRewardCoins=quickBonus;
+  progress.coins+=modeRewardCoins;
+  finalStage=level===LEVELS.length-1;
+ }else if(gameMode==="endless"){
+  if(modeRound>modeProgress.endlessBestRound){
+   modeRewardCoins=5+Math.floor(modeRound/5);
+   progress.coins+=modeRewardCoins;
+  }
+  finalStage=modeRound>=MAX_ENDLESS_ROUND;
+  if(!finalStage)resultType="round";
+ }else if(gameMode==="challenge"){
+  const completedBefore=modeProgress.challengeRewards.includes(activeChallengeId);
+  if(!completedBefore){
+   modeRewardCoins=35;
+   progress.coins+=modeRewardCoins;
+   modeProgress.challengeRewards.push(activeChallengeId);
+  }
+  if(!modeProgress.challengeCompleted.includes(activeChallengeId))modeProgress.challengeCompleted.push(activeChallengeId);
+  finalStage=true;
+ }else if(gameMode==="daily"){
+  if(modeProgress.dailyCompletedDate!==dailyRunDate){
+   modeRewardCoins=40;
+   progress.coins+=modeRewardCoins;
+   modeProgress.dailyCompletedDate=dailyRunDate;
+  }
+  finalStage=true;
+ }
+ modeProgress.bestScores[gameMode]=Math.max(modeProgress.bestScores[gameMode]||0,score);
+ if(gameMode==="endless")modeProgress.endlessBestRound=Math.max(modeProgress.endlessBestRound,modeRound);
+ if(gameMode==="daily")modeProgress.dailyBestScore=Math.max(modeProgress.dailyBestScore,score);
+ if(gameMode==="challenge")modeProgress.challengeBestScores[activeChallengeId]=Math.max(modeProgress.challengeBestScores[activeChallengeId]||0,score);
+ playerProfile.totalScore+=config.path.length*10+50+(gameMode==="time"?modeRewardCoins*10:0);
+ playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
+ saveModeProgress();
+ savePlayerProfile();
+ saveProgress();
+ recordLeaderboardScore();
+ updateHUD();
+ setStatus("COMPLETE");
+ message.textContent=finalStage?`${MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Mode"} COMPLETE!`:gameMode==="endless"?`ROUND ${modeRound} COMPLETE!`:`LEVEL ${level+1} COMPLETE!`;
+ overlay.textContent=modeRewardCoins?`You earned ${modeRewardCoins} bonus coins. Best score: ${modeProgress.bestScores[gameMode]}.`:`Best score: ${modeProgress.bestScores[gameMode]}.`;
+ pauseBtn.disabled=true;
+ startBtn.disabled=true;
+ nextBtn.disabled=finalStage;
+ renderModeCards();
+ showResult(finalStage?"victory":resultType);
 }
 
 function winLevel(){
  if(phase!=="playing")return;
+ if(gameMode!=="classic"){
+  completeModeStage();
+  return;
+ }
  playing=false;
  started=false;
  phase="complete";
@@ -1152,6 +1501,8 @@ function winLevel(){
  score+=50;
  playerProfile.totalScore+=LEVELS[level].path.length*10+50;
  playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
+ modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,score);
+ saveModeProgress();
  progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
  progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
  evaluateAchievements(starRating);
@@ -1176,20 +1527,24 @@ function winLevel(){
  startBtn.disabled=true;
  updatePowerupControls();
  renderLevelPicker();
+ renderModeCards();
  showResult(level===LEVELS.length-1?"victory":"level");
 }
 
 function showResult(type){
  const finalVictory=type==="victory";
- const victory=type==="level"||finalVictory;
+ const nextStage=type==="level"||type==="mode-level"||type==="round";
+ const victory=nextStage||finalVictory;
  resultCard.className=`result-card${victory?" victory":" game-over"}${finalVictory?" final-victory":""}`;
- resultTitle.textContent=finalVictory?"A PERFECT MEMORY!":victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
- resultText.textContent=finalVictory
-  ?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`
-  :victory?`The next level is unlocked. You finished in ${time} seconds.`
-  :"That path caught you. Retry this level and keep your progress.";
- rewardSummary.hidden=!victory;
- if(victory){
+ const modeTitle=MODE_CARDS.find(mode=>mode.id===gameMode)?.title||"Challenge";
+ resultTitle.textContent=finalVictory
+  ?gameMode==="daily"?"DAILY CHALLENGE COMPLETE!":gameMode==="challenge"?"CHALLENGE CLEARED!":gameMode==="endless"?"ENDLESS MASTER!":gameMode==="time"?"TIME CHALLENGE COMPLETE!":"A PERFECT MEMORY!"
+  :type==="round"?`ROUND ${modeRound} COMPLETE!`:type==="mode-level"?`${modeTitle.toUpperCase()} · LEVEL ${level+1} CLEAR`:victory?`LEVEL ${level+1} COMPLETE!`:"GAME OVER";
+ resultText.textContent=gameMode==="classic"
+  ?finalVictory?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`:victory?`The next level is unlocked. You finished in ${time} seconds.`:"That path caught you. Retry this level and keep your progress."
+  :victory?`${modeRewardCoins?`You earned ${modeRewardCoins} bonus coins. `:""}Best ${modeTitle} score: ${modeProgress.bestScores[gameMode]||score}.`:gameMode==="daily"?"The daily board is still available. Retry before today's challenge is completed.":"Run ended. Retry to improve your mode best.";
+ rewardSummary.hidden=!victory||gameMode!=="classic";
+ if(victory&&gameMode==="classic"){
   document.getElementById("levelRating").textContent="★".repeat(levelReward.stars)+"☆".repeat(3-levelReward.stars);
   document.getElementById("earnedStars").textContent=`+${levelReward.newStars}`;
   document.getElementById("earnedCoins").textContent=`+${levelReward.coins}`;
@@ -1198,9 +1553,12 @@ function showResult(type){
   void rewardSummary.offsetWidth;
   rewardSummary.classList.add("reward-burst");
  }
- resultRetry.textContent=victory?"PLAY LEVEL AGAIN":"RETRY LEVEL";
- resultNext.hidden=!victory||finalVictory;
- resultNext.disabled=!victory||finalVictory;
+ resultRetry.textContent=gameMode==="classic"?(victory?"PLAY LEVEL AGAIN":"RETRY LEVEL"):"RETRY MODE";
+ resultRetry.hidden=gameMode==="daily"&&finalVictory;
+ resultRetry.disabled=resultRetry.hidden;
+ resultNext.hidden=!nextStage;
+ resultNext.disabled=!nextStage;
+ resultNext.textContent=gameMode==="endless"?"NEXT ROUND":"NEXT LEVEL";
  confettiField.innerHTML="";
  if(finalVictory){
   const colors=["#38c997","#ffe69b","#a99bff","#ff7896","#72d5ff"];
@@ -1219,10 +1577,24 @@ function showResult(type){
 }
 
 function advanceLevel(){
- if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
- level++;
- time=0;
+ if(gameMode==="classic"){
+  if(!progress.completedLevels.includes(level)||level>=LEVELS.length-1)return;
+  level++;
+  time=0;
+ }else if(gameMode==="time"){
+  if(level>=LEVELS.length-1)return;
+  level++;
+ }else if(gameMode==="endless"){
+  if(modeRound>=MAX_ENDLESS_ROUND)return;
+  modeRound++;
+  time=0;
+ }else return;
  beginLevel();
+}
+
+function retryRun(){
+ if(gameMode==="classic")beginLevel();
+ else startMode(gameMode,activeChallengeId);
 }
 
 document.getElementById("newGame").addEventListener("click",startGame);
@@ -1244,9 +1616,11 @@ document.getElementById("shopOpen").addEventListener("click",openShop);
 document.getElementById("shopClose").addEventListener("click",closeShop);
 document.getElementById("buyShield").addEventListener("click",()=>buyPowerup("shield"));
 document.getElementById("buyTime").addEventListener("click",()=>buyPowerup("time"));
-document.getElementById("resultRetry").addEventListener("click",()=>beginLevel());
+document.getElementById("resultRetry").addEventListener("click",retryRun);
 document.getElementById("resultNext").addEventListener("click",advanceLevel);
 document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
+document.getElementById("modeBack").addEventListener("click",showModeSelection);
+document.getElementById("challengeBack").addEventListener("click",showModeSelection);
 document.getElementById("profileOpen").addEventListener("click",openProfile);
 document.getElementById("profileMenu").addEventListener("click",returnToMenuFromProfile);
 document.getElementById("profileContinue").addEventListener("click",continueFromProfile);
@@ -1258,6 +1632,8 @@ document.addEventListener("keydown",event=>{
 });
 
 updateHUD();
+renderModeCards();
+renderChallengeCards();
 renderLevelPicker();
 renderShop();
 updateMusicButton();
