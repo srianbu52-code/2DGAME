@@ -41,6 +41,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .level-option.completed{border-color:#38c997;background:#27574f}
 .level-option[disabled]{opacity:.48}
 .controls{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.economy-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:2px 0 16px;color:#cbd2f2;font-size:12px}
+.economy-strip strong{color:#ffe69b;font-size:16px;margin-left:4px}
+.economy-strip button{margin:0;padding:10px 14px;background:#3d9d83}
+.powerup-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:12px auto}
+.powerup-controls button{margin:0;padding:10px 13px;background:#465477}
+.powerup-controls button.active{background:#d38b45;box-shadow:0 0 15px #ffd28c88}
+.tile.hint-safe{background:#38c997;border-color:#8bffda;box-shadow:0 0 18px #38c997aa;animation:glow .7s ease-in-out infinite alternate}
+.tile.shielded{box-shadow:0 0 20px #72d5ff,inset 0 0 0 2px #c5f0ff}
+.shop-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#090d1bcc;backdrop-filter:blur(7px);animation:fadeIn .2s ease-out both}
+.shop-panel{width:min(100%,480px);padding:22px;border:1px solid #6d79a4;border-radius:16px;background:#202747;box-shadow:0 20px 60px #0009;text-align:left;animation:resultEnter .3s ease-out both}
+.shop-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop-heading h2{margin:0;color:#a99bff}
+.shop-heading button{margin:0;padding:9px 12px}
+.shop-balance{color:#ffe69b}
+.shop-items{display:grid;gap:10px;margin-top:16px}
+.shop-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #465477}
+.shop-item h3{margin:0 0 4px;color:#e3e5ff;font-size:16px}
+.shop-item p,.shop-owned{margin:0;color:#c4c9df;font-size:12px;line-height:1.4}
+.shop-item button{margin:0;white-space:nowrap}
+.reward-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 4px;padding-top:12px;border-top:1px solid #566287}
+.reward-summary div{min-width:0;color:#cbd2f2;font-size:10px;text-transform:uppercase}
+.reward-summary strong{display:block;margin-top:5px;color:#ffe69b;font-size:16px;text-transform:none}
+.reward-stars{color:#ffe69b!important;white-space:nowrap}
+.reward-burst{animation:rewardPop .6s cubic-bezier(.15,.85,.25,1.3) both}
 .utility-controls{display:flex;justify-content:center;margin:-8px 0 12px}
 .board-wrap{position:relative;width:min(100%,520px);margin:18px auto}
 .board-wrap .board{width:100%;margin:0}
@@ -72,7 +96,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes resultEnter{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes confettiFall{0%{opacity:0;transform:translateY(-10px) rotate(0)}8%{opacity:1}100%{opacity:0;transform:translateY(115vh) rotate(720deg)}}
+@keyframes rewardPop{0%{opacity:0;transform:scale(.7) translateY(10px)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 @media(max-width:480px){body{padding:10px}.game{border-radius:16px}.level-grid{gap:5px}.level-option{min-height:78px}.level-option span{font-size:10px}.stats{gap:4px}.stat{font-size:9px;padding:8px 3px}.stat strong{font-size:16px}#status{font-size:10px}}
+@media(max-width:480px){.economy-strip{gap:8px;font-size:10px}.economy-strip strong{font-size:14px}.economy-strip button{padding:9px 10px;font-size:11px}.powerup-controls button{flex:1 1 28%;padding:10px 6px;font-size:11px}.shop-panel{padding:18px}.reward-summary{gap:4px}.reward-summary div{font-size:9px}.reward-summary strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.confetti{display:none}}
 </style>
 </head>
@@ -93,6 +119,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <button id="musicToggle" class="music-button" type="button" aria-pressed="false">MUSIC: OFF</button>
 </div>
 
+<div class="economy-strip" aria-live="polite">
+ <span>COINS<strong id="coins">0</strong></span>
+ <span>STARS<strong id="stars">0</strong></span>
+ <button id="shopOpen" type="button">POWER-UP SHOP</button>
+</div>
+
 <section class="level-picker" id="levelPicker" aria-label="Level selection">
  <h2>Choose a level</h2>
  <p id="selectionStatus">Complete each level to unlock the next one.</p>
@@ -104,6 +136,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="playArea" class="hidden" aria-live="polite">
  <div id="message">Select a level to begin.</div>
  <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
+ <div class="powerup-controls">
+  <button id="hint" type="button">HINT</button>
+  <button id="useShield" type="button">SHIELD x0</button>
+  <button id="useTime" type="button">TIME BONUS x0</button>
+ </div>
  <div class="board-wrap">
   <div class="board" id="board"></div>
   <div id="countdown" class="countdown hidden" aria-live="assertive"></div>
@@ -123,10 +160,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="confettiField" class="confetti-field" aria-hidden="true"></div>
   <h2 id="resultTitle"></h2>
   <p id="resultText"></p>
+   <div id="rewardSummary" class="reward-summary" hidden aria-live="polite">
+    <div>LEVEL RATING<strong id="levelRating" class="reward-stars"></strong></div>
+    <div>NEW STARS<strong id="earnedStars"></strong></div>
+    <div>COINS<strong id="earnedCoins"></strong></div>
+    <div>TOTAL<strong id="rewardTotals"></strong></div>
+   </div>
   <div class="result-actions">
    <button id="resultRetry">RETRY LEVEL</button>
    <button id="resultNext">NEXT LEVEL</button>
    <button id="resultLevels" class="secondary">LEVELS</button>
+  </div>
+ </section>
+</div>
+
+<div id="shopBackdrop" class="shop-backdrop hidden">
+ <section class="shop-panel" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <div class="shop-heading">
+   <h2 id="shopTitle">Power-Up Shop</h2>
+   <button id="shopClose" class="secondary" type="button">CLOSE</button>
+  </div>
+  <p class="shop-balance">Coins: <strong id="shopBalance">0</strong></p>
+  <div class="shop-items">
+   <div class="shop-item">
+    <div><h3>Shield</h3><p>Absorb one incorrect move during a level.</p><p class="shop-owned" id="shieldOwned"></p></div>
+    <button id="buyShield" type="button">BUY · 25</button>
+   </div>
+   <div class="shop-item">
+    <div><h3>Time Bonus</h3><p>Freeze the level clock for 20 seconds.</p><p class="shop-owned" id="timeOwned"></p></div>
+    <button id="buyTime" type="button">BUY · 30</button>
+   </div>
   </div>
  </section>
 </div>
@@ -140,7 +203,7 @@ const LEVELS=[
  {name:"Final Test",columns:7,path:[3,6,1,4,0,5,2],memorizeMs:3000,movingObstacle:true,timeLimit:75}
 ];
 const STORAGE_KEY="tileMemoryProgressV2";
-const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null)});
+const emptyProgress=()=>({unlockedLevel:0,completedLevels:[],currentLevel:0,score:0,moves:0,time:0,active:false,bestTimes:Array(LEVELS.length).fill(null),coins:0,stars:0,levelStars:Array(LEVELS.length).fill(0),rewardedLevels:[],inventory:{shield:0,time:0},levelMovesStart:0,timeBonusRemaining:0});
 function loadProgress(){
  try{
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -154,6 +217,16 @@ function loadProgress(){
     progress.time=Number.isFinite(saved.time)?Math.max(0,saved.time):0;
     progress.active=saved.active===true;
     if(Array.isArray(saved.bestTimes))progress.bestTimes=progress.bestTimes.map((_,i)=>Number.isFinite(saved.bestTimes[i])?saved.bestTimes[i]:null);
+   progress.coins=Number.isFinite(saved.coins)?Math.max(0,Math.floor(saved.coins)):0;
+   progress.levelStars=Array.isArray(saved.levelStars)?progress.levelStars.map((_,i)=>Math.max(0,Math.min(3,Number.isInteger(saved.levelStars[i])?saved.levelStars[i]:0))):progress.levelStars;
+   progress.stars=progress.levelStars.reduce((total,value)=>total+value,0);
+   progress.rewardedLevels=Array.isArray(saved.rewardedLevels)?saved.rewardedLevels.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVELS.length):[];
+   progress.inventory={
+    shield:Number.isInteger(saved.inventory?.shield)?Math.max(0,saved.inventory.shield):0,
+    time:Number.isInteger(saved.inventory?.time)?Math.max(0,saved.inventory.time):0
+   };
+   progress.levelMovesStart=Number.isInteger(saved.levelMovesStart)?Math.max(0,saved.levelMovesStart):progress.moves;
+   progress.timeBonusRemaining=Number.isFinite(saved.timeBonusRemaining)?Math.max(0,saved.timeBonusRemaining):0;
     return progress;
  }catch{return emptyProgress()}
 }
@@ -162,6 +235,8 @@ let level=progress.currentLevel;
 let score=progress.score;
 let moves=progress.moves;
 let time=progress.time;
+let timeBonusRemaining=progress.timeBonusRemaining;
+let levelMovesStart=progress.levelMovesStart;
 let timerInterval=null;
 let blockerInterval=null;
 let phaseTimeout=null;
@@ -182,6 +257,14 @@ let musicOscillator=null;
 let musicGain=null;
 let musicInterval=null;
 let musicStep=0;
+let hintUsed=false;
+let hintActive=false;
+let hintTimeout=null;
+let hintDeadline=0;
+let hintRemaining=0;
+let shieldActive=false;
+let shopPausedGame=false;
+let levelReward={stars:0,newStars:0,coins:0};
 
 const board=document.getElementById("board");
 const message=document.getElementById("message");
@@ -202,6 +285,12 @@ const resultRetry=document.getElementById("resultRetry");
 const resultNext=document.getElementById("resultNext");
 const confettiField=document.getElementById("confettiField");
 const musicToggle=document.getElementById("musicToggle");
+const hintBtn=document.getElementById("hint");
+const shieldBtn=document.getElementById("useShield");
+const timeBtn=document.getElementById("useTime");
+const shopBackdrop=document.getElementById("shopBackdrop");
+const shopBalance=document.getElementById("shopBalance");
+const rewardSummary=document.getElementById("rewardSummary");
 
 function getAudioContext(){
  if(audioContext){
@@ -238,6 +327,7 @@ function playSound(name){
   tile:[[560,.055,0,.035]],
   correct:[[660,.085,0,.055],[880,.12,.065,.05]],
   wrong:[[290,.13,0,.07],[185,.2,.1,.065]],
+   powerup:[[587,.09,0,.05],[784,.14,.08,.06]],
   complete:[[523,.14,0,.065],[659,.14,.12,.065],[784,.2,.24,.07]],
   gameover:[[330,.14,0,.06],[247,.16,.13,.06],[165,.24,.28,.07]]
  };
@@ -280,6 +370,91 @@ function updateMusicButton(){
  musicToggle.setAttribute("aria-pressed",String(musicEnabled));
 }
 
+function updatePowerupControls(){
+ hintBtn.disabled=phase!=="playing"||hintUsed||hintActive;
+ shieldBtn.disabled=phase!=="playing"||progress.inventory.shield<1||shieldActive;
+ shieldBtn.textContent=shieldActive?"SHIELD ACTIVE":`SHIELD x${progress.inventory.shield}`;
+ shieldBtn.classList.toggle("active",shieldActive);
+ timeBtn.disabled=phase!=="playing"||progress.inventory.time<1;
+ timeBtn.textContent=timeBonusRemaining>0?`TIME +${timeBonusRemaining}s`:`TIME BONUS x${progress.inventory.time}`;
+}
+
+function renderShop(){
+ shopBalance.textContent=progress.coins;
+ document.getElementById("shieldOwned").textContent=`Owned: ${progress.inventory.shield}`;
+ document.getElementById("timeOwned").textContent=`Owned: ${progress.inventory.time}`;
+ document.getElementById("buyShield").disabled=progress.coins<25;
+ document.getElementById("buyTime").disabled=progress.coins<30;
+}
+
+function openShop(){
+ if(!resultBackdrop.classList.contains("hidden"))return;
+ shopPausedGame=started&&phase!=="paused";
+ if(shopPausedGame)pauseGame();
+ shopBackdrop.classList.remove("hidden");
+ renderShop();
+}
+
+function closeShop(){
+ shopBackdrop.classList.add("hidden");
+ if(shopPausedGame&&phase==="paused")resumeGame();
+ shopPausedGame=false;
+}
+
+function buyPowerup(type){
+ const price=type==="shield"?25:30;
+ if(progress.coins<price)return;
+ progress.coins-=price;
+ progress.inventory[type]++;
+ saveProgress();
+ updateHUD();
+ updatePowerupControls();
+ renderShop();
+ playSound("powerup");
+}
+
+function showHint(){
+ if(phase!=="playing"||hintUsed||hintActive)return;
+ hintUsed=true;
+ hintActive=true;
+ LEVELS[level].path.forEach((column,row)=>tiles[row][column].classList.add("hint-safe"));
+ hintRemaining=1500;
+ hintDeadline=Date.now()+hintRemaining;
+ hintTimeout=setTimeout(hideHint,hintRemaining);
+ hintBtn.disabled=true;
+ message.textContent="HINT: THE SAFE PATH IS REVEALED BRIEFLY.";
+ playSound("powerup");
+}
+
+function hideHint(){
+ clearTimeout(hintTimeout);
+ hintTimeout=null;
+ hintActive=false;
+ hintRemaining=0;
+ tiles.flat().forEach(tile=>tile.classList.remove("hint-safe"));
+ updatePowerupControls();
+}
+
+function activateShield(){
+ if(phase!=="playing"||shieldActive||progress.inventory.shield<1)return;
+ progress.inventory.shield--;
+ shieldActive=true;
+ saveProgress();
+ updatePowerupControls();
+ overlay.textContent="Shield active: it will absorb your next incorrect move.";
+ playSound("powerup");
+}
+
+function activateTimeBonus(){
+ if(phase!=="playing"||progress.inventory.time<1)return;
+ progress.inventory.time--;
+ timeBonusRemaining+=20;
+ saveProgress();
+ updatePowerupControls();
+ overlay.textContent="Time Bonus active: the level clock is frozen for 20 seconds.";
+ playSound("powerup");
+}
+
 function toggleMusic(){
  musicEnabled=!musicEnabled;
  updateMusicButton();
@@ -288,7 +463,7 @@ function toggleMusic(){
 }
 
 function saveProgress(){
- progress={...progress,currentLevel:level,score,moves,time};
+ progress={...progress,currentLevel:level,score,moves,time,levelMovesStart,timeBonusRemaining};
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}catch{}
 }
 
@@ -297,6 +472,9 @@ function updateHUD(){
  document.getElementById("score").textContent=score;
  document.getElementById("moves").textContent=moves;
  document.getElementById("timer").textContent=time;
+ document.getElementById("coins").textContent=progress.coins;
+ document.getElementById("stars").textContent=progress.stars;
+ updatePowerupControls();
 }
 
 function setStatus(text){document.getElementById("status").textContent=text}
@@ -315,7 +493,9 @@ function renderLevelPicker(){
     button.className=`level-option${unlocked?" unlocked":""}${completed?" completed":""}`;
     button.disabled=!unlocked;
     button.setAttribute("aria-label",`Level ${index+1}, ${unlocked?(completed?"completed":"unlocked"):"locked"}`);
-    button.innerHTML=`<strong>${unlocked?"LEVEL "+(index+1):"LOCKED"}</strong><span>${item.name}<br>${item.columns} × ${item.path.length} tiles</span>`;
+   const earnedStars=progress.levelStars[index]||0;
+   const starLabel=completed?`<br>${"★".repeat(earnedStars)}${"☆".repeat(3-earnedStars)}`:"";
+   button.innerHTML=`<strong>${unlocked?"LEVEL "+(index+1):"LOCKED"}</strong><span>${item.name}<br>${item.columns} × ${item.path.length} tiles${starLabel}</span>`;
     button.addEventListener("click",()=>selectLevel(index));
     levelGrid.appendChild(button);
  });
@@ -350,11 +530,16 @@ function stopTimers(){
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
  clearTimeout(phaseTimeout);
+ clearTimeout(hintTimeout);
  timerInterval=null;
  blockerInterval=null;
  phaseTimeout=null;
+ hintTimeout=null;
  phaseAction=null;
  phaseRemaining=0;
+ hintActive=false;
+ hintRemaining=0;
+ tiles.flat().forEach(tile=>tile.classList.remove("hint-safe"));
 }
 
 function showLevelSelection(){
@@ -381,6 +566,8 @@ function startGame(){
  score=0;
  moves=0;
  time=0;
+ levelMovesStart=0;
+ timeBonusRemaining=0;
  beginLevel();
 }
 
@@ -394,6 +581,12 @@ function beginLevel({resume=false}={}){
  phase="countdown";
  pausedPhase=null;
  if(!resume)time=0;
+ if(!resume){
+  levelMovesStart=moves;
+  timeBonusRemaining=0;
+ }
+ hintUsed=false;
+ shieldActive=false;
  blockerCol=0;
  countdownValue=3;
  countdown.classList.remove("hidden","go");
@@ -414,6 +607,7 @@ function beginLevel({resume=false}={}){
  setStatus("COUNTDOWN");
  overlay.textContent=`Level ${level+1}: ${config.name}. Get ready to memorize the path.`;
  runCountdown();
+ updatePowerupControls();
 }
 
 function schedulePhase(action,delay){
@@ -475,6 +669,7 @@ function finishMemorize(){
  message.textContent="YOUR TURN! Start from the bottom row.";
  setStatus("PLAYING");
  overlay.textContent="Choose one tile in each row and climb to the top.";
+ updatePowerupControls();
  startTimer();
 }
 
@@ -489,6 +684,12 @@ function showBlocker(){
 function startTimer(){
  timerInterval=setInterval(()=>{
     if(!playing)return;
+   if(timeBonusRemaining>0){
+    timeBonusRemaining--;
+    updatePowerupControls();
+    saveProgress();
+    return;
+   }
     time++;
     document.getElementById("timer").textContent=time;
     saveProgress();
@@ -508,6 +709,11 @@ function pauseGame(){
   clearTimeout(phaseTimeout);
   phaseTimeout=null;
  }
+ if(hintTimeout!==null){
+  hintRemaining=Math.max(0,hintDeadline-Date.now());
+  clearTimeout(hintTimeout);
+  hintTimeout=null;
+ }
  clearInterval(timerInterval);
  clearInterval(blockerInterval);
  timerInterval=null;
@@ -519,6 +725,7 @@ function pauseGame(){
  setStatus("PAUSED");
  overlay.textContent="Your level is paused. Resume when you are ready.";
  saveProgress();
+ updatePowerupControls();
 }
 
 function resumeGame(){
@@ -533,6 +740,10 @@ function resumeGame(){
   setStatus("PLAYING");
   startTimer();
   if(LEVELS[level].movingObstacle)blockerInterval=setInterval(showBlocker,750);
+   if(hintActive){
+    hintDeadline=Date.now()+hintRemaining;
+    hintTimeout=setTimeout(hideHint,hintRemaining);
+   }
  }else{
   playing=false;
   setStatus(phase==="countdown"?"COUNTDOWN":"MEMORIZE");
@@ -544,6 +755,7 @@ function resumeGame(){
    :phase==="memorize"
     ?`Remember the green path. You have ${Math.max(1,Math.ceil(phaseRemaining/1000))} seconds.`
     :`Level ${level+1}: ${LEVELS[level].name}. Get ready to memorize the path.`;
+ updatePowerupControls();
 }
 
 function chooseTile(row,column){
@@ -557,6 +769,16 @@ function chooseTile(row,column){
  if(!correct){
     playSound("wrong");
     tiles[row][column].classList.add("wrong");
+    if(shieldActive){
+     shieldActive=false;
+     tiles[row][column].disabled=true;
+     message.textContent="SHIELD ACTIVATED! Choose another tile in this row.";
+     setStatus("SHIELDED");
+     overlay.textContent="Your shield absorbed that trap. The rest of the path is unchanged.";
+     saveProgress();
+     updatePowerupControls();
+     return;
+    }
     loseGame(obstacleHit?"A moving obstacle blocked your tile. Try again!":"That tile was a trap. Try again!");
     return;
  }
@@ -588,16 +810,33 @@ function loseGame(text){
 }
 
 function winLevel(){
+ if(phase!=="playing")return;
  playing=false;
  started=false;
  phase="complete";
  stopTimers();
  playSound("complete");
+ const levelMoves=moves-levelMovesStart;
+ const extraMoves=Math.max(0,levelMoves-LEVELS[level].path.length);
+ const starRating=extraMoves===0&&time<=Math.max(15,LEVELS[level].path.length*5)
+  ?3
+  :extraMoves<=2&&time<=Math.max(30,LEVELS[level].path.length*10)?2:1;
+ const previousStars=progress.levelStars[level]||0;
+ const newStars=Math.max(0,starRating-previousStars);
+ const firstReward=!progress.rewardedLevels.includes(level);
+ const coinsEarned=firstReward?20+starRating*10:newStars*5;
+ progress.levelStars[level]=Math.max(previousStars,starRating);
+ progress.stars=progress.levelStars.reduce((total,value)=>total+value,0);
+ progress.coins+=coinsEarned;
+ if(firstReward)progress.rewardedLevels.push(level);
+ levelReward={stars:starRating,newStars,coins:coinsEarned};
  score+=50;
  progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
  progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
  progress.bestTimes[level]=progress.bestTimes[level]===null?time:Math.min(progress.bestTimes[level],time);
  progress.active=false;
+ timeBonusRemaining=0;
+ shieldActive=false;
  saveProgress();
  updateHUD();
  setStatus("COMPLETE");
@@ -611,6 +850,7 @@ function winLevel(){
  }
  pauseBtn.disabled=true;
  startBtn.disabled=true;
+ updatePowerupControls();
  renderLevelPicker();
  showResult(level===LEVELS.length-1?"victory":"level");
 }
@@ -624,6 +864,16 @@ function showResult(type){
   ?`You conquered all five levels in ${time} seconds. Your progress and best times are saved.`
   :victory?`The next level is unlocked. You finished in ${time} seconds.`
   :"That path caught you. Retry this level and keep your progress.";
+ rewardSummary.hidden=!victory;
+ if(victory){
+  document.getElementById("levelRating").textContent="★".repeat(levelReward.stars)+"☆".repeat(3-levelReward.stars);
+  document.getElementById("earnedStars").textContent=`+${levelReward.newStars}`;
+  document.getElementById("earnedCoins").textContent=`+${levelReward.coins}`;
+  document.getElementById("rewardTotals").textContent=`${progress.stars}★ / ${progress.coins}¢`;
+  rewardSummary.classList.remove("reward-burst");
+  void rewardSummary.offsetWidth;
+  rewardSummary.classList.add("reward-burst");
+ }
  resultRetry.textContent=victory?"PLAY LEVEL AGAIN":"RETRY LEVEL";
  resultNext.hidden=!victory||finalVictory;
  resultNext.disabled=!victory||finalVictory;
@@ -663,15 +913,25 @@ nextBtn.addEventListener("click",()=>{
 });
 pauseBtn.addEventListener("click",pauseGame);
 musicToggle.addEventListener("click",toggleMusic);
+hintBtn.addEventListener("click",showHint);
+shieldBtn.addEventListener("click",activateShield);
+timeBtn.addEventListener("click",activateTimeBonus);
+document.getElementById("shopOpen").addEventListener("click",openShop);
+document.getElementById("shopClose").addEventListener("click",closeShop);
+document.getElementById("buyShield").addEventListener("click",()=>buyPowerup("shield"));
+document.getElementById("buyTime").addEventListener("click",()=>buyPowerup("time"));
 document.getElementById("resultRetry").addEventListener("click",()=>beginLevel());
 document.getElementById("resultNext").addEventListener("click",advanceLevel);
 document.getElementById("resultLevels").addEventListener("click",showLevelSelection);
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"&&resultBackdrop.classList.contains("hidden"))pauseGame();
+ if(event.key!=="Escape")return;
+ if(!shopBackdrop.classList.contains("hidden"))closeShop();
+ else if(resultBackdrop.classList.contains("hidden"))pauseGame();
 });
 
 updateHUD();
 renderLevelPicker();
+renderShop();
 updateMusicButton();
 </script>
 </body>
