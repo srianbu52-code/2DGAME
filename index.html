@@ -419,6 +419,57 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
 @keyframes iceArrangement{0%{opacity:.5;transform:rotateY(70deg) scale(.85)}100%{opacity:1;transform:rotateY(0) scale(1)}}
 @media(max-width:640px){.boss-card-grid{grid-template-columns:1fr}.boss-card{min-height:105px}.boss-certificate-prompt{align-items:stretch;flex-direction:column}.boss-certificate-prompt button{width:100%}}
 @media(max-width:390px){.boss-campaign{padding:14px}.boss-card{padding:12px}.boss-hud{padding:10px 12px}.boss-intro-backdrop,.boss-certificate-backdrop{padding:10px}.boss-intro-card,.boss-certificate{max-height:94vh;padding:24px 17px;border-radius:19px}.boss-intro-back{top:10px;left:10px}.boss-intro-icon{width:76px;height:76px;font-size:40px}}
+.two-player-setup{margin:18px 0;animation:screenEnter .4s cubic-bezier(.2,.8,.2,1) both;text-align:left}
+.two-player-setup h2{margin:8px 0;color:#e3e5ff}
+.two-player-setup>p{color:#c4c9df;line-height:1.5}
+.two-player-form{display:grid;gap:15px}
+.two-player-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two-player-player-setup,.two-player-card{min-width:0;padding:16px;border:1px solid #ffffff17;border-radius:17px;background:linear-gradient(145deg,#ffffff0c,#ffffff04)}
+.two-player-player-setup label{display:block;color:#aeb9d8;font-size:10px;font-weight:850;letter-spacing:.13em}
+.two-player-player-setup input{width:100%;margin-top:8px;padding:12px;border:1px solid #58678d;border-radius:11px;background:#111a30;color:#fff;font:inherit}
+.two-player-player-setup input:focus{outline:2px solid #a99bff;outline-offset:2px}
+.two-player-avatar-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.two-player-avatar{width:39px;height:39px;min-height:39px;margin:0;padding:0;border:2px solid transparent;border-radius:50%;background:#303b60;font-size:19px}
+.two-player-avatar.selected{border-color:#ffe69b;box-shadow:0 0 14px #ffe69b66}
+.two-player-difficulties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.two-player-difficulty{display:block;cursor:pointer}
+.two-player-difficulty input{position:absolute;opacity:0;pointer-events:none}
+.two-player-difficulty span{display:block;height:100%;padding:12px;border:1px solid #536287;border-radius:13px;background:#303b60;color:#c4c9df;font-size:11px;line-height:1.45}
+.two-player-difficulty strong{display:block;margin-bottom:4px;color:#f0f1ff;font-size:13px}
+.two-player-difficulty input:checked+span{border-color:#5ce1ba;background:#1a4a4b;box-shadow:0 0 18px #38c99724}
+.two-player-difficulty input:focus-visible+span{outline:3px solid #ffd978;outline-offset:2px}
+.two-player-setup-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.two-player-local-stats{color:#aeb9d8;font-size:11px}
+.two-player-hud{margin:12px 0 16px}
+.two-player-turn-banner{margin-bottom:10px;padding:11px;border:1px solid #5ce1ba44;border-radius:13px;background:#38c99712;color:#8bffda;font-weight:850;letter-spacing:.06em;animation:turnBanner .65s ease-out both}
+.two-player-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two-player-card{display:flex;align-items:center;gap:11px;text-align:left;transition:border-color .2s,box-shadow .2s,transform .2s}
+.two-player-card.is-active{border-color:#5ce1ba;box-shadow:0 0 22px #38c99735;animation:playerTurn .9s ease-in-out infinite alternate}
+.two-player-card.is-active .two-player-avatar-display{box-shadow:0 0 20px #5ce1ba88}
+.two-player-avatar-display{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #a99bff55;border-radius:50%;background:#303b60;font-size:23px}
+.two-player-card-copy{min-width:0;flex:1}
+.two-player-card-copy strong,.two-player-card-copy span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.two-player-card-copy strong{color:#f5f6ff;font-size:13px}
+.two-player-card-copy span{margin-top:4px;color:#aeb9d8;font-size:9px;font-weight:800;letter-spacing:.1em}
+.two-player-score{color:#ffe69b;font-size:clamp(20px,4vw,27px);font-variant-numeric:tabular-nums;font-weight:900}
+.two-player-match-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.two-player-match-meta span{padding:8px 11px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;color:#cbd2f2;font-size:10px;font-weight:800}
+.two-player-match-meta strong{color:#fff1b8}
+.two-player-exit{margin-top:8px}
+.two-player-results{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:16px;background:#090d1bcc;backdrop-filter:blur(8px);animation:fadeIn .22s ease-out both}
+.two-player-results-card{width:min(100%,480px);padding:clamp(20px,5vw,32px);border:1px solid #5ce1ba66;border-radius:22px;background:linear-gradient(145deg,#29345a,#17213b 75%);box-shadow:0 22px 70px #0009;text-align:center;animation:resultEnter .36s cubic-bezier(.2,.8,.2,1) both}
+.two-player-results-card h2{margin:8px 0;color:#8bffda;font-size:clamp(25px,7vw,38px)}
+.two-player-results-card>p{color:#cbd2f2;line-height:1.55}
+.two-player-final-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.two-player-final-score{padding:14px 8px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff08;color:#cbd2f2;font-size:11px}
+.two-player-final-score strong{display:block;margin-top:7px;color:#ffe69b;font-size:25px}
+.two-player-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.game.two-player-active>.stats,.game.two-player-active>.economy-strip,.game.two-player-active>.game-tagline,.game.two-player-active .utility-controls{display:none}
+#playArea.two-player-active .powerup-controls,#playArea.two-player-active .controls{display:none}
+@keyframes playerTurn{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes turnBanner{0%{opacity:.5;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:560px){.two-player-players{grid-template-columns:1fr}.two-player-difficulties{grid-template-columns:1fr}.two-player-difficulty span{padding:10px 12px}.two-player-card{gap:7px;padding:10px}.two-player-avatar-display{flex-basis:38px;width:38px;height:38px;font-size:20px}.two-player-card-copy strong{font-size:11px}.two-player-score{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.two-player-card.is-active,.two-player-turn-banner{animation:none}}
 </style>
 </head>
 <body>
@@ -488,6 +539,38 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
  <h2>Choose a Challenge</h2>
  <p>Each challenge has its own objective and board rules.</p>
  <div class="challenge-card-grid" id="challengeCards"></div>
+</section>
+
+<section id="twoPlayerSetup" class="two-player-setup hidden" aria-label="Two-player match setup">
+ <button id="twoPlayerBack" class="secondary mode-back" type="button">BACK TO MODES</button>
+ <h2>Memory Battle</h2>
+ <p>Take turns climbing a fresh board. Each player gets three turns; safe tiles earn 10 points and a wrong tile costs 5.</p>
+ <form id="twoPlayerForm" class="two-player-form">
+  <div class="two-player-players">
+   <div class="two-player-player-setup">
+    <label for="twoPlayerName0">PLAYER ONE NAME</label>
+    <input id="twoPlayerName0" name="playerOne" type="text" maxlength="16" autocomplete="off" value="Player 1" required>
+    <div id="twoPlayerAvatars0" class="two-player-avatar-options" role="group" aria-label="Player one avatar"></div>
+   </div>
+   <div class="two-player-player-setup">
+    <label for="twoPlayerName1">PLAYER TWO NAME</label>
+    <input id="twoPlayerName1" name="playerTwo" type="text" maxlength="16" autocomplete="off" value="Player 2" required>
+    <div id="twoPlayerAvatars1" class="two-player-avatar-options" role="group" aria-label="Player two avatar"></div>
+   </div>
+  </div>
+  <fieldset style="border:0;padding:0;margin:0">
+   <legend style="margin-bottom:9px;color:#aeb9d8;font-size:10px;font-weight:850;letter-spacing:.13em">CHOOSE DIFFICULTY</legend>
+   <div class="two-player-difficulties">
+    <label class="two-player-difficulty"><input type="radio" name="twoPlayerDifficulty" value="easy" checked><span><strong>Easy · 4 × 4</strong>Short boards for a relaxed match.</span></label>
+    <label class="two-player-difficulty"><input type="radio" name="twoPlayerDifficulty" value="medium"><span><strong>Medium · 5 × 5</strong>A balanced memory challenge.</span></label>
+    <label class="two-player-difficulty"><input type="radio" name="twoPlayerDifficulty" value="hard"><span><strong>Hard · 7 × 6</strong>Longer paths, bigger challenge.</span></label>
+   </div>
+  </fieldset>
+  <div class="two-player-setup-actions">
+   <span id="twoPlayerLocalStats" class="two-player-local-stats" aria-live="polite"></span>
+   <button type="submit">START MEMORY BATTLE</button>
+  </div>
+ </form>
 </section>
 
 <section id="settingsScreen" class="utility-screen hidden" aria-label="Game settings">
@@ -599,6 +682,27 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
 
 <section id="playArea" class="hidden" aria-live="polite">
  <p id="activeModeLabel" class="subtitle"></p>
+ <section id="twoPlayerHud" class="two-player-hud hidden" aria-label="Match score and turn">
+  <div id="twoPlayerTurnBanner" class="two-player-turn-banner" aria-live="polite">GET READY</div>
+  <div class="two-player-scoreboard">
+   <article id="twoPlayerCard0" class="two-player-card">
+    <span id="twoPlayerAvatar0" class="two-player-avatar-display" aria-hidden="true">🎮</span>
+    <span class="two-player-card-copy"><strong id="twoPlayerHudName0">Player 1</strong><span>PLAYER ONE</span></span>
+    <span id="twoPlayerScore0" class="two-player-score">0</span>
+   </article>
+   <article id="twoPlayerCard1" class="two-player-card">
+    <span id="twoPlayerAvatar1" class="two-player-avatar-display" aria-hidden="true">⚡</span>
+    <span class="two-player-card-copy"><strong id="twoPlayerHudName1">Player 2</strong><span>PLAYER TWO</span></span>
+    <span id="twoPlayerScore1" class="two-player-score">0</span>
+   </article>
+  </div>
+  <div class="two-player-match-meta">
+   <span>ROUND <strong id="twoPlayerRound">1 / 3</strong></span>
+   <span>TIME <strong id="twoPlayerTimer">0:00</strong></span>
+   <span>DIFFICULTY <strong id="twoPlayerDifficultyLabel">EASY</strong></span>
+  </div>
+  <button id="twoPlayerExit" class="secondary two-player-exit" type="button">END MATCH</button>
+ </section>
  <div id="message">Select a level to begin.</div>
  <div id="overlay">Memorize the safe tiles, then climb from the bottom row to the goal.</div>
  <div class="powerup-controls">
@@ -660,10 +764,27 @@ body.animations-off .tile.vanish-active{animation-duration:2.8s!important;animat
     <div>COINS<strong id="earnedCoins"></strong></div>
     <div>TOTAL<strong id="rewardTotals"></strong></div>
    </div>
+
   <div class="result-actions">
    <button id="resultRetry">RETRY LEVEL</button>
    <button id="resultNext">NEXT LEVEL</button>
    <button id="resultLevels" class="secondary">LEVELS</button>
+  </div>
+ </section>
+</div>
+
+<div id="twoPlayerResults" class="two-player-results hidden">
+ <section class="two-player-results-card" role="dialog" aria-modal="true" aria-labelledby="twoPlayerWinner" aria-describedby="twoPlayerResultText">
+  <span class="menu-hero-kicker">MEMORY BATTLE · MATCH COMPLETE</span>
+  <h2 id="twoPlayerWinner">Winner</h2>
+  <p id="twoPlayerResultText"></p>
+  <div class="two-player-final-scores">
+   <div class="two-player-final-score"><span id="twoPlayerFinalName0">Player 1</span><strong id="twoPlayerFinalScore0">0</strong></div>
+   <div class="two-player-final-score"><span id="twoPlayerFinalName1">Player 2</span><strong id="twoPlayerFinalScore1">0</strong></div>
+  </div>
+  <div class="two-player-result-actions">
+   <button id="twoPlayerRematch" type="button">REMATCH</button>
+   <button id="twoPlayerResultMenu" class="secondary" type="button">MAIN MENU</button>
   </div>
  </section>
 </div>
@@ -749,12 +870,20 @@ function saveSettings(){
  }catch{return false}
 }
 const AVATARS=["🎮","🌈","⚡","🌟","🚀","💎","🍀","🔥"];
+const TWO_PLAYER_STORAGE_KEY="tileMemoryTwoPlayerStatsV1";
+const TWO_PLAYER_DIFFICULTIES={
+ easy:{label:"Easy",rows:4,columns:4,memorizeMs:3200},
+ medium:{label:"Medium",rows:5,columns:5,memorizeMs:2800},
+ hard:{label:"Hard",rows:7,columns:6,memorizeMs:2300}
+};
+const TWO_PLAYER_ROUNDS=3;
 const MODE_CARDS=[
  {id:"classic",title:"Classic",icon:"🧩",description:"The original five-level Tile Memory journey."},
  {id:"time",title:"Time Challenge",icon:"⏱️",description:"Clear all five levels before the shared clock runs out."},
  {id:"endless",title:"Endless Memory",icon:"♾️",description:`Keep climbing through harder grids, up to ${MAX_ENDLESS_ROUND} rounds.`},
  {id:"challenge",title:"Challenge Mode",icon:"🎯",description:"Take on special objectives with different board rules."},
- {id:"daily",title:"Daily Challenge",icon:"📅",description:"One deterministic memory board each local calendar day."}
+ {id:"daily",title:"Daily Challenge",icon:"📅",description:"One deterministic memory board each local calendar day."},
+ {id:"two-player",title:"Two-Player Battle",icon:"⚔️",description:"Challenge a friend on the same device. Take equal turns and race for the high score."}
 ];
 const CHALLENGES=[
  {id:"no-hints",title:"No-Hint Sprint",description:"Clear a 5 × 5 path without using Hint.",rows:5,columns:5,seed:411,memorizeMs:3600,allowHint:false,mechanics:["frozen"]},
@@ -900,6 +1029,7 @@ function buildSpecialTiles(config){
 }
 function decorateConfig(config){return{...config,specialTiles:buildSpecialTiles(config)}}
 function getCurrentConfig(){
+ if(gameMode==="two-player")return twoPlayerConfig;
  if(gameMode==="boss"){
   const boss=BOSS_CHALLENGES[activeBossIndex]||BOSS_CHALLENGES[0];
   const phaseConfig=boss.phases[bossPhaseIndex]||boss.phases[0];
@@ -1038,6 +1168,34 @@ let bossPhaseIndex=0;
 let bossRowsCleared=0;
 let bossRowsTotal=0;
 let bossRewardEarned=false;
+let twoPlayerNames=["Player 1","Player 2"];
+let twoPlayerAvatars=[AVATARS[0],AVATARS[2]];
+let twoPlayerScores=[0,0];
+let twoPlayerActiveIndex=0;
+let twoPlayerRound=1;
+let twoPlayerTurnIndex=0;
+let twoPlayerDifficulty="easy";
+let twoPlayerConfig=null;
+let twoPlayerElapsed=0;
+let twoPlayerTimerInterval=null;
+let twoPlayerStatsLoadFailed=false;
+function emptyTwoPlayerStats(){return{matches:0,draws:0,wins:[0,0],history:[]}}
+function loadTwoPlayerStats(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(TWO_PLAYER_STORAGE_KEY));
+  if(!saved||typeof saved!=="object")return emptyTwoPlayerStats();
+  return{
+   matches:Number.isInteger(saved.matches)?Math.max(0,saved.matches):0,
+   draws:Number.isInteger(saved.draws)?Math.max(0,saved.draws):0,
+   wins:Array.isArray(saved.wins)?[0,1].map(index=>Number.isInteger(saved.wins[index])?Math.max(0,saved.wins[index]):0):[0,0],
+   history:Array.isArray(saved.history)?saved.history.filter(entry=>entry&&Array.isArray(entry.players)&&entry.players.length===2&&Array.isArray(entry.scores)&&entry.scores.length===2).slice(0,20):[]
+  };
+ }catch{
+  twoPlayerStatsLoadFailed=true;
+  return emptyTwoPlayerStats();
+ }
+}
+let twoPlayerStats=loadTwoPlayerStats();
 
 const board=document.getElementById("board");
 const gameRoot=document.querySelector(".game");
@@ -1101,6 +1259,214 @@ const howToPlayScreen=document.getElementById("howToPlayScreen");
 const soundSetting=document.getElementById("soundSetting");
 const musicSetting=document.getElementById("musicSetting");
 const animationsSetting=document.getElementById("animationsSetting");
+const twoPlayerSetup=document.getElementById("twoPlayerSetup");
+const twoPlayerForm=document.getElementById("twoPlayerForm");
+const twoPlayerHud=document.getElementById("twoPlayerHud");
+const twoPlayerResults=document.getElementById("twoPlayerResults");
+const twoPlayerNameInputs=[document.getElementById("twoPlayerName0"),document.getElementById("twoPlayerName1")];
+const twoPlayerAvatarOptions=[document.getElementById("twoPlayerAvatars0"),document.getElementById("twoPlayerAvatars1")];
+const twoPlayerCardElements=[document.getElementById("twoPlayerCard0"),document.getElementById("twoPlayerCard1")];
+
+function saveTwoPlayerStats(){
+ try{
+  localStorage.setItem(TWO_PLAYER_STORAGE_KEY,JSON.stringify(twoPlayerStats));
+  return true;
+ }catch{return false}
+}
+
+function renderTwoPlayerAvatars(){
+ twoPlayerAvatarOptions.forEach((container,playerIndex)=>{
+  container.innerHTML="";
+  AVATARS.forEach(avatar=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className=`two-player-avatar${twoPlayerAvatars[playerIndex]===avatar?" selected":""}`;
+   button.textContent=avatar;
+   button.setAttribute("aria-label",`Choose ${avatar} avatar for player ${playerIndex+1}`);
+   button.setAttribute("aria-pressed",String(twoPlayerAvatars[playerIndex]===avatar));
+   button.addEventListener("click",()=>{
+    twoPlayerAvatars[playerIndex]=avatar;
+    renderTwoPlayerAvatars();
+   });
+   container.appendChild(button);
+  });
+ });
+}
+
+function refreshTwoPlayerSetup(){
+ document.getElementById("twoPlayerLocalStats").textContent=twoPlayerStatsLoadFailed
+  ?"Could not read saved match stats. New results will be saved if storage is available."
+  :`${twoPlayerStats.matches} local match${twoPlayerStats.matches===1?"":"es"} saved · ${twoPlayerStats.draws} draw${twoPlayerStats.draws===1?"":"s"}`;
+}
+
+function openTwoPlayerSetup(){
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
+ levelPicker.classList.add("hidden");
+ twoPlayerSetup.classList.remove("hidden");
+ twoPlayerNameInputs[0].value="Player 1";
+ twoPlayerNameInputs[1].value="Player 2";
+ renderTwoPlayerAvatars();
+ refreshTwoPlayerSetup();
+ requestAnimationFrame(()=>twoPlayerNameInputs[0].focus());
+}
+
+function updateTwoPlayerHUD(){
+ twoPlayerNames.forEach((name,index)=>{
+  document.getElementById(`twoPlayerHudName${index}`).textContent=name;
+  document.getElementById(`twoPlayerAvatar${index}`).textContent=twoPlayerAvatars[index];
+  document.getElementById(`twoPlayerScore${index}`).textContent=twoPlayerScores[index];
+  twoPlayerCardElements[index].classList.toggle("is-active",started&&index===twoPlayerActiveIndex);
+ });
+ document.getElementById("twoPlayerRound").textContent=`${Math.min(twoPlayerRound,TWO_PLAYER_ROUNDS)} / ${TWO_PLAYER_ROUNDS}`;
+ document.getElementById("twoPlayerTimer").textContent=`${Math.floor(twoPlayerElapsed/60)}:${String(twoPlayerElapsed%60).padStart(2,"0")}`;
+ document.getElementById("twoPlayerDifficultyLabel").textContent=TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].label.toUpperCase();
+ const banner=document.getElementById("twoPlayerTurnBanner");
+ banner.textContent=started?`${twoPlayerAvatars[twoPlayerActiveIndex]} ${twoPlayerNames[twoPlayerActiveIndex]}'S TURN`:"MATCH COMPLETE";
+}
+
+function startTwoPlayerMatch(){
+ twoPlayerNames=twoPlayerNameInputs.map((input,index)=>input.value.trim()||`Player ${index+1}`);
+ twoPlayerDifficulty=document.querySelector('input[name="twoPlayerDifficulty"]:checked')?.value||"easy";
+ twoPlayerScores=[0,0];
+ twoPlayerActiveIndex=0;
+ twoPlayerRound=1;
+ twoPlayerTurnIndex=0;
+ twoPlayerElapsed=0;
+ gameMode="two-player";
+ modeSelect.classList.add("hidden");
+ challengeSelect.classList.add("hidden");
+ levelPicker.classList.add("hidden");
+ twoPlayerSetup.classList.add("hidden");
+ twoPlayerResults.classList.add("hidden");
+ twoPlayerHud.classList.remove("hidden");
+ twoPlayerHud.setAttribute("aria-live","polite");
+ playArea.classList.add("two-player-active");
+ gameRoot.classList.add("two-player-active");
+ twoPlayerTimerInterval=setInterval(()=>{
+  if(gameMode!=="two-player")return;
+  twoPlayerElapsed++;
+  updateTwoPlayerHUD();
+ },1000);
+ beginTwoPlayerTurn();
+}
+
+function beginTwoPlayerTurn(){
+ stopTimers();
+ hideResult();
+ twoPlayerConfig=decorateConfig({
+  name:`${TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].label} Match`,
+  rows:TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].rows,
+  columns:TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].columns,
+  path:createPath(
+   TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].rows,
+   TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].columns,
+   (Date.now()+(++twoPlayerTurnIndex*104729))>>>0
+  ),
+  memorizeMs:TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].memorizeMs,
+  mechanics:[]
+ });
+ currentRow=twoPlayerConfig.path.length-1;
+ started=true;
+ playing=false;
+ phase="countdown";
+ countdownValue=3;
+ countdown.classList.remove("hidden","go");
+ countdown.textContent="3";
+ countdown.style.display="";
+ twoPlayerHud.classList.remove("hidden");
+ playArea.classList.remove("hidden");
+ makeBoard();
+ updateTwoPlayerHUD();
+ document.getElementById("activeModeLabel").textContent="LOCAL TWO-PLAYER MEMORY BATTLE";
+ message.textContent="GET READY";
+ setStatus("COUNTDOWN");
+ overlay.textContent=`Round ${twoPlayerRound} of ${TWO_PLAYER_ROUNDS}. ${twoPlayerNames[twoPlayerActiveIndex]} is up first.`;
+ runCountdown();
+}
+
+function chooseTwoPlayerTile(row,column){
+ if(!playing||phase!=="playing"||row!==currentRow)return;
+ const tile=tiles[row][column];
+ tile.disabled=true;
+ tile.classList.add("flipping");
+ if(!isSafeTile(twoPlayerConfig,row,column)){
+  twoPlayerScores[twoPlayerActiveIndex]-=5;
+  tile.classList.add("wrong");
+  playSound("wrong");
+  updateTwoPlayerHUD();
+  message.textContent=`Wrong tile. ${twoPlayerNames[twoPlayerActiveIndex]} loses 5 points.`;
+  endTwoPlayerTurn();
+  return;
+ }
+ twoPlayerScores[twoPlayerActiveIndex]+=10;
+ tile.classList.add("done");
+ playSound("correct");
+ currentRow--;
+ updateTwoPlayerHUD();
+ if(currentRow<0){
+  message.textContent=`Path cleared! ${twoPlayerNames[twoPlayerActiveIndex]} earns 10 points per safe tile.`;
+  endTwoPlayerTurn();
+ }else{
+  message.textContent=`Correct! ${twoPlayerNames[twoPlayerActiveIndex]}, choose row ${currentRow+1}.`;
+  overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: choose one tile in the highlighted row.`;
+ }
+}
+
+function endTwoPlayerTurn(){
+ playing=false;
+ phase="handoff";
+ tiles.flat().forEach(tile=>tile.disabled=true);
+ updateTwoPlayerHUD();
+ schedulePhase(advanceTwoPlayerTurn,950);
+}
+
+function advanceTwoPlayerTurn(){
+ if(twoPlayerActiveIndex===0)twoPlayerActiveIndex=1;
+ else{
+  twoPlayerActiveIndex=0;
+  twoPlayerRound++;
+  if(twoPlayerRound>TWO_PLAYER_ROUNDS){
+   finishTwoPlayerMatch();
+   return;
+  }
+ }
+ beginTwoPlayerTurn();
+}
+
+function finishTwoPlayerMatch(){
+ playing=false;
+ started=false;
+ phase="complete";
+ stopTimers();
+ clearInterval(twoPlayerTimerInterval);
+ twoPlayerTimerInterval=null;
+ tiles.flat().forEach(tile=>tile.disabled=true);
+ const winner=twoPlayerScores[0]===twoPlayerScores[1]?-1:twoPlayerScores[0]>twoPlayerScores[1]?0:1;
+ twoPlayerStats.matches++;
+ if(winner<0)twoPlayerStats.draws++;
+ else twoPlayerStats.wins[winner]++;
+ twoPlayerStats.history.unshift({
+  players:[...twoPlayerNames],
+  scores:[...twoPlayerScores],
+  winner,
+  difficulty:twoPlayerDifficulty,
+  seconds:twoPlayerElapsed,
+  date:Date.now()
+ });
+ twoPlayerStats.history=twoPlayerStats.history.slice(0,20);
+ const saved=saveTwoPlayerStats();
+ document.getElementById("twoPlayerWinner").textContent=winner<0?"IT'S A DRAW!":`${twoPlayerAvatars[winner]} ${twoPlayerNames[winner]} WINS!`;
+ document.getElementById("twoPlayerResultText").textContent=
+  `${TWO_PLAYER_DIFFICULTIES[twoPlayerDifficulty].label} match · ${TWO_PLAYER_ROUNDS} turns each · ${Math.floor(twoPlayerElapsed/60)}:${String(twoPlayerElapsed%60).padStart(2,"0")} · ${saved?"Match stats saved on this device.":"Could not save match stats on this device."}`;
+ twoPlayerNames.forEach((name,index)=>{
+  document.getElementById(`twoPlayerFinalName${index}`).textContent=`${twoPlayerAvatars[index]} ${name}`;
+  document.getElementById(`twoPlayerFinalScore${index}`).textContent=twoPlayerScores[index];
+ });
+ updateTwoPlayerHUD();
+ twoPlayerResults.classList.remove("hidden");
+ requestAnimationFrame(()=>document.getElementById("twoPlayerRematch").focus());
+}
 
 function getTileSpecial(config,row,column){
  return config.specialTiles.find(special=>special.row===row&&special.column===column)||null;
@@ -1685,7 +2051,8 @@ function renderModeCards(){
   card.type="button";
   card.className=`mode-card${mode.id==="daily"&&dailyDone?" daily-done":""}`;
   card.disabled=mode.id==="daily"&&dailyDone;
-  const best=mode.id==="endless"?`Best round ${modeProgress.endlessBestRound} · best score ${modeProgress.bestScores.endless}`:`Best score ${mode.id==="daily"?modeProgress.dailyBestScore:modeProgress.bestScores[mode.id]}`;
+  const best=mode.id==="two-player"?`${twoPlayerStats.matches} local matches · ${twoPlayerStats.wins[0]+twoPlayerStats.wins[1]} wins`:
+   mode.id==="endless"?`Best round ${modeProgress.endlessBestRound} · best score ${modeProgress.bestScores.endless}`:`Best score ${mode.id==="daily"?modeProgress.dailyBestScore:modeProgress.bestScores[mode.id]}`;
   const description=mode.id==="daily"&&dailyDone?"Completed today. A new board arrives tomorrow.":mode.description;
   card.innerHTML=`<span class="mode-icon">${mode.icon}</span><strong>${mode.title}${mode.id==="daily"&&dailyDone?" · DONE":""}</strong><span>${description}</span><span class="mode-best">${best}</span>`;
   card.addEventListener("click",()=>chooseMode(mode.id));
@@ -1845,13 +2212,15 @@ function showModeSelection(){
  if(started){
   if(gameMode==="classic")saveProgress();
   else if(gameMode==="boss")saveBossBest();
-  else{
+  else if(gameMode!=="two-player"){
    saveModeBest();
    playerProfile.bestScore=Math.max(playerProfile.bestScore,score);
    savePlayerProfile();
    recordLeaderboardScore();
   }
  }
+ clearInterval(twoPlayerTimerInterval);
+ twoPlayerTimerInterval=null;
  playing=false;
  started=false;
  phase="idle";
@@ -1867,14 +2236,28 @@ function showModeSelection(){
  utilityReturnScreen="modeSelect";
  modeSelect.classList.remove("hidden");
  challengeSelect.classList.add("hidden");
+ twoPlayerSetup.classList.add("hidden");
+ twoPlayerHud.classList.add("hidden");
+ twoPlayerResults.classList.add("hidden");
  levelPicker.classList.add("hidden");
  playArea.classList.add("hidden");
+ playArea.classList.remove("two-player-active");
+ gameRoot.classList.remove("two-player-active");
+ if(gameMode==="two-player"){
+  gameMode="classic";
+  setStatus("READY");
+  updateHUD();
+ }
  applyBossTheme();
  updateBossHUD();
  renderModeCards();
 }
 
 function chooseMode(mode){
+ if(mode==="two-player"){
+  openTwoPlayerSetup();
+  return;
+ }
  if(mode==="classic"){
   gameMode="classic";
   level=progress.currentLevel;
@@ -2129,6 +2512,13 @@ function finishMemorize(){
  countdown.classList.add("hidden");
  phase="playing";
  playing=true;
+ if(gameMode==="two-player"){
+  message.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}, find the safe path!`;
+  setStatus("YOUR TURN");
+  overlay.textContent=`${twoPlayerNames[twoPlayerActiveIndex]}: start at the bottom row and climb.`;
+  updateTwoPlayerHUD();
+  return;
+ }
  const config=getCurrentConfig();
  config.specialTiles.forEach(special=>{
   if(special.type==="disappearing"){
@@ -2176,6 +2566,7 @@ function showBlocker(){
 }
 
 function startTimer(){
+ if(gameMode==="two-player")return;
  timerInterval=setInterval(()=>{
     if(!playing)return;
    if(gameMode==="time"){
@@ -2265,6 +2656,10 @@ function resumeGame(){
 }
 
 function chooseTile(row,column){
+ if(gameMode==="two-player"){
+  chooseTwoPlayerTile(row,column);
+  return;
+ }
  if(!playing||row!==currentRow)return;
  const config=getCurrentConfig();
  const tile=tiles[row][column];
@@ -2710,6 +3105,16 @@ document.getElementById("bossCertificateClose").addEventListener("click",showBos
 document.getElementById("bossViewCertificate").addEventListener("click",openBossCertificate);
 document.getElementById("modeBack").addEventListener("click",showModeSelection);
 document.getElementById("challengeBack").addEventListener("click",showModeSelection);
+document.getElementById("twoPlayerBack").addEventListener("click",showModeSelection);
+twoPlayerForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ if(!twoPlayerForm.reportValidity())return;
+ twoPlayerNameInputs.forEach(input=>{input.value=input.value.trim()});
+ startTwoPlayerMatch();
+});
+document.getElementById("twoPlayerExit").addEventListener("click",showModeSelection);
+document.getElementById("twoPlayerRematch").addEventListener("click",startTwoPlayerMatch);
+document.getElementById("twoPlayerResultMenu").addEventListener("click",showModeSelection);
 document.getElementById("settingsOpen").addEventListener("click",()=>openUtilityScreen("settingsScreen"));
 document.getElementById("settingsBack").addEventListener("click",closeUtilityScreen);
 document.getElementById("settingsDone").addEventListener("click",closeUtilityScreen);
@@ -2728,9 +3133,11 @@ document.addEventListener("keydown",event=>{
  if(event.key!=="Escape")return;
  if(!settingsScreen.classList.contains("hidden")||!howToPlayScreen.classList.contains("hidden"))closeUtilityScreen();
  else if(!shopBackdrop.classList.contains("hidden"))closeShop();
- else if(resultBackdrop.classList.contains("hidden"))pauseGame();
+ else if(resultBackdrop.classList.contains("hidden")&&gameMode!=="two-player")pauseGame();
 });
 
+renderTwoPlayerAvatars();
+refreshTwoPlayerSetup();
 updateHUD();
 renderModeCards();
 renderChallengeCards();
