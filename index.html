@@ -30,10 +30,11 @@ h1{color:#a99bff;margin:5px}
 .tile.blocker{background:#e89b42;border-color:#ffd28c;box-shadow:inset 0 0 0 3px #ffd28c66}
 .tile.done{background:#3985d8;border-color:#a2d5ff;animation:pop .2s ease-out}
 .player-character{position:absolute;z-index:8;top:0;left:0;display:grid;place-items:center;width:clamp(24px,6vw,38px);height:clamp(24px,6vw,38px);border:1px solid #fff3;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff5,#bc9c5122 46%,#171d3766 76%);font-size:clamp(22px,5.5vw,34px);line-height:1;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #07101dcc);box-shadow:0 0 16px #f4d89355,inset 0 1px #ffffff38;transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1);animation:characterIdle 1.5s ease-in-out infinite}
-.player-character.character-jump{animation:characterJump .36s cubic-bezier(.2,.8,.2,1) both}
+.player-character.character-jump{animation:characterJump .42s cubic-bezier(.2,.8,.2,1) both}
 .player-character.character-victory{animation:characterVictory .48s cubic-bezier(.2,.8,.2,1) both}
 .player-character.character-fall{animation:characterFall .42s ease-in both}
 .player-character.character-fallen{opacity:0;transform:translate(-50%,35%) scale(.2)}
+.player-character.facing-left{scale:-1 1}
 .journey-guide{width:min(100%,520px);margin:12px auto 16px;padding:12px 14px;border:1px solid var(--theme-border,#ffffff20);border-radius:14px;background:var(--card-surface,#ffffff08)}
 .journey-endpoints{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--theme-muted,#cbd2f2);font-size:10px;font-weight:850;letter-spacing:.08em}
 .journey-endpoints span{display:inline-flex;align-items:center;gap:5px}
@@ -161,9 +162,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @keyframes pop{50%{transform:scale(.9)}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes characterIdle{50%{transform:translate(-50%,-58%)}}
-@keyframes characterJump{0%{transform:translate(-50%,-50%) scale(.82)}45%{transform:translate(-50%,-112%) scale(1.12)}78%{transform:translate(-50%,-44%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes characterJump{0%{transform:translate(-50%,-50%) scale(1,.76)}18%{transform:translate(-50%,-42%) scale(1.15,.82)}45%{transform:translate(-50%,-128%) scale(.9,1.18)}68%{transform:translate(-50%,-44%) scale(1.16,.82)}82%{transform:translate(-50%,-61%) scale(.95,1.08)}100%{transform:translate(-50%,-50%) scale(1,1)}}
 @keyframes characterVictory{0%,100%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-130%) scale(1.18)}72%{transform:translate(-50%,-42%) scale(.94)}}
 @keyframes characterFall{0%{transform:translate(-50%,-50%) rotate(0) scale(1);opacity:1}35%{transform:translate(-50%,-86%) rotate(-12deg) scale(1.08);opacity:1}100%{transform:translate(-50%,45%) rotate(28deg) scale(.25);opacity:0}}
+@keyframes adventureParticleBurst{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--particle-angle)) translateY(0) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--particle-angle)) translateY(calc(-1 * var(--particle-distance))) scale(.2)}}
+@keyframes safeLabelFloat{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}18%,65%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-13px) scale(.95)}}
+@keyframes progressTrailPulse{0%,100%{transform:translateY(-50%) scale(.78);opacity:.72}50%{transform:translateY(-50%) scale(1.2);opacity:1}}
+@keyframes trapPlatformCollapse{0%,24%{transform:translateY(0) rotate(0) scale(1);opacity:1;filter:brightness(1)}48%{transform:translateY(-2px) rotate(-1deg) scale(1.02);opacity:1;filter:brightness(1.35)}100%{transform:translateY(13px) rotate(7deg) scale(.76);opacity:.16;filter:brightness(.58)}}
+@keyframes trapCrack{0%{opacity:0}32%,76%{opacity:1}100%{opacity:0}}
+@keyframes emberRise{0%{transform:translate3d(0,8px,0) scale(.55);opacity:0}28%{opacity:1}100%{transform:translate3d(10px,-34px,0) scale(.35);opacity:0}}
+@keyframes snowDrift{0%{transform:translate3d(0,-8px,0) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translate3d(9px,34px,0) scale(1.1);opacity:0}}
+@keyframes skySparkle{0%,100%{transform:translateY(2px) scale(.6);opacity:.35}50%{transform:translateY(-8px) scale(1.25);opacity:1}}
 @keyframes trapFlash{0%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
 @keyframes tileFlip{0%{transform:perspective(280px) rotateY(0) scale(1)}48%{transform:perspective(280px) rotateY(88deg) scale(.96)}100%{transform:perspective(280px) rotateY(0) scale(1)}}
 @keyframes correctGlow{0%{box-shadow:0 0 0 #47e5b300}45%{box-shadow:0 0 25px #47e5b3}100%{box-shadow:0 0 12px #47e5b399}}
@@ -203,6 +212,7 @@ body::after{right:-150px;bottom:-170px;background:#18b997}
 .utility-controls{justify-content:flex-end;flex-wrap:wrap;gap:5px;margin:0}
 .utility-controls button{min-height:38px;margin:0;padding:9px 12px;border:1px solid #ffffff17;border-radius:11px;background:#ffffff0b;color:#e3e8fa;font-size:10px;letter-spacing:.05em}
 .utility-controls .music-button{min-width:92px;background:#2c9f8b33;color:#91f5d6}
+.utility-controls .sound-button{min-width:92px;background:#7864d833;color:#d9ceff}
 button{position:relative;min-height:42px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(135deg,#8875f5,#6557d7);box-shadow:0 6px 16px #0509142e;color:#fff;font:inherit;font-size:13px;font-weight:750;letter-spacing:.015em;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
 button:hover:not(:disabled){filter:brightness(1.11);transform:translateY(-2px);box-shadow:0 10px 24px #080c1b66,0 0 16px #9d8cff22}
 button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:brightness(.98);box-shadow:0 2px 6px #05091455}
@@ -655,6 +665,45 @@ html[data-tile-design="pixel"] #playArea .tile:not(.done):not(.wrong):not(.safe)
 #playArea .journey-instruction{margin:0 0 7px;color:#d9e8d8;font-size:clamp(11px,2.7vw,13px);font-weight:700;letter-spacing:.01em}
 #playArea .journey-position{color:#e1eadf}
 #playArea .journey-progress-fill{background:linear-gradient(90deg,#4fdc91,#b9dc7b)}
+#playArea .adventure-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 11px}
+#playArea .adventure-theme-label{color:#e9dfbc;font-size:9px;font-weight:900;letter-spacing:.1em;text-align:left;text-shadow:0 0 10px #d5bd7538}
+#playArea .adventure-map{position:relative;display:flex;align-items:center;justify-content:space-between;gap:clamp(5px,2vw,12px);width:min(54%,220px);padding:2px 3px}
+#playArea .adventure-map[hidden]{display:none}
+#playArea .adventure-map::before{position:absolute;top:50%;right:9px;left:9px;height:2px;content:"";background:linear-gradient(90deg,#7a6a4b,#b6a36a55);box-shadow:0 0 7px #d7bd7540}
+#playArea .map-stop{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #d6c79855;border-radius:50%;background:#172a2ddd;color:#e3ddc4;font-size:11px;filter:saturate(.55);opacity:.5;transition:opacity .2s,filter .2s,transform .2s,box-shadow .2s}
+#playArea .map-stop.is-complete{border-color:#82e7b5;background:#285541;color:#eaffd8;filter:none;opacity:1}
+#playArea .map-stop.is-active{border-color:#ffe8a3;background:#62583b;filter:none;opacity:1;transform:scale(1.17);box-shadow:0 0 12px #f7dd8b88}
+#playArea .map-stop.is-locked{filter:grayscale(1);opacity:.28}
+#playArea .journey-progress-fill{position:relative}
+#playArea .journey-progress-fill::after{position:absolute;top:50%;right:1px;width:6px;height:6px;border-radius:50%;content:"";background:#efffc6;box-shadow:0 0 8px 2px #c3ff8c;opacity:0;animation:progressTrailPulse 1s ease-in-out infinite}
+#playArea .journey-progress-fill.is-active::after{opacity:1}
+#playArea .safe-label{position:absolute;top:-8px;left:50%;z-index:10;padding:2px 6px;border:1px solid #aaffcd88;border-radius:999px;background:#145b41ef;color:#d6ffe5;font-size:8px;font-weight:950;letter-spacing:.09em;line-height:1;text-shadow:0 0 8px #8cffb8;box-shadow:0 0 10px #46f39b88;pointer-events:none;animation:safeLabelFloat .95s ease-out both}
+#playArea .adventure-burst{position:absolute;inset:0;z-index:9;overflow:visible;pointer-events:none}
+#playArea .adventure-particle{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:#c9ffe1;box-shadow:0 0 8px 2px #53f5a6;pointer-events:none;animation:adventureParticleBurst .76s cubic-bezier(.15,.7,.25,1) var(--particle-delay,0s) both}
+#playArea .adventure-burst--jump .adventure-particle{background:#d3fbff;box-shadow:0 0 8px 2px #64e7e8}
+#playArea .adventure-burst--safe .adventure-particle{background:#d7ffc1;box-shadow:0 0 9px 2px #54f39d}
+#playArea .adventure-burst--trap .adventure-particle{width:7px;height:7px;border-radius:2px;background:#ffc1a2;box-shadow:0 0 9px 2px #ff563e;clip-path:polygon(50% 0,100% 100%,0 82%)}
+#playArea .adventure-burst--victory .adventure-particle{width:6px;height:6px;background:#ffe79d;box-shadow:0 0 10px 2px #ffd65a;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+#playArea .tile.trap-danger{animation:trapPlatformCollapse .78s cubic-bezier(.22,.7,.22,1) both}
+#playArea .tile.trap-danger::before{inset:7%;border:0;border-radius:0;background:linear-gradient(32deg,transparent 47%,#ffd1b4 48%,transparent 50%),linear-gradient(139deg,transparent 43%,#ffb59b 44%,transparent 46%),linear-gradient(82deg,transparent 55%,#a52535 56%,transparent 58%);box-shadow:none;opacity:0;animation:trapCrack .62s ease-out both}
+#playArea[data-adventure-theme="crystal"] .board-wrap{border-color:#a8b8ff55;background:radial-gradient(ellipse at 18% 12%,#9f83ff44,transparent 42%),radial-gradient(ellipse at 82% 86%,#39cee544,transparent 43%),linear-gradient(155deg,#171735,#102447 58%,#102d40)}
+#playArea[data-adventure-theme="crystal"] .scene-tree,#playArea[data-adventure-theme="lava"] .scene-tree,#playArea[data-adventure-theme="sky"] .scene-tree{display:none}
+#playArea[data-adventure-theme="crystal"] .scene-crystal{width:16px;height:34px;background:linear-gradient(145deg,#fff,#a9b5ff 38%,#48e2ef 75%);filter:drop-shadow(0 0 10px #8ba8ff)}
+#playArea[data-adventure-theme="crystal"] .scene-particle{background:#d7cdff;box-shadow:0 0 9px 2px #72caff;animation:skySparkle 2.8s ease-in-out infinite}
+#playArea[data-adventure-theme="crystal"] .scene-cloud{background:linear-gradient(90deg,transparent,#9bd9ff30 35%,#d1bdff55 55%,transparent)}
+#playArea[data-adventure-theme="lava"] .board-wrap{border-color:#ffae7155;background:radial-gradient(ellipse at 15% 10%,#ff582c45,transparent 42%),radial-gradient(ellipse at 82% 85%,#d8843444,transparent 43%),linear-gradient(155deg,#28152b,#351b2a 56%,#2d252a)}
+#playArea[data-adventure-theme="lava"] .scene-crystal{background:linear-gradient(145deg,#fff3bc,#ffad42 38%,#eb3e37 78%);filter:drop-shadow(0 0 10px #ff543a)}
+#playArea[data-adventure-theme="lava"] .scene-particle{width:4px;height:6px;border-radius:60% 20%;background:#ffd293;box-shadow:0 0 10px 2px #ff5b26;animation:emberRise 2.8s ease-out infinite}
+#playArea[data-adventure-theme="lava"] .scene-cloud{height:30px;background:linear-gradient(90deg,transparent,#ff865333 35%,#ffc26b44 55%,transparent);filter:blur(13px)}
+#playArea[data-adventure-theme="frozen"] .board-wrap{border-color:#b6edff66;background:radial-gradient(ellipse at 14% 10%,#8fdfff3c,transparent 44%),radial-gradient(ellipse at 82% 85%,#c2d7ff32,transparent 45%),linear-gradient(155deg,#142c49,#183852 58%,#172c45)}
+#playArea[data-adventure-theme="frozen"] .scene-tree{background:linear-gradient(145deg,#a4d8df99,#243b60bb);filter:drop-shadow(0 0 9px #8ceeffaa)}
+#playArea[data-adventure-theme="frozen"] .scene-crystal{background:linear-gradient(145deg,#fff,#b7f4ff 42%,#7baeff 82%);filter:drop-shadow(0 0 10px #9becff)}
+#playArea[data-adventure-theme="frozen"] .scene-particle{width:4px;height:4px;background:#e8fbff;box-shadow:0 0 8px 2px #9bdfff;animation:snowDrift 4s ease-in-out infinite}
+#playArea[data-adventure-theme="frozen"] .scene-cloud{background:linear-gradient(90deg,transparent,#d8f6ff44 35%,#fff8 55%,transparent)}
+#playArea[data-adventure-theme="sky"] .board-wrap{border-color:#f1d89966;background:radial-gradient(ellipse at 18% 8%,#f0d7a544,transparent 42%),radial-gradient(ellipse at 84% 82%,#7bd8e044,transparent 43%),linear-gradient(155deg,#203050,#2d4260 54%,#24434c)}
+#playArea[data-adventure-theme="sky"] .scene-cloud{height:30px;background:linear-gradient(90deg,transparent,#e0f6ff55 35%,#fff9 55%,transparent);filter:blur(7px);opacity:.78}
+#playArea[data-adventure-theme="sky"] .scene-crystal{background:linear-gradient(145deg,#fff9d8,#f2d583 45%,#88dce1 82%);filter:drop-shadow(0 0 10px #f4d988)}
+#playArea[data-adventure-theme="sky"] .scene-particle{background:#fff0bd;box-shadow:0 0 9px 2px #ffe38e;animation:skySparkle 3.2s ease-in-out infinite}
 .result-card.victory::before{position:absolute;top:8px;right:12px;left:12px;content:"✦  ✧  ✦  ✧  ✦";color:#ffe49a;font-size:clamp(15px,4vw,22px);letter-spacing:.38em;text-shadow:0 0 12px #ffd97899;animation:victoryStars 1.8s ease-in-out infinite alternate}
 @keyframes adventureSafeReveal{0%{transform:scale(.9);box-shadow:0 0 0 #41e69200}65%{transform:scale(1.045);box-shadow:0 0 23px #41e692aa}100%{transform:scale(1);box-shadow:0 0 16px #41e69288}}
 @keyframes safeMarkPop{0%{opacity:0;transform:scale(.45) rotate(-35deg)}75%{transform:scale(1.16) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
@@ -664,8 +713,8 @@ html[data-tile-design="pixel"] #playArea .tile:not(.done):not(.wrong):not(.safe)
 @keyframes crystalShimmer{from{filter:drop-shadow(0 0 4px #62eee488);opacity:.62}to{filter:drop-shadow(0 0 12px #62eee4);opacity:1}}
 @keyframes fireflyDrift{0%{transform:translate3d(0,0,0) scale(.65);opacity:.35}55%{opacity:1}100%{transform:translate3d(8px,-13px,0) scale(1.15);opacity:.55}}
 @keyframes portalPulse{from{box-shadow:0 0 11px #54e6cc66,inset 0 0 8px #b5fff144;filter:saturate(.88)}to{box-shadow:0 0 24px #54e6ccbb,inset 0 0 17px #b5fff199;filter:saturate(1.18)}}
-@media(max-width:480px){#playArea .board-wrap{padding:8px;border-radius:19px}#playArea .board{gap:6px}#playArea .journey-guide{padding:11px 12px}#playArea .scene-crystal{width:10px;height:21px}#playArea .scene-tree{width:38px;height:54px}}
-@media(prefers-reduced-motion:reduce){#playArea .safe-mark,#playArea .tile.path-safe,.result-card.victory::before,#playArea .scene-cloud,#playArea .scene-tree,#playArea .scene-crystal,#playArea .scene-particle,#playArea .finish-gate{animation:none}}
+@media(max-width:480px){#playArea .board-wrap{padding:8px;border-radius:19px}#playArea .board{gap:6px}#playArea .journey-guide{padding:11px 12px}#playArea .scene-crystal{width:10px;height:21px}#playArea .scene-tree{width:38px;height:54px}#playArea .adventure-overview{gap:6px}#playArea .adventure-map{width:58%;gap:4px}#playArea .map-stop{width:19px;height:19px;font-size:9px}#playArea .adventure-theme-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#playArea .safe-mark,#playArea .tile.path-safe,.result-card.victory::before,#playArea .scene-cloud,#playArea .scene-tree,#playArea .scene-crystal,#playArea .scene-particle,#playArea .finish-gate,#playArea .adventure-particle,#playArea .safe-label,#playArea .journey-progress-fill::after,#playArea .tile.trap-danger,#playArea .tile.trap-danger::before{animation:none}}
 </style>
 </head>
 <body>
@@ -691,6 +740,7 @@ html[data-tile-design="pixel"] #playArea .tile:not(.done):not(.wrong):not(.safe)
  </div>
  <div class="utility-controls" aria-label="Game options">
   <button id="musicToggle" class="music-button" type="button" aria-pressed="false">MUSIC: OFF</button>
+  <button id="soundToggle" class="sound-button" type="button" aria-pressed="true" aria-label="Toggle sound effects">SOUND: ON</button>
   <button id="howToPlayOpen" class="secondary" type="button">HOW TO PLAY</button>
   <button id="settingsOpen" class="secondary" type="button">SETTINGS</button>
   <button id="profileOpen" class="secondary" type="button">PROFILE</button>
@@ -977,6 +1027,16 @@ html[data-tile-design="pixel"] #playArea .tile:not(.done):not(.wrong):not(.safe)
    <span class="journey-start-label"><span aria-hidden="true">🚩</span> START HERE</span>
    <span class="journey-finish-label">REACH THE FINISH <span aria-hidden="true">🏁</span></span>
   </div>
+  <div class="adventure-overview">
+   <span id="adventureThemeLabel" class="adventure-theme-label">🌲 ENCHANTED FOREST</span>
+   <div id="adventureMap" class="adventure-map" role="img" aria-label="Adventure map, level 1 of 5">
+    <span class="map-stop" data-map-level="0" aria-hidden="true">🌲</span>
+    <span class="map-stop" data-map-level="1" aria-hidden="true">💎</span>
+    <span class="map-stop" data-map-level="2" aria-hidden="true">🌋</span>
+    <span class="map-stop" data-map-level="3" aria-hidden="true">❄️</span>
+    <span class="map-stop" data-map-level="4" aria-hidden="true">🏰</span>
+   </div>
+  </div>
   <p class="journey-instruction">Find the safe tiles and reach the finish!</p>
   <p id="journeyPosition" class="journey-position" aria-live="polite">Current position: Row 1, column 1</p>
   <div id="journeyProgress" class="journey-progress-track" role="progressbar" aria-label="Path progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1122,6 +1182,13 @@ const LEVELS=[
  {name:"Trap Garden",columns:6,path:[0,1,5,2,0,5],memorizeMs:4500,mechanics:["frozen"]},
  {name:"Moving Floor",columns:6,path:[0,4,2,5,3,5],memorizeMs:4000,movingObstacle:true,mechanics:["mystery"]},
  {name:"Final Test",columns:7,path:[0,6,1,4,0,5,6],memorizeMs:3000,movingObstacle:true,timeLimit:75,mechanics:["bonus","teleport","disappearing"]}
+];
+const ADVENTURE_THEMES=[
+ {id:"forest",name:"Enchanted Forest",icon:"🌲"},
+ {id:"crystal",name:"Crystal Cavern",icon:"💎"},
+ {id:"lava",name:"Lava Temple",icon:"🌋"},
+ {id:"frozen",name:"Frozen Kingdom",icon:"❄️"},
+ {id:"sky",name:"Sky Castle",icon:"🏰"}
 ];
 const STORAGE_KEY="tileMemoryProgressV2";
 const MODE_STORAGE_KEY="tileMemoryModesV1";
@@ -1595,6 +1662,8 @@ const journeyPosition=document.getElementById("journeyPosition");
 const journeyProgress=document.getElementById("journeyProgress");
 const journeyProgressFill=document.getElementById("journeyProgressFill");
 const journeyProgressText=document.getElementById("journeyProgressText");
+const adventureThemeLabel=document.getElementById("adventureThemeLabel");
+const adventureMap=document.getElementById("adventureMap");
 const gameRoot=document.querySelector(".game");
 const message=document.getElementById("message");
 const overlay=document.getElementById("overlay");
@@ -1635,6 +1704,7 @@ const confettiField=document.getElementById("confettiField");
 const mechanicTutorialBackdrop=document.getElementById("mechanicTutorialBackdrop");
 const mechanicTutorialCards=document.getElementById("mechanicTutorialCards");
 const musicToggle=document.getElementById("musicToggle");
+const soundToggle=document.getElementById("soundToggle");
 const hintBtn=document.getElementById("hint");
 const shieldBtn=document.getElementById("useShield");
 const timeBtn=document.getElementById("useTime");
@@ -1821,7 +1891,7 @@ function chooseTwoPlayerTile(row,column){
  twoPlayerScores[twoPlayerActiveIndex]+=10;
  tile.classList.add("done");
  markSafeTile(tile);
- playSound("correct");
+ playSound("safe");
  currentRow++;
  updateTwoPlayerHUD();
  const completed= currentRow>=twoPlayerConfig.path.length;
@@ -2214,8 +2284,11 @@ function playTone(frequency,duration,delay=0,volume=.07){
 function playSound(name){
  const sounds={
   tile:[[560,.055,0,.035]],
+  jump:[[480,.075,0,.035],[690,.09,.045,.04]],
+  safe:[[784,.07,0,.04],[1047,.1,.055,.05],[1318,.14,.12,.04]],
   correct:[[660,.085,0,.055],[880,.12,.065,.05]],
   wrong:[[290,.13,0,.07],[185,.2,.1,.065]],
+  collapse:[[220,.12,0,.05],[146,.2,.07,.07],[82,.26,.16,.055]],
   powerup:[[587,.09,0,.05],[784,.14,.08,.06]],
   freeze:[[440,.12,0,.04],[330,.16,.08,.045]],
   mystery:[[510,.07,0,.035],[620,.09,.07,.045]],
@@ -2277,6 +2350,11 @@ function updateMusicButton(){
  musicSetting.checked=musicEnabled;
 }
 
+function updateSoundButton(){
+ soundToggle.textContent=`SOUND: ${soundEnabled?"ON":"OFF"}`;
+ soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+}
+
 function updateThemePreview(){
  const themeNames={neon:"Neon",ocean:"Ocean",space:"Space",nature:"Nature",candy:"Candy"};
  themePreview.dataset.theme=previewTheme;
@@ -2330,6 +2408,7 @@ function renderSettingsAvatars(){
 
 function updateSettingsControls(){
  soundSetting.checked=soundEnabled;
+ updateSoundButton();
  musicSetting.checked=musicEnabled;
  animationsSetting.checked=animationsEnabled;
  soundVolumeSetting.value=soundVolume;
@@ -2887,6 +2966,19 @@ function getCharacterAvatar(){
  return gameMode==="two-player"?twoPlayerAvatars[twoPlayerActiveIndex]:playerProfile.avatar||"🧙";
 }
 
+function updateAdventureDisplay(){
+ const theme=ADVENTURE_THEMES[Math.min(Math.max(0,level),ADVENTURE_THEMES.length-1)];
+ playArea.dataset.adventureTheme=theme.id;
+ adventureThemeLabel.textContent=`${theme.icon} ${theme.name.toUpperCase()}`;
+ adventureMap.hidden=gameMode!=="classic";
+ adventureMap.querySelectorAll(".map-stop").forEach((stop,index)=>{
+  stop.classList.toggle("is-complete",progress.completedLevels.includes(index));
+  stop.classList.toggle("is-active",gameMode==="classic"&&index===level);
+  stop.classList.toggle("is-locked",gameMode==="classic"&&index>progress.unlockedLevel);
+ });
+ adventureMap.setAttribute("aria-label",`Adventure map: level ${level+1} of ${LEVELS.length}, ${theme.name}`);
+}
+
 function updateJourneyProgress(row,column,rows){
  const completedRows=Math.max(0,Math.min(rows-1,row));
  const percent=Math.round(completedRows/Math.max(1,rows-1)*100);
@@ -2894,6 +2986,7 @@ function updateJourneyProgress(row,column,rows){
  journeyProgress.setAttribute("aria-valuenow",String(percent));
  journeyProgress.setAttribute("aria-valuetext",`${completedRows} of ${rows-1} rows travelled, ${percent}%`);
  journeyProgressFill.style.width=`${percent}%`;
+ journeyProgressFill.classList.toggle("is-active",percent>0);
  journeyProgressText.textContent=`${completedRows} of ${rows-1} rows travelled · ${percent}%`;
  tiles.flat().forEach(tile=>{
   const label=tile.dataset.baseLabel;
@@ -2927,6 +3020,32 @@ function positionSafePath(){
  safePathSvg.classList.add("is-visible");
 }
 
+function spawnAdventureParticles(tile,kind,count=8){
+ if(!animationsEnabled||animationIntensity==="off")return;
+ const burst=document.createElement("span");
+ burst.className=`adventure-burst adventure-burst--${kind}`;
+ burst.setAttribute("aria-hidden","true");
+ let remaining=count;
+ let cleanupTimer=null;
+ for(let index=0;index<count;index++){
+  const particle=document.createElement("span");
+  particle.className="adventure-particle";
+  particle.style.setProperty("--particle-angle",`${index/count*360}deg`);
+  particle.style.setProperty("--particle-distance",`${18+(index%3)*7}px`);
+  particle.style.setProperty("--particle-delay",`${index%3*18}ms`);
+  particle.addEventListener("animationend",()=>{
+   remaining--;
+   if(remaining===0){
+    if(cleanupTimer!==null)clearTimeout(cleanupTimer);
+    burst.remove();
+   }
+  },{once:true});
+  burst.appendChild(particle);
+ }
+ tile.appendChild(burst);
+ cleanupTimer=setTimeout(()=>burst.remove(),1100);
+}
+
 function markSafeTile(tile){
  tile.classList.add("path-safe");
  if(!tile.querySelector(".safe-mark")){
@@ -2936,6 +3055,16 @@ function markSafeTile(tile){
   mark.textContent="✓";
   tile.appendChild(mark);
  }
+ if(!tile.querySelector(".safe-label")){
+  const label=document.createElement("span");
+  label.className="safe-label";
+  label.setAttribute("aria-hidden","true");
+  label.textContent="SAFE";
+  label.addEventListener("animationend",()=>label.remove(),{once:true});
+  setTimeout(()=>label.remove(),1200);
+  tile.appendChild(label);
+ }
+ spawnAdventureParticles(tile,"safe",9);
  if(!discoveredSafeTiles.includes(tile))discoveredSafeTiles.push(tile);
  tile.setAttribute("aria-label",`${tile.dataset.baseLabel}, safe tile`);
  requestAnimationFrame(positionSafePath);
@@ -2951,14 +3080,24 @@ function animationDurationMs(element,fallback){
 function animateCharacterTo(tile,row,column,config,animation="character-jump",onComplete=null){
  const character=board.querySelector(".player-character");
  if(!character)return;
+ const previousTile=characterTile;
+ const previousRow=Number(previousTile?.dataset.row??row);
+ const previousColumn=Number(previousTile?.dataset.column??column);
+ const facing=column<previousColumn?"left":column>previousColumn?"right":row<previousRow?"up":"down";
  clearTimeout(characterMoveTimeout);
  characterMoving=true;
+ character.classList.remove("facing-left","facing-right","facing-up","facing-down");
+ character.classList.add(`facing-${facing}`);
  characterTile=tile;
  character.textContent=getCharacterAvatar();
  character.classList.remove("character-jump","character-victory","character-fall","character-fallen");
  positionCharacter(tile);
  void character.offsetWidth;
  character.classList.add(animation);
+ if(animation==="character-jump"||animation==="character-victory"){
+  playSound("jump");
+  spawnAdventureParticles(tile,animation==="character-victory"?"victory":"jump",animation==="character-victory"?13:7);
+ }
  const finishMove=()=>{
   character.classList.remove(animation);
   characterMoveTimeout=null;
@@ -2982,6 +3121,7 @@ function activateJourneyRow(row){
 function makeBoard(){
  const config=getCurrentConfig();
  playArea.classList.toggle("hidden-path-mode",gameMode==="classic");
+ updateAdventureDisplay();
  board.innerHTML="";
  board.style.setProperty("--columns",config.columns);
  tiles=[];
@@ -2995,6 +3135,8 @@ function makeBoard(){
      const tile=document.createElement("button");
      tile.className="tile";
      tile.disabled=true;
+     tile.dataset.row=String(r);
+     tile.dataset.column=String(c);
      const tileIndex=r*config.columns+c;
      tile.dataset.platformVariant=String(tileIndex%8);
      tile.style.setProperty("--stone-light-x",`${14+(tileIndex*29)%72}%`);
@@ -3417,6 +3559,8 @@ function triggerTrap(tile,row,column,config,text){
  message.textContent="TRAP! WATCH YOUR STEP.";
  setStatus("DANGER");
  overlay.textContent="A trap opened beneath your character.";
+ playSound("collapse");
+ spawnAdventureParticles(tile,"trap",12);
  animateTrapFall(tile,row,column,config,()=>loseGame(text));
 }
 
@@ -3493,7 +3637,7 @@ function chooseTile(row,column){
   triggerTrap(tile,row,column,config,special?.type==="mystery"?"The mystery tile was a trap. Try again!":"That tile was a trap. Try again!");
   return;
  }
- playSound("correct");
+ playSound("safe");
  tile.classList.add("done");
  markSafeTile(tile);
  tile.disabled=true;
@@ -3743,6 +3887,7 @@ function winLevel(){
  modeProgress.bestScores.classic=Math.max(modeProgress.bestScores.classic,score);
  progress.completedLevels=[...new Set([...progress.completedLevels,level])].sort((a,b)=>a-b);
  progress.unlockedLevel=Math.max(progress.unlockedLevel,Math.min(LEVELS.length-1,level+1));
+ updateAdventureDisplay();
  if(classicCampaignComplete())modeProgress.bossUnlockedIndex=Math.max(modeProgress.bossUnlockedIndex,0);
  saveModeProgress();
  evaluateAchievements(starRating);
@@ -3811,7 +3956,7 @@ function showResult(type){
  resultNext.hidden=!nextStage;
  resultNext.disabled=!nextStage;
  resultNext.textContent=type==="boss-phase"?"NEXT ARENA":type==="boss-defeated"?"NEXT BOSS":type==="boss-final"?"VIEW CERTIFICATE":classicBossUnlocked?"BOSS GAUNTLET":gameMode==="endless"?"NEXT ROUND":"NEXT LEVEL";
- document.getElementById("resultLevels").textContent=gameMode==="boss"?"BOSS CAMPAIGN":"LEVELS";
+ document.getElementById("resultLevels").textContent=type==="gameover"&&gameMode==="classic"?"LEVEL SELECTION":gameMode==="boss"?"BOSS CAMPAIGN":"LEVELS";
  confettiField.innerHTML="";
  if(victory){
   const colors=["#38c997","#ffe69b","#a99bff","#ff7896","#72d5ff"];
@@ -3887,6 +4032,7 @@ nextBtn.addEventListener("click",()=>{
 });
 pauseBtn.addEventListener("click",pauseGame);
 musicToggle.addEventListener("click",toggleMusic);
+soundToggle.addEventListener("click",()=>updateSetting("sound",!soundEnabled));
 hintBtn.addEventListener("click",showHint);
 shieldBtn.addEventListener("click",activateShield);
 timeBtn.addEventListener("click",activateTimeBonus);
